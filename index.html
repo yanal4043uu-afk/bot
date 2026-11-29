@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src https: data: blob:; connect-src https://hin-18-1.onrender.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src https: data: blob:; connect-src https://icy-snowflake-b4e5.yanal4043uu.workers.dev https://hin-18-1.onrender.com; base-uri 'none'; form-action 'none'">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Yollo RP — منصة المحادثة التفاعلية</title>
@@ -1637,6 +1637,7 @@ button[type=submit],.primary,.btn-primary{background:linear-gradient(135deg,var(
     }
 
     deviceFingerprint = generateDeviceFingerprint();
+    window.deviceFingerprint = deviceFingerprint;
 
     async function refreshDeviceQuotaStatus() {
       let serverCount = 0;
@@ -2283,7 +2284,7 @@ button[type=submit],.primary,.btn-primary{background:linear-gradient(135deg,var(
         return;
       }
       try {
-        const res = await fetch(`${API_BASE_URL}/api/users/search?q=${encodeURIComponent(q)}`);
+        const res = await fetch(`${API_BASE_URL}/api/users/search?q=${encodeURIComponent(q)}`, { headers: getAuthHeaders() });
         const data = await res.json();
         if (!data.results || data.results.length === 0) {
           userSearchResults.innerHTML = `<p style="font-size:12px; color:var(--text-action);">لا توجد نتائج مطابقة.</p>`;
@@ -3347,9 +3348,14 @@ button[type=submit],.primary,.btn-primary{background:linear-gradient(135deg,var(
     // بدء التشغيل التلقائي
     applyPreferences();
     refreshDeviceQuotaStatus();
-    if (currentUser && currentUser.uid && currentUser.xid && currentUser.profileCompleted) {
+    const hasSecSession = Boolean(window.YolloSecurity && window.YolloSecurity.loadSession()?.accessToken);
+    if (currentUser && currentUser.uid && currentUser.xid && currentUser.profileCompleted && hasSecSession) {
       finalizeUserLogin(currentUser);
     } else {
+      if (currentUser && !hasSecSession) {
+        currentUser = null;
+        localStorage.removeItem(STORAGE_KEY_USER_SESSION);
+      }
       authView.classList.add("active");
       homeView.classList.remove("active");
     }
