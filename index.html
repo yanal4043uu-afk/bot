@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src https: data: blob:; connect-src https://hin-18-1.onrender.com; base-uri 'none'; form-action 'none'">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Yollo RP — منصة المحادثة التفاعلية</title>
@@ -963,6 +964,21 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
   </style>
+<style id="ui-refresh">
+:root{--accent:#7c6cf6;--accent-secondary:#38bdf8;--radius-card:24px}
+button{border-radius:999px!important;font-weight:600;letter-spacing:.2px;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,box-shadow .2s ease,filter .2s ease,background-color .2s ease,border-color .2s ease}
+button:not(:disabled):hover{filter:brightness(1.12)}
+button:not(:disabled):active{transform:scale(.95)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select{border-radius:999px!important;padding-inline:16px}
+textarea{border-radius:22px!important}
+.bot-card{border-radius:var(--radius-card)!important;box-shadow:0 10px 28px rgba(0,0,0,.30);transition:transform .2s ease,box-shadow .2s ease}
+.bot-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.38)}
+button[type=submit],.primary,.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-secondary))!important;color:#fff!important;border-color:transparent!important;box-shadow:0 6px 18px rgba(124,108,246,.35)}
+::selection{background:rgba(124,108,246,.4)}
+*{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+</style>
 </head>
 <body>
 
@@ -1469,6 +1485,7 @@
     </div>
   </div>
 
+  <script src="./security-client.js"></script>
   <script>
     const API_BASE_URL = "https://hin-18-1.onrender.com";
     const FALLBACK_AVATAR = "https://d.top4top.io/p_39776f6w21.jpg";
@@ -2103,7 +2120,7 @@
       closeDrawer();
       accountSettingsModal.classList.remove("open");
       currentUser = null;
-      localStorage.removeItem(STORAGE_KEY_USER_SESSION);
+      localStorage.removeItem(STORAGE_KEY_USER_SESSION); if (window.YolloSecurity) window.YolloSecurity.clearSession();
       unlockedBotsInMemory.clear();
       chatView.classList.remove("active");
       homeView.classList.remove("active");
@@ -2277,7 +2294,7 @@
           const proxiedUAv = /^https?:\/\//i.test(cleanUAv) ? getProxiedImageUrl(cleanUAv) : cleanUAv;
           return `
             <div style="display:flex; align-items:center; gap:10px; padding:8px 10px; background:var(--bg-input); border-radius:11px; border:1px solid var(--border-color);">
-              <img referrerpolicy="no-referrer" src="${escapeHtml(proxiedUAv)}" onerror="handleAvatarImgError(this, '${escapeHtml(cleanUAv)}')" style="width:38px; height:38px; border-radius:50%; object-fit:cover;" />
+              <img referrerpolicy="no-referrer" src="${escapeHtml(proxiedUAv)}" data-raw="${escapeHtml(cleanUAv)}" style="width:38px; height:38px; border-radius:50%; object-fit:cover;" />
               <div style="flex:1;">
                 <div style="font-size:13.5px; font-weight:700; color:#fff;">${escapeHtml(u.name)}</div>
                 <div style="font-size:11.5px; color:#a5b4fc; direction:ltr; text-align:right;">@${escapeHtml(u.username)} • ID: ${escapeHtml(u.id)}</div>
@@ -2549,7 +2566,7 @@
     }
 
     function escapeHtml(text) {
-      return String(text || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return String(text || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
     // ==================== القائمة الجانبية وقائمة الثلاث نقاط ====================
@@ -2716,7 +2733,7 @@
         item.className = `recent-chat-item ${meta.pinned ? "pinned" : ""}`;
         item.innerHTML = `
           <div class="recent-chat-main">
-            <img referrerpolicy="no-referrer" src="${avatarSrc}" onerror="handleAvatarImgError(this, '${rawOriginal}')" alt="${escapeHtml(bot.name)}" />
+            <img referrerpolicy="no-referrer" src="${escapeHtml(avatarSrc)}" data-raw="${rawOriginal}" alt="${escapeHtml(bot.name)}" />
             <div class="recent-chat-meta">
               <div class="recent-chat-title-row">
                 ${meta.pinned ? `<span title="مثبت">📌</span>` : ""}
@@ -2865,7 +2882,7 @@
         const pill = document.createElement("div");
         pill.className = "resume-pill-card";
         pill.innerHTML = `
-          <img referrerpolicy="no-referrer" src="${avatarSrc}" onerror="handleAvatarImgError(this, '${rawOriginal}')" alt="${escapeHtml(bot.name)}" />
+          <img referrerpolicy="no-referrer" src="${escapeHtml(avatarSrc)}" data-raw="${rawOriginal}" alt="${escapeHtml(bot.name)}" />
           <span>${meta.password ? "🔒 " : ""}${escapeHtml(bot.name)}</span>
         `;
         pill.onclick = () => requestOpenBotChat(bot);
@@ -2924,7 +2941,7 @@
             ${meta.password ? `<span class="lock-badge" title="مقفلة بكلمة سر">🔒</span>` : `<span></span>`}
           </div>
           <div class="card-media">
-            <img referrerpolicy="no-referrer" src="${avatarSrc}" onerror="handleAvatarImgError(this, '${rawOriginal}')" alt="${escapeHtml(bot.name)}" loading="lazy" />
+            <img referrerpolicy="no-referrer" src="${escapeHtml(avatarSrc)}" data-raw="${rawOriginal}" alt="${escapeHtml(bot.name)}" loading="lazy" />
             <div class="chat-count-badge">💬 ${escapeHtml(bot.chatsCount || "جديد")}</div>
           </div>
           <div class="card-body">
@@ -3206,7 +3223,7 @@
         const intro = document.createElement("div");
         intro.className = "character-intro";
         intro.innerHTML = `
-          <img class="intro-avatar" referrerpolicy="no-referrer" src="${avatarSrc}" onerror="handleAvatarImgError(this, '${rawOriginal}')" />
+          <img class="intro-avatar" referrerpolicy="no-referrer" src="${escapeHtml(avatarSrc)}" data-raw="${rawOriginal}" />
           <div class="intro-name">${escapeHtml(currentBot.name)}</div>
           <div class="intro-bio">${escapeHtml(currentBot.bio)}</div>
         `;
@@ -3337,5 +3354,25 @@
       homeView.classList.remove("active");
     }
   </script>
+<script>
+(function () {
+  document.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'IMG' && t.hasAttribute('data-raw')) {
+      try { handleAvatarImgError(t, t.getAttribute('data-raw')); } catch (_) {}
+    }
+  }, true);
+  var notified = false;
+  window.addEventListener('yollo:session-lost', function () {
+    try {
+      if (typeof currentUser === 'undefined' || !currentUser || notified) return;
+      notified = true;
+      var c = window.confirm; window.confirm = function () { return true; };
+      try { performLogoutWithConfirm(); } finally { window.confirm = c; }
+      setTimeout(function () { notified = false; alert('انتهت الجلسة، سجّل الدخول من جديد.'); }, 50);
+    } catch (_) {}
+  });
+})();
+</script>
 </body>
 </html>
