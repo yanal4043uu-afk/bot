@@ -1487,20 +1487,48 @@
       let day = Number(currentStoryTime?.day || 1);
       let time = String(currentStoryTime?.time || "08:00 صباحاً");
 
+      const ordinalDays = {
+        "الأول": 1, "الاول": 1,
+        "الثاني": 2,
+        "الثالث": 3,
+        "الرابع": 4,
+        "الخامس": 5,
+        "السادس": 6,
+        "السابع": 7,
+        "الثامن": 8,
+        "التاسع": 9,
+        "العاشر": 10
+      };
+
       for (const m of matches) {
         const inner = (m[1] || m[2] || "").trim();
         if (!inner) continue;
-        if (/اليوم التالي|غداً|الغد|في اليوم القادم/i.test(inner)) {
-          day += 1; updated = true;
+
+        if (/اليوم التالي|غداً|غدا|الغد|في اليوم القادم/i.test(inner)) {
+          day += 1;
+          updated = true;
         } else {
           const dayNumMatch = inner.match(/اليوم\s*(\d+)/);
-          if (dayNumMatch) { day = Math.max(1, Number(dayNumMatch[1])); updated = true; }
+          if (dayNumMatch) {
+            day = Math.max(1, Number(dayNumMatch[1]));
+            updated = true;
+          } else {
+            for (const [word, num] of Object.entries(ordinalDays)) {
+              if (inner.includes(`اليوم ${word}`)) {
+                day = num;
+                updated = true;
+                break;
+              }
+            }
+          }
         }
-        const clockMatch = inner.match(/(\d{1,2}:\d{2}\s*(?:صباحاً|صباحا|مساءً|مساءا|ظهراً|عصراً|ليلاً|am|pm)?)/i);
+
+        const clockMatch = inner.match(/(\d{1,2}:\d{2}\s*(?:صباحاً|صباحا|صباحآ|مساءً|مساءا|مساءآ|ظهراً|ظهرا|عصراً|عصرا|ليلاً|ليلا|ص|م|am|pm)?)/i);
         if (clockMatch) {
-          time = clockMatch[1].trim(); updated = true;
-        } else if (/(صباحاً|صباحا|الصباح|فجراً|ظهراً|مساءً|مساءا|المساء|منتصف الليل|ليلاً)/i.test(inner)) {
-          time = inner.match(/(صباحاً|صباحا|الصباح|فجراً|ظهراً|مساءً|مساءا|المساء|منتصف الليل|ليلاً)/i)[1];
+          time = clockMatch[1].trim();
+          updated = true;
+        } else if (/(صباحاً|صباحا|صباحآ|الصباح|فجراً|ظهراً|مساءً|مساءا|مساءآ|المساء|منتصف الليل|ليلاً)/i.test(inner)) {
+          time = inner.match(/(صباحاً|صباحا|صباحآ|الصباح|فجراً|ظهراً|مساءً|مساءا|مساءآ|المساء|منتصف الليل|ليلاً)/i)[1];
           updated = true;
         }
       }
