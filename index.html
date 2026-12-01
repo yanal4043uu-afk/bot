@@ -2847,21 +2847,89 @@
         tools.appendChild(replyBtn);
 
         const editBtn = document.createElement("button");
-        editBtn.className = "mini-tool-btn"; editBtn.textContent = "✏️ تعديل";
-        editBtn.onclick = async () => {
-          const updated = prompt("عدّل نص الرسالة:", msg.content);
-          if (updated === null || !updated.trim() || updated.trim() === msg.content) return;
-          const res = await fetch(`${API_BASE_URL}/api/edit-message`, {
-            method: "POST", headers: getAuthHeaders(),
-            body: JSON.stringify({ botId: currentBot.botId, botKey: currentBot.id, messageId: msg.id || msg.serverId, newContent: updated.trim() })
-          });
-          const data = await res.json();
-          if (res.ok && data.ok) {
-            messages[index] = { ...messages[index], ...data.message };
-            localStorage.setItem(getStorageKey(currentBot), JSON.stringify(messages));
-            renderAllMessages();
-            showToast("تم التعديل", data.yolloUpdated ? "تم التحديث في السيرفر و Yollo ✅" : "تم حفظ التعديل ✅");
-          }
+        editBtn.className = "mini-tool-btn";
+        editBtn.textContent = "✏️ تعديل";
+        editBtn.onclick = () => {
+          if (bubble.querySelector(".inline-edit-area")) return;
+          const originalText = msg.content;
+          bubble.style.outline = "2px solid var(--warning)";
+          bubble.innerHTML = "";
+
+          const editArea = document.createElement("textarea");
+          editArea.className = "inline-edit-area";
+          editArea.value = originalText;
+          editArea.style.width = "100%";
+          editArea.style.minHeight = "95px";
+          editArea.style.background = "rgba(0,0,0,0.35)";
+          editArea.style.color = "#fff";
+          editArea.style.border = "1px solid rgba(255,255,255,0.25)";
+          editArea.style.borderRadius = "10px";
+          editArea.style.padding = "8px";
+          editArea.style.fontSize = "var(--chat-font-size)";
+
+          const actionsRow = document.createElement("div");
+          actionsRow.style.display = "flex";
+          actionsRow.style.gap = "6px";
+          actionsRow.style.marginTop = "8px";
+          actionsRow.style.justifyContent = "flex-end";
+
+          const saveEditBtn = document.createElement("button");
+          saveEditBtn.className = "mini-tool-btn accent-tool";
+          saveEditBtn.textContent = "💾 حفظ";
+
+          const cancelEditBtn = document.createElement("button");
+          cancelEditBtn.className = "mini-tool-btn";
+          cancelEditBtn.textContent = "✕ إلغاء";
+
+          cancelEditBtn.onclick = () => renderAllMessages();
+
+          saveEditBtn.onclick = async () => {
+            const newTxt = editArea.value.trim();
+            if (!newTxt || newTxt === originalText) {
+              renderAllMessages();
+              return;
+            }
+            saveEditBtn.disabled = true;
+            saveEditBtn.textContent = "⏳...";
+            const targetId = msg.id || msg.serverId;
+            try {
+              const res = await fetch(`${API_BASE_URL}/api/edit-message`, {
+                method: "POST",
+                headers: getAuthHeaders(),
+                body: JSON.stringify({
+                  botId: currentBot.botId,
+                  botKey: currentBot.id,
+                  messageId: targetId,
+                  newContent: newTxt
+                })
+              });
+              const data = await res.json();
+              if (res.ok && data.ok) {
+                messages[index] = {
+                  ...messages[index],
+                  ...data.message,
+                  role: msg.role
+                };
+              } else {
+                messages[index].content = newTxt;
+                messages[index].edited = true;
+                messages[index].role = msg.role;
+                await saveMessages();
+              }
+              localStorage.setItem(getStorageKey(currentBot), JSON.stringify(messages));
+              renderAllMessages();
+              showToast("تم التعديل", "تم تعديل الرسالة وحفظها في مكانها ✅");
+            } catch {
+              saveEditBtn.disabled = false;
+              saveEditBtn.textContent = "💾 حفظ";
+            }
+          };
+
+          actionsRow.appendChild(cancelEditBtn);
+          actionsRow.appendChild(saveEditBtn);
+          bubble.appendChild(editArea);
+          bubble.appendChild(actionsRow);
+          editArea.focus();
         };
         tools.appendChild(editBtn);
 
