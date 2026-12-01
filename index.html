@@ -2667,22 +2667,42 @@
       setTimeout(() => document.getElementById("searchInChatInput").focus(), 50);
     };
     document.getElementById("closeSearchChatBtn").onclick = () => document.getElementById("searchChatModal").classList.remove("open");
-    document.getElementById("searchInChatInput").oninput = (e) => {
+        document.getElementById("searchInChatInput").oninput = (e) => {
       const q = e.target.value.trim().toLowerCase();
       const box = document.getElementById("searchInChatResults");
       if (!q) { box.innerHTML = ""; return; }
-      const hits = messages.filter(m => m.type !== "image" && (m.content || "").toLowerCase().includes(q));
-      if (!hits.length) { box.innerHTML = `<p style="font-size:12px; color:var(--text-action);">لا توجد نتائج.</p>`; return; }
+
+      const hits = [];
+      messages.forEach((m, idx) => {
+        if (m.type !== "image" && (m.content || "").toLowerCase().includes(q)) {
+          hits.push({ msg: m, index: idx });
+        }
+      });
+
+      if (!hits.length) {
+        box.innerHTML = `<p style="font-size:12px; color:var(--text-action);">لا توجد نتائج.</p>`;
+        return;
+      }
+
       box.innerHTML = "";
-      hits.forEach(m => {
+      hits.forEach(({ msg: m, index }) => {
         const div = document.createElement("div");
-        div.className = "list-card"; div.style.cursor = "pointer";
+        div.className = "list-card";
+        div.style.cursor = "pointer";
         div.innerHTML = `<strong style="color:#a5b4fc; font-size:11px;">${m.role === "user" ? "أنت" : escapeHtml(currentBot.name)}</strong><div>${escapeHtml(stripMoodTag(m.content).slice(0, 130))}</div>`;
         div.onclick = () => {
           document.getElementById("searchChatModal").classList.remove("open");
           visibleMessagesLimit = messages.length;
           renderAllMessages();
-          scrollToMessageById(m.id || m.serverId);
+          requestAnimationFrame(() => {
+            const allRows = document.querySelectorAll("#chatContainer .msg-row");
+            const targetEl = allRows[index] || (m.id ? document.querySelector(`[data-msg-id="${CSS.escape(String(m.id))}"]`) : null);
+            if (targetEl) {
+              targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+              targetEl.classList.add("highlight-flash");
+              setTimeout(() => targetEl.classList.remove("highlight-flash"), 1600);
+            }
+          });
         };
         box.appendChild(div);
       });
