@@ -85,7 +85,7 @@
       font-size: 12.5px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
       pointer-events: auto;
-      animation: fadeIn 0.25s ease;
+      animation: fadeIn 0.22s ease;
     }
     .toast-item strong { display: block; color: #a5b4fc; margin-bottom: 2px; }
 
@@ -154,13 +154,13 @@
     @keyframes emojiGear { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
     /* ==================== القائمة الجانبية ==================== */
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(5px); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 40; }
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(5px); opacity: 0; pointer-events: none; transition: opacity 0.22s ease; z-index: 40; }
     .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
     .sidebar-drawer {
       position: fixed; top: 0; right: 0; bottom: 0; width: min(325px, 88vw);
       background: linear-gradient(180deg, #0e1424 0%, #090d16 100%);
       border-left: 1px solid var(--border-strong); transform: translateX(105%);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); z-index: 45;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); z-index: 45;
       display: flex; flex-direction: column; overflow: hidden; box-shadow: -14px 0 38px rgba(0, 0, 0, 0.65);
     }
     .sidebar-drawer.open { transform: translateX(0); }
@@ -177,7 +177,7 @@
     .drawer-scroll { flex: 1; overflow-y: auto; padding: 14px 13px; display: flex; flex-direction: column; gap: 14px; }
     .drawer-block { background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color); border-radius: 15px; padding: 10px; display: flex; flex-direction: column; gap: 7px; }
     .drawer-section-title { font-size: 11px; font-weight: 700; color: var(--text-action); padding: 0 4px 2px; display: flex; align-items: center; justify-content: space-between; }
-    .drawer-item { width: 100%; background: rgba(255, 255, 255, 0.025); border: 1px solid transparent; color: var(--text-primary); padding: 9px 11px; border-radius: 11px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; cursor: pointer; text-align: right; transition: background 0.16s ease; }
+    .drawer-item { width: 100%; background: rgba(255, 255, 255, 0.025); border: 1px solid transparent; color: var(--text-primary); padding: 9px 11px; border-radius: 11px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; cursor: pointer; text-align: right; transition: background 0.15s ease; }
     .drawer-item:hover { background: rgba(255, 255, 255, 0.06); }
     .drawer-item.create-highlight { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 26%, transparent), color-mix(in srgb, var(--accent-secondary) 14%, transparent)); border-color: color-mix(in srgb, var(--accent) 48%, transparent); }
     .drawer-item-left { display: flex; align-items: center; gap: 9px; }
@@ -225,7 +225,7 @@
     .filter-section { padding: 8px 14px 6px; background-color: var(--bg-main); }
     .pill-tabs { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; }
     .pill-tabs::-webkit-scrollbar { display: none; }
-    .filter-pill { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-action); padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .filter-pill { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-action); padding: 6px 13px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
     .filter-pill.active { background: linear-gradient(135deg, var(--accent), var(--accent-secondary)); color: #fff; border-color: transparent; box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 35%, transparent); }
     .filter-pill .pill-count { background: rgba(255, 255, 255, 0.12); padding: 1px 6px; border-radius: 999px; font-size: 10px; }
 
@@ -234,7 +234,7 @@
     @media (min-width: 600px) { .bots-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (min-width: 860px) { .bots-grid { grid-template-columns: repeat(4, 1fr); } }
 
-    .bot-card { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; position: relative; transition: transform 0.18s ease, border-color 0.18s ease; }
+    .bot-card { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; position: relative; transition: transform 0.16s ease, border-color 0.16s ease; }
     .bot-card.is-custom-card { border-color: color-mix(in srgb, var(--accent) 34%, var(--border-color)); }
     .bot-card:active { transform: scale(0.98); border-color: var(--accent); }
     .card-top-badges { position: absolute; top: 8px; right: 8px; left: 8px; z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: 4px; }
@@ -256,7 +256,68 @@
     .tag-chip { background: rgba(255, 255, 255, 0.07); color: #e2e8f0; font-size: 10px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
     .empty-state { grid-column: 1 / -1; text-align: center; padding: 40px 16px; color: var(--text-action); font-size: 13.5px; }
 
-    /* ==================== هيدر المحادثة المدمج والنظيف (سطر واحد فقط) ==================== */
+    /* ==================== بطاقات المجموعات واختيار الشخصيات بالصور ==================== */
+    .group-card-grid { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; }
+    .group-row-card {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 15px;
+      padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 11px;
+      cursor: pointer; transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .group-row-card:hover { border-color: var(--accent); }
+    .group-row-main { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
+    .group-avatar-circle { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); flex-shrink: 0; background: #1e293b; }
+    .group-bots-avatars-stack { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+    .mini-bot-chip {
+      display: inline-flex; align-items: center; gap: 5px; background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-color); padding: 2px 8px 2px 3px; border-radius: 999px; font-size: 11px; color: #e5e7eb;
+    }
+    .mini-bot-chip img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; object-position: top center; }
+
+    .bot-picker-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+      max-height: 220px; overflow-y: auto; padding: 4px;
+    }
+    .bot-picker-item {
+      display: flex; align-items: center; gap: 8px; padding: 7px 9px;
+      background: rgba(255, 255, 255, 0.03); border: 1.5px solid var(--border-color);
+      border-radius: 12px; cursor: pointer; transition: all 0.15s ease; min-width: 0;
+    }
+    .bot-picker-item.selected {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+    .bot-picker-item img {
+      width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: top center; flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+    }
+    .bot-picker-item span {
+      font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* شريط المنشن @ فوق حقل الكتابة في المجموعة */
+    .mention-popup-bar {
+      display: none; gap: 8px; padding: 8px 12px; overflow-x: auto;
+      background: rgba(17, 23, 36, 0.98); border-top: 1px solid var(--accent);
+      scrollbar-width: none; position: relative; z-index: 5;
+    }
+    .mention-popup-bar.open { display: flex; }
+    .mention-bot-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-strong);
+      color: #fff; padding: 5px 11px 5px 6px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+    }
+    .mention-bot-pill:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); }
+    .mention-bot-pill img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; object-position: top center; border: 1.5px solid var(--accent); }
+
+    .join-group-footer {
+      background: var(--bg-header); border-top: 1px solid var(--border-color);
+      padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+      display: none; justify-content: center; align-items: center; z-index: 4;
+    }
+    .join-group-footer.open { display: flex; }
+
+    /* ==================== هيدر المحادثة المدمج ==================== */
     .ambient-bg { position: absolute; inset: 0; background-size: cover; background-position: top center; filter: blur(44px) saturate(1.25); opacity: var(--ambient-opacity); pointer-events: none; z-index: 0; transform: scale(1.12); transition: filter 0.8s ease, opacity 0.6s ease; }
     .atmosphere-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(circle at 50% 35%, var(--atmo-color), transparent 72%); box-shadow: inset 0 0 70px var(--atmo-color); transition: background 0.85s ease, box-shadow 0.85s ease; }
     #chatView.atmo-tension .atmosphere-overlay { animation: tensionPulse 2.4s ease-in-out infinite; }
@@ -268,7 +329,6 @@
     @keyframes romanticBreathe { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
     @keyframes shockFlash { 0% { background-color: rgba(245, 158, 11, 0.32); } 100% { background-color: transparent; } }
 
-    /* وضع القراءة المريحة */
     #chatView.reading-mode .quick-bar,
     #chatView.reading-mode .format-toolbar,
     #chatView.reading-mode .director-bar,
@@ -297,70 +357,13 @@
       z-index: 10;
       flex-shrink: 0;
     }
-    .chat-header-right {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-      flex: 1;
-    }
-    .back-btn {
-      background: var(--bg-input);
-      border: 1px solid var(--border-color);
-      color: #fff;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      font-size: 15px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .bot-profile {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-      flex: 1;
-    }
-    .header-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: top center;
-      flex-shrink: 0;
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
-    }
-    .bot-info {
-      min-width: 0;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .bot-info h1 {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      line-height: 1.25;
-    }
-    .status-line {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      color: var(--text-action);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .chat-header-right { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+    .back-btn { background: var(--bg-input); border: 1px solid var(--border-color); color: #fff; width: 34px; height: 34px; border-radius: 10px; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .bot-profile { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+    .header-avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: top center; flex-shrink: 0; border: 1.5px solid rgba(255, 255, 255, 0.22); }
+    .bot-info { min-width: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .bot-info h1 { font-size: 14.5px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+    .status-line { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-action); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background-color: var(--success); flex-shrink: 0; }
     .status-dot.typing { background-color: #f59e0b; animation: pulse 1s infinite; }
     .meta-sep { opacity: 0.4; }
@@ -368,53 +371,11 @@
     .save-status-pill { font-size: 10px; color: #6ee7b7; }
 
     .header-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .chat-more-btn {
-      background: var(--bg-input);
-      border: 1px solid var(--border-color);
-      color: #fff;
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-    .chat-more-btn.has-memory::after {
-      content: "";
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
+    .chat-more-btn { background: var(--bg-input); border: 1px solid var(--border-color); color: #fff; width: 36px; height: 36px; border-radius: 10px; font-size: 18px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; }
+    .chat-more-btn.has-memory::after { content: ""; position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 
-    /* شبكة أدوات المحادثة المنبثقة */
-    .chat-tools-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-    }
-    .chat-tool-tile {
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid var(--border-color);
-      border-radius: 13px;
-      padding: 12px 10px;
-      color: #f3f4f6;
-      font-size: 12.5px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      text-align: right;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
+    .chat-tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .chat-tool-tile { background: rgba(255, 255, 255, 0.035); border: 1px solid var(--border-color); border-radius: 13px; padding: 12px 10px; color: #f3f4f6; font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 8px; cursor: pointer; text-align: right; transition: background 0.15s ease, border-color 0.15s ease; }
     .chat-tool-tile:hover { background: rgba(255, 255, 255, 0.07); border-color: var(--accent); }
     .chat-tool-tile.active-tile { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
     .chat-tool-tile.danger-tile { color: #fca5a5; border-color: rgba(239, 68, 68, 0.3); }
@@ -436,20 +397,11 @@
     .msg-row.system { align-self: center; max-width: 90%; }
     .msg-row.highlight-flash .bubble { box-shadow: 0 0 0 2px #fbbf24, 0 0 22px rgba(251, 191, 36, 0.45) !important; }
 
-    .msg-avatar { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; object-position: top center; flex-shrink: 0; margin-top: 2px; border: 1px solid rgba(255, 255, 255, 0.18); }
+    .msg-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: top center; flex-shrink: 0; margin-top: 2px; border: 1.5px solid rgba(255, 255, 255, 0.22); }
     .msg-content-wrap { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
     .msg-sender-label { font-size: 11px; font-weight: 700; color: #a5b4fc; padding: 0 4px; }
 
-    .reply-quote-box {
-      background: rgba(0, 0, 0, 0.28);
-      border-right: 3px solid #a5b4fc;
-      padding: 5px 8px;
-      border-radius: 8px;
-      margin-bottom: 6px;
-      font-size: 11.5px;
-      cursor: pointer;
-      color: #cbd5e1;
-    }
+    .reply-quote-box { background: rgba(0, 0, 0, 0.28); border-right: 3px solid #a5b4fc; padding: 5px 8px; border-radius: 8px; margin-bottom: 6px; font-size: 11.5px; cursor: pointer; color: #cbd5e1; }
     .reply-quote-box strong { display: block; color: #e0e7ff; font-size: 11px; margin-bottom: 2px; }
 
     .bubble { padding: 11px 14px; border-radius: 16px; line-height: 1.72; font-size: var(--chat-font-size); white-space: pre-wrap; word-wrap: break-word; backdrop-filter: blur(8px); transition: box-shadow 0.4s ease; }
@@ -477,32 +429,14 @@
     .typing-dots span.dot:nth-child(2) { animation-delay: 0.15s; }
     .typing-dots span.dot:nth-child(3) { animation-delay: 0.3s; }
 
-    /* شريط الرد على رسالة فوق مربع الكتابة */
-    .reply-preview-bar {
-      display: none; align-items: center; justify-content: space-between; gap: 10px;
-      background: #131b2c; border-top: 1px solid var(--accent); padding: 7px 12px; z-index: 3;
-    }
+    .reply-preview-bar { display: none; align-items: center; justify-content: space-between; gap: 10px; background: #131b2c; border-top: 1px solid var(--accent); padding: 7px 12px; z-index: 3; }
     .reply-preview-bar.open { display: flex; }
     .reply-preview-text { font-size: 12px; color: #cbd5e1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .reply-preview-text strong { color: #a5b4fc; margin-left: 5px; }
 
-    /* أزرار تليجرام العائمة داخل المجموعات */
-    .group-fab-stack {
-      position: absolute; bottom: 72px; left: 14px; z-index: 15;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .group-fab-btn {
-      width: 40px; height: 40px; border-radius: 50%;
-      background: rgba(17, 23, 36, 0.94); border: 1px solid var(--border-strong);
-      color: #fff; font-size: 16px; font-weight: 800; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55); position: relative;
-    }
-    .group-fab-btn .fab-badge {
-      position: absolute; top: -4px; right: -4px; background: var(--accent); color: #fff;
-      font-size: 10px; min-width: 17px; height: 17px; border-radius: 999px;
-      display: none; align-items: center; justify-content: center; padding: 0 4px;
-    }
+    .group-fab-stack { position: absolute; bottom: 72px; left: 14px; z-index: 15; display: flex; flex-direction: column; gap: 8px; }
+    .group-fab-btn { width: 40px; height: 40px; border-radius: 50%; background: rgba(17, 23, 36, 0.94); border: 1px solid var(--border-strong); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55); position: relative; }
+    .group-fab-btn .fab-badge { position: absolute; top: -4px; right: -4px; background: var(--accent); color: #fff; font-size: 10px; min-width: 17px; height: 17px; border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 4px; }
     .group-fab-btn .fab-badge.show { display: flex; }
 
     .director-bar { display: none; gap: 6px; padding: 6px 12px; overflow-x: auto; background-color: rgba(12, 17, 29, 0.96); border-top: 1px solid var(--border-color); scrollbar-width: none; position: relative; z-index: 2; }
@@ -528,7 +462,7 @@
     .modal-backdrop.open { display: flex; }
     .modal-backdrop.bottom-sheet { align-items: flex-end; padding: 0; }
     .modal { background: #111724; border: 1px solid var(--border-strong); border-radius: 18px; padding: 18px; width: 100%; max-width: 470px; display: flex; flex-direction: column; gap: 12px; max-height: 90dvh; overflow-y: auto; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65); }
-    .bottom-sheet .modal { max-width: 560px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; padding: 20px 18px calc(20px + env(safe-area-inset-bottom)); animation: slideUp 0.24s ease-out; }
+    .bottom-sheet .modal { max-width: 560px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; padding: 20px 18px calc(20px + env(safe-area-inset-bottom)); animation: slideUp 0.22s ease-out; }
     .modal h2 { font-size: 16px; color: #fff; }
     .modal label { font-size: 12px; color: var(--text-action); display: block; margin-bottom: 4px; }
     .modal input, .modal textarea, .modal select { width: 100%; background: var(--bg-input); border: 1px solid var(--border-color); color: #fff; padding: 9px 11px; border-radius: 9px; font-size: 13px; min-height: 38px; outline: none; }
@@ -718,7 +652,7 @@
         </div>
         <div id="drawerRecentList"></div>
         <button class="drawer-item" id="navArchiveBtn" style="margin-top:4px; border-color:rgba(245,158,11,0.3);">
-          <span class="drawer-item-left">📦 الأرشيف المحمي 🔒</span>
+          <span class="drawer-item-left">📦 الأرشيف</span>
           <span class="drawer-badge" id="archivedCountBadge">0</span>
         </button>
       </div>
@@ -763,11 +697,11 @@
         <button class="menu-btn" id="openDrawerHomeBtn" title="القائمة">☰</button>
         <div class="brand">
           <span>Yollo RP</span>
-          <span class="brand-badge">v3.0</span>
+          <span class="brand-badge">v3.1</span>
         </div>
       </div>
       <div class="search-box">
-        <input type="search" id="searchInput" placeholder="ابحث عن شخصية..." />
+        <input type="search" id="searchInput" placeholder="ابحث عن شخصية أو مجموعة..." />
       </div>
       <button class="menu-btn" id="openNotifBtn" title="مركز الإشعارات">
         🔔
@@ -784,10 +718,10 @@
       <div class="pill-tabs" id="categoryTabs">
         <button class="filter-pill active" data-filter="all">الكل ✨ <span class="pill-count" id="countAll">0</span></button>
         <button class="filter-pill" data-filter="favorites">المفضلة ❤️ <span class="pill-count" id="countFav">0</span></button>
-        <button class="filter-pill" data-filter="female">أنثى ♀ <span class="pill-count" id="countFemale">0</span></button>
-        <button class="filter-pill" data-filter="anime">أنيمي <span class="pill-count" id="countAnime">0</span></button>
         <button class="filter-pill" data-filter="story">قصة <span class="pill-count" id="countStory">0</span></button>
         <button class="filter-pill" data-filter="custom">مخصصة ⭐ <span class="pill-count" id="countCustom">0</span></button>
+        <button class="filter-pill" data-filter="groups">المجموعات 👥 <span class="pill-count" id="countGroups">0</span></button>
+        <button class="filter-pill" data-filter="my_groups">مجموعاتي 👑 <span class="pill-count" id="countMyGroups">0</span></button>
       </div>
     </div>
 
@@ -796,7 +730,7 @@
     </div>
   </section>
 
-  <!-- ==================== 2. واجهة المحادثة الفردية (هيدر نظيف ومدمج) ==================== -->
+  <!-- ==================== 2. واجهة المحادثة الفردية ==================== -->
   <section id="chatView" class="view">
     <div class="ambient-bg" id="ambientBg"></div>
     <div class="atmosphere-overlay" id="atmosphereOverlay"></div>
@@ -860,10 +794,13 @@
     <header class="chat-header">
       <div class="chat-header-right">
         <button class="back-btn" id="groupBackBtn" title="العودة">→</button>
-        <div class="bot-info">
-          <h1 id="groupHeaderName">مجموعة</h1>
-          <div class="status-line">
-            <span id="groupHeaderMeta" style="color:#a5b4fc;">---</span>
+        <div class="bot-profile">
+          <img class="header-avatar" id="groupHeaderAvatar" referrerpolicy="no-referrer" src="https://d.top4top.io/p_39776f6w21.jpg" alt="" />
+          <div class="bot-info">
+            <h1 id="groupHeaderName">مجموعة</h1>
+            <div class="status-line">
+              <span id="groupHeaderMeta" style="color:#a5b4fc;">---</span>
+            </div>
           </div>
         </div>
       </div>
@@ -883,13 +820,22 @@
       <button type="button" class="group-fab-btn" id="groupScrollBottomFab" title="النزول لآخر المحادثة">⬇️</button>
     </div>
 
-    <div class="input-area">
-      <textarea id="groupMsgInput" rows="1" placeholder="اكتب رسالتك... استخدم @اسم_البوت للمنشن"></textarea>
+    <!-- شريط المنشن @ بالصور الدائرية فوق حقل الكتابة -->
+    <div class="mention-popup-bar" id="groupMentionBar"></div>
+
+    <!-- شريط الإرسال للأعضاء -->
+    <div class="input-area" id="groupInputArea">
+      <textarea id="groupMsgInput" rows="1" placeholder="اكتب رسالتك... اكتب @ لاختيار شخصية"></textarea>
       <button id="groupSendBtn" class="send-primary-btn">إرسال</button>
+    </div>
+
+    <!-- زر الانضمام للمجموعة مثل تيليجرام لمن دخل عبر رابط دعوة -->
+    <div class="join-group-footer" id="groupJoinFooter">
+      <button type="button" class="primary-cta" id="joinGroupConfirmBtn" style="max-width:340px;">➕ انضمام إلى المجموعة</button>
     </div>
   </section>
 
-  <!-- ==================== نافذة أدوات المحادثة المجمعة (Bottom Sheet) ==================== -->
+  <!-- ==================== نافذة أدوات المحادثة المجمعة ==================== -->
   <div class="modal-backdrop bottom-sheet" id="chatToolsSheet">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -904,6 +850,103 @@
         <button type="button" class="chat-tool-tile" id="chatPersonaQuickBtn">🎭 هويتك في القصة</button>
         <button type="button" class="chat-tool-tile" id="openDrawerFromChatToolBtn">☰ القائمة الجانبية</button>
         <button type="button" class="chat-tool-tile danger-tile" id="clearBtn" style="grid-column: 1 / -1; justify-content: center;">🗑️ مسح رسائل المحادثة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة المجموعات وإنشاء مجموعة جديدة ==================== -->
+  <div class="modal-backdrop" id="groupsModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>👥 المجموعات متعددة الشخصيات</h2>
+        <button class="close-drawer-btn" id="closeGroupsModalBtn">✕</button>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">✨ إنشاء مجموعة جديدة (حد أقصى 3 شخصيات)</div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img id="newGroupAvatarPreview" src="https://d.top4top.io/p_39776f6w21.jpg" style="width:48px; height:48px; border-radius:50%; object-fit:cover; border:2px solid var(--accent); flex-shrink:0;" />
+          <div style="flex:1; display:flex; flex-direction:column; gap:6px;">
+            <input type="text" id="newGroupNameInput" placeholder="اسم المجموعة..." />
+            <label class="mini-tool-btn" style="cursor:pointer; text-align:center;">
+              📷 اختيار صورة للمجموعة
+              <input type="file" id="newGroupAvatarFileInput" accept="image/*" hidden />
+            </label>
+          </div>
+        </div>
+        <div style="font-size:11.5px; color:var(--text-action); margin-top:2px;">اختر الشخصيات (بالصور والأسماء):</div>
+        <div class="bot-picker-grid" id="newGroupBotsPickerGrid"></div>
+        <button class="primary-cta" id="createGroupBtn">✨ إنشاء المجموعة الآن</button>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">مجموعاتك الحالية</div>
+        <div id="groupsListContainer" style="display:flex; flex-direction:column; gap:8px; max-height:180px; overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة إدارة المجموعة + رابط الدعوة + منع التكرار ==================== -->
+  <div class="modal-backdrop" id="groupManageModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>⚙️ إدارة المجموعة</h2>
+        <button class="close-drawer-btn" id="closeGroupManageBtn">✕</button>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">🔗 رابط الدعوة للمجموعة (انسخه وأرسله لأي شخص)</div>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="groupInviteLinkInput" dir="ltr" readonly style="font-size:11.5px;" />
+          <button class="icon-btn" style="background:var(--accent); border-color:var(--accent);" id="copyGroupInviteLinkBtn">نسخ 🔗</button>
+        </div>
+      </div>
+
+      <div class="settings-group" id="groupAdminInviteSection">
+        <div class="settings-group-title">📩 دعوة مباشرة عبر ID أو @username</div>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="inviteMemberInput" placeholder="ID أو username" />
+          <button class="icon-btn" style="background:var(--accent); border-color:var(--accent);" id="sendGroupInviteBtn">دعوة</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">الشخصيات في المجموعة (حد أقصى 3 — بدون تكرار)</div>
+        <div id="groupManageBotsList" style="display:flex; flex-direction:column; gap:6px;"></div>
+        <div id="groupAddBotRow" style="display:flex; gap:6px; margin-top:4px;">
+          <select id="groupAddBotSelect"></select>
+          <button class="icon-btn" id="groupAddBotConfirmBtn">➕ إضافة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة الأرشيف المستقل ==================== -->
+  <div class="modal-backdrop" id="archiveModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>📦 الأرشيف</h2>
+        <button class="close-drawer-btn" id="closeArchiveModalBtn">✕</button>
+      </div>
+
+      <div id="archivePinGate" style="display:none; flex-direction:column; gap:10px;">
+        <p id="archivePinMsg" style="font-size:12.5px; color:var(--text-action);">أدخل كلمة سر الأرشيف الخاصة لفتحه:</p>
+        <input type="password" id="archivePinInput" placeholder="كلمة سر الأرشيف..." />
+        <button class="primary-cta" id="submitArchivePinBtn">فتح الأرشيف 🔓</button>
+      </div>
+
+      <div id="archiveListPane" style="display:none; flex-direction:column; gap:10px;">
+        <div id="archivedChatsItems" style="display:flex; flex-direction:column; gap:8px; max-height:240px; overflow-y:auto;"></div>
+        <div class="settings-group">
+          <div class="settings-group-title">🔐 حماية الأرشيف بكلمة سر مخصصة</div>
+          <p id="archivePinStatusDesc" style="font-size:11.5px; color:var(--text-action);">الأرشيف مفتوح حالياً. يمكنك تعيين كلمة سر مخصصة مستقلة عن كلمة سر حسابك.</p>
+          <input type="password" id="archiveCurrentPinInput" placeholder="كلمة السر الحالية (إذا كانت مفعّلة)" style="display:none;" />
+          <input type="password" id="archiveNewPinInput" placeholder="كلمة سر الأرشيف الجديدة (3 أحرف على الأقل)" />
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="primary-cta" id="saveArchiveCustomPinBtn">💾 حفظ / تغيير كلمة سر الأرشيف</button>
+            <button type="button" class="secondary-cta" id="removeArchiveCustomPinBtn" style="width:auto; padding:0 12px; display:none;">إلغاء القفل</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -965,42 +1008,6 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" id="groupsModal">
-    <div class="modal">
-      <h2>👥 المجموعات متعددة الشخصيات</h2>
-      <div id="groupsListContainer" style="display:flex; flex-direction:column; gap:8px; max-height:200px; overflow-y:auto;"></div>
-      <div class="settings-group">
-        <div class="settings-group-title">إنشاء مجموعة جديدة (حد أقصى 3 شخصيات)</div>
-        <input type="text" id="newGroupNameInput" placeholder="اسم المجموعة..." />
-        <div id="newGroupBotsCheckboxes" style="display:flex; flex-direction:column; gap:5px; max-height:130px; overflow-y:auto; padding:4px;"></div>
-        <button class="primary-cta" id="createGroupBtn">✨ إنشاء المجموعة</button>
-      </div>
-      <div class="modal-actions"><button class="icon-btn" id="closeGroupsModalBtn">إغلاق</button></div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="groupManageModal">
-    <div class="modal">
-      <h2>⚙️ إدارة المجموعة</h2>
-      <div class="settings-group">
-        <div class="settings-group-title">دعوة مستخدم عبر ID أو @username (للمدير فقط)</div>
-        <div style="display:flex; gap:6px;">
-          <input type="text" id="inviteMemberInput" placeholder="ID أو username" />
-          <button class="icon-btn" style="background:var(--accent); border-color:var(--accent);" id="sendGroupInviteBtn">دعوة</button>
-        </div>
-      </div>
-      <div class="settings-group">
-        <div class="settings-group-title">الشخصيات في المجموعة (حد أقصى 3)</div>
-        <div id="groupManageBotsList" style="display:flex; flex-direction:column; gap:6px;"></div>
-        <div style="display:flex; gap:6px; margin-top:4px;">
-          <select id="groupAddBotSelect"></select>
-          <button class="icon-btn" id="groupAddBotConfirmBtn">➕ إضافة</button>
-        </div>
-      </div>
-      <div class="modal-actions"><button class="icon-btn" id="closeGroupManageBtn">إغلاق</button></div>
-    </div>
-  </div>
-
   <div class="modal-backdrop" id="notificationsModal">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1027,19 +1034,6 @@
       <h2 id="botStatsTitle">📊 إحصائيات الشخصية</h2>
       <div class="stats-grid" id="botStatsGrid"></div>
       <div class="modal-actions"><button class="icon-btn" id="closeBotStatsBtn">إغلاق</button></div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="archiveModal">
-    <div class="modal">
-      <h2>📦 الأرشيف المحمي 🔒</h2>
-      <div id="archivePinGate" style="display:flex; flex-direction:column; gap:10px;">
-        <p id="archivePinMsg" style="font-size:12.5px; color:var(--text-action);">أدخل كلمة سر الأرشيف لفتحه:</p>
-        <input type="password" id="archivePinInput" placeholder="كلمة سر الأرشيف..." />
-        <button class="primary-cta" id="submitArchivePinBtn">فتح الأرشيف 🔓</button>
-      </div>
-      <div id="archiveListPane" style="display:none; flex-direction:column; gap:8px; max-height:300px; overflow-y:auto;"></div>
-      <div class="modal-actions"><button class="icon-btn" id="closeArchiveModalBtn">إغلاق</button></div>
     </div>
   </div>
 
@@ -1076,7 +1070,7 @@
 
       <div class="settings-group">
         <div class="settings-group-title">📋 ملخص نشاطات الحساب</div>
-        <div id="activitySummaryBox" style="font-size:12px; color:#cbd5e1; line-height:1.7;">جاري التحميل...</div>
+        <div id="activitySummaryBox" style="font-size:12px; color:#cbd5e1; line-height:1.7;">جاري التحديث...</div>
       </div>
 
       <div class="settings-group">
@@ -1086,14 +1080,9 @@
       </div>
 
       <div class="settings-group">
-        <div class="settings-group-title">💾 النسخ الاحتياطي والاستعادة (JSON)</div>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="secondary-cta" id="exportFullJsonBtn">⬇️ تصدير الكل (.json)</button>
-          <label class="secondary-cta" style="text-align:center; cursor:pointer; display:flex; align-items:center; justify-content:center;">
-            ⬆️ استعادة (.json)
-            <input type="file" id="importFullJsonInput" accept=".json" hidden />
-          </label>
-        </div>
+        <div class="settings-group-title">💾 النسخ الاحتياطي الآمن للمحادثات</div>
+        <p style="font-size:11.5px; color:var(--text-action);">يُصدّر سجل المحادثات (اليوم والوقت ورسالة المستخدم ورد البوت) بصيغة آمنة ونظيفة.</p>
+        <button type="button" class="secondary-cta" id="exportCleanBackupBtn">⬇️ تصدير المحادثات (.txt)</button>
       </div>
 
       <div class="settings-group">
@@ -1287,18 +1276,26 @@
     let pendingEditedAccountAvatar = "";
     let lastSummaryTxt = "";
     let lastSummaryBotName = "chat";
+
+    let cachedJoinedGroups = [];
+    let cachedMyCreatedGroups = [];
+    let newGroupCustomAvatarBase64 = "";
+    let selectedNewGroupBotIds = [];
     let currentGroup = null;
+    let currentGroupIsMember = true;
     let groupCooldownInterval = null;
+
+    let cachedNotifications = [];
     let knownNotifIds = new Set();
     let notifPollInterval = null;
-    let archiveUnlocked = false;
+    let archiveUnlockedThisSession = false;
 
     try {
       currentUser = JSON.parse(localStorage.getItem(STORAGE_KEY_USER_SESSION) || "null");
       serverBots = JSON.parse(localStorage.getItem(STORAGE_KEY_SERVER_BOTS_CACHE) || "[]");
     } catch {}
 
-    // ==================== أدوات عامة و Toast ====================
+    // ==================== أدوات عامة ====================
     function showToast(title, body) {
       const container = document.getElementById("toastContainer");
       const el = document.createElement("div");
@@ -1306,7 +1303,7 @@
       el.innerHTML = `<strong>${escapeHtml(title)}</strong><div>${escapeHtml(body)}</div>`;
       container.appendChild(el);
       playUiPop(660);
-      setTimeout(() => el.remove(), 4500);
+      setTimeout(() => el.remove(), 4200);
     }
 
     function escapeHtml(text) {
@@ -1325,7 +1322,9 @@
 
     function resolveBotAvatar(bot) {
       if (!bot) return FALLBACK_AVATAR;
-      const rawUrl = String(bot.avatarUrl || bot.avatar || bot.imageUrl || bot.image || bot.cover || "").trim();
+      const rawUrl = typeof bot === "string"
+        ? bot
+        : String(bot.avatarUrl || bot.avatar || bot.imageUrl || bot.image || bot.cover || "").trim();
       if (!rawUrl || isCartoonGeneratedUrl(rawUrl)) return FALLBACK_AVATAR;
       if (/^data:image\//i.test(rawUrl)) return rawUrl;
       if (rawUrl.startsWith("//")) return getProxiedImageUrl(`https:${rawUrl}`);
@@ -1425,7 +1424,7 @@
     const DEFAULT_BOTS = [{
       id: "bot_148005", botId: 148005, sessionId: 21702378, name: "Cow Girl Emma",
       avatarUrl: "https://d.top4top.io/p_39776f6w21.jpg", chatsCount: "4.0m", isCustom: false,
-      categories: ["all", "female", "anime", "story"], tags: ["cowgirl", "رعب", "قصة"],
+      categories: ["all", "story"], tags: ["cowgirl", "رعب", "قصة"],
       bio: 'Emma is a little dense cow girl. She does have a very positive energy. Emma loves to bake, insisting on you trying her food. Food she baked with her “secret ingredient”.',
       greeting: "*You recently inherited a farm from your grandparents...*\n“Hello, master.”",
       sendWelcomeImage: true,
@@ -1478,7 +1477,7 @@
       if (playSound) playUiPop(theme.freq);
     }
 
-    // ==================== نظام الوقت اليدوي داخل *...* أو (...) فقط ====================
+    // ==================== نظام الوقت اليدوي ====================
     function parseManualStoryTime(userText, currentStoryTime) {
       const matches = [...String(userText || "").matchAll(/\*([^*]+)\*|\(([^)]+)\)/g)];
       if (!matches.length) return null;
@@ -1488,16 +1487,8 @@
       let time = String(currentStoryTime?.time || "08:00 صباحاً");
 
       const ordinalDays = {
-        "الأول": 1, "الاول": 1,
-        "الثاني": 2,
-        "الثالث": 3,
-        "الرابع": 4,
-        "الخامس": 5,
-        "السادس": 6,
-        "السابع": 7,
-        "الثامن": 8,
-        "التاسع": 9,
-        "العاشر": 10
+        "الأول": 1, "الاول": 1, "الثاني": 2, "الثالث": 3, "الرابع": 4,
+        "الخامس": 5, "السادس": 6, "السابع": 7, "الثامن": 8, "التاسع": 9, "العاشر": 10
       };
 
       for (const m of matches) {
@@ -1505,28 +1496,21 @@
         if (!inner) continue;
 
         if (/اليوم التالي|غداً|غدا|الغد|في اليوم القادم/i.test(inner)) {
-          day += 1;
-          updated = true;
+          day += 1; updated = true;
         } else {
           const dayNumMatch = inner.match(/اليوم\s*(\d+)/);
           if (dayNumMatch) {
-            day = Math.max(1, Number(dayNumMatch[1]));
-            updated = true;
+            day = Math.max(1, Number(dayNumMatch[1])); updated = true;
           } else {
             for (const [word, num] of Object.entries(ordinalDays)) {
-              if (inner.includes(`اليوم ${word}`)) {
-                day = num;
-                updated = true;
-                break;
-              }
+              if (inner.includes(`اليوم ${word}`)) { day = num; updated = true; break; }
             }
           }
         }
 
         const clockMatch = inner.match(/(\d{1,2}:\d{2}\s*(?:صباحاً|صباحا|صباحآ|مساءً|مساءا|مساءآ|ظهراً|ظهرا|عصراً|عصرا|ليلاً|ليلا|ص|م|am|pm)?)/i);
         if (clockMatch) {
-          time = clockMatch[1].trim();
-          updated = true;
+          time = clockMatch[1].trim(); updated = true;
         } else if (/(صباحاً|صباحا|صباحآ|الصباح|فجراً|ظهراً|مساءً|مساءا|مساءآ|المساء|منتصف الليل|ليلاً)/i.test(inner)) {
           time = inner.match(/(صباحاً|صباحا|صباحآ|الصباح|فجراً|ظهراً|مساءً|مساءا|مساءآ|المساء|منتصف الليل|ليلاً)/i)[1];
           updated = true;
@@ -1715,15 +1699,22 @@
       currentUser = userObj;
       localStorage.setItem(STORAGE_KEY_USER_SESSION, JSON.stringify(userObj));
       updateUserHeaderUI();
-      await refreshDeviceQuotaStatus();
       document.getElementById("authView").classList.remove("active");
       document.getElementById("homeView").classList.add("active");
-      await loadServerBots();
-      await syncUserIsolatedChatsFromServer();
+      renderBotsGrid();
+      updateDrawerContent();
+
+      await Promise.all([
+        refreshDeviceQuotaStatus(),
+        loadServerBots(),
+        syncUserIsolatedChatsFromServer(),
+        refreshGroupsCache()
+      ]);
+
       renderBotsGrid();
       updateDrawerContent();
       startNotificationsPolling();
-      checkAndShowChangelogAuto();
+      checkInviteLinkParam();
     }
 
     function updateUserHeaderUI() {
@@ -1741,7 +1732,7 @@
       if (notifPollInterval) clearInterval(notifPollInterval);
       closeDrawer();
       document.getElementById("accountSettingsModal").classList.remove("open");
-      currentUser = null; archiveUnlocked = false;
+      currentUser = null; archiveUnlockedThisSession = false;
       localStorage.removeItem(STORAGE_KEY_USER_SESSION);
       unlockedBotsInMemory.clear();
       document.getElementById("chatView").classList.remove("active");
@@ -1753,53 +1744,61 @@
     document.getElementById("navLogoutBtn").onclick = performLogoutWithConfirm;
     document.getElementById("accModalLogoutBtn").onclick = performLogoutWithConfirm;
 
-    // ==================== مركز الإشعارات ====================
+    // ==================== مركز الإشعارات (سريع وفوري) ====================
+    function renderNotificationsList(list) {
+      const container = document.getElementById("notificationsList");
+      if (!list || !list.length) {
+        container.innerHTML = `<p style="font-size:12.5px; color:var(--text-action); text-align:center; padding:16px;">لا توجد إشعارات حالياً.</p>`;
+        return;
+      }
+      container.innerHTML = list.map(n => `
+        <div class="list-card" style="border-color:${n.read ? 'var(--border-color)' : 'var(--accent)'};">
+          <div style="font-weight:700; color:#fff; margin-bottom:3px;">${escapeHtml(n.title)}</div>
+          <div style="color:#cbd5e1; margin-bottom:6px;">${escapeHtml(n.body)}</div>
+          ${n.actionable && !n.handled ? `
+            <div style="display:flex; gap:6px;">
+              <button class="mini-tool-btn accent-tool" onclick="handleNotifAction('${n.id}','accept')">قبول ✅</button>
+              <button class="mini-tool-btn" onclick="handleNotifAction('${n.id}','reject')">رفض ❌</button>
+            </div>
+          ` : (n.handled ? `<span style="font-size:11px; color:#6ee7b7;">تمت المعالجة ✓</span>` : "")}
+        </div>
+      `).join("");
+    }
+
     async function fetchNotifications(showToasts = false) {
-      if (!currentUser) return;
+      if (!currentUser) return [];
       try {
         const res = await fetch(`${API_BASE_URL}/api/notifications`, { headers: getAuthHeaders() });
         const data = await res.json();
-        if (!res.ok || !data.ok) return;
+        if (!res.ok || !data.ok) return cachedNotifications;
+        cachedNotifications = data.notifications || [];
         const badge = document.getElementById("notifBadgeDot");
         badge.textContent = String(data.unreadCount || 0);
         badge.classList.toggle("show", data.unreadCount > 0);
 
         if (showToasts) {
-          (data.notifications || []).forEach(n => {
+          cachedNotifications.forEach(n => {
             if (!n.read && !knownNotifIds.has(n.id)) showToast(n.title, n.body);
           });
         }
-        (data.notifications || []).forEach(n => knownNotifIds.add(n.id));
-        return data.notifications || [];
-      } catch { return []; }
+        cachedNotifications.forEach(n => knownNotifIds.add(n.id));
+        if (document.getElementById("notificationsModal").classList.contains("open")) {
+          renderNotificationsList(cachedNotifications);
+        }
+        return cachedNotifications;
+      } catch { return cachedNotifications; }
     }
 
     function startNotificationsPolling() {
       if (notifPollInterval) clearInterval(notifPollInterval);
       fetchNotifications(false);
-      notifPollInterval = setInterval(() => fetchNotifications(true), 30000);
+      notifPollInterval = setInterval(() => fetchNotifications(true), 25000);
     }
 
-    document.getElementById("openNotifBtn").onclick = async () => {
-      const list = await fetchNotifications(false);
-      const container = document.getElementById("notificationsList");
-      if (!list || !list.length) {
-        container.innerHTML = `<p style="font-size:12.5px; color:var(--text-action); text-align:center; padding:16px;">لا توجد إشعارات حالياً.</p>`;
-      } else {
-        container.innerHTML = list.map(n => `
-          <div class="list-card" style="border-color:${n.read ? 'var(--border-color)' : 'var(--accent)'};">
-            <div style="font-weight:700; color:#fff; margin-bottom:3px;">${escapeHtml(n.title)}</div>
-            <div style="color:#cbd5e1; margin-bottom:6px;">${escapeHtml(n.body)}</div>
-            ${n.actionable && !n.handled ? `
-              <div style="display:flex; gap:6px;">
-                <button class="mini-tool-btn accent-tool" onclick="handleNotifAction('${n.id}','accept')">قبول ✅</button>
-                <button class="mini-tool-btn" onclick="handleNotifAction('${n.id}','reject')">رفض ❌</button>
-              </div>
-            ` : (n.handled ? `<span style="font-size:11px; color:#6ee7b7;">تمت المعالجة ✓</span>` : "")}
-          </div>
-        `).join("");
-      }
+    document.getElementById("openNotifBtn").onclick = () => {
+      renderNotificationsList(cachedNotifications);
       document.getElementById("notificationsModal").classList.add("open");
+      fetchNotifications(false);
     };
 
     window.handleNotifAction = async (id, action) => {
@@ -1808,31 +1807,30 @@
       });
       const data = await res.json();
       if (res.ok && data.ok) {
-        showToast("تم", action === "accept" ? "تم القبول بنجاح ✅" : "تم الرفض");
+        showToast("تم", action === "accept" ? "تم قبول الدعوة وانضمامك للمجموعة ✅" : "تم رفض الدعوة");
         document.getElementById("notificationsModal").classList.remove("open");
         fetchNotifications(false);
+        await refreshGroupsCache();
+        renderBotsGrid();
         if (action === "accept" && data.groupId) openGroupChatById(data.groupId);
       }
     };
 
     document.getElementById("markAllNotifsReadBtn").onclick = async () => {
-      await fetch(`${API_BASE_URL}/api/notifications/read`, { method: "POST", headers: getAuthHeaders(), body: JSON.stringify({}) });
-      fetchNotifications(false);
+      cachedNotifications.forEach(n => n.read = true);
+      document.getElementById("notifBadgeDot").classList.remove("show");
       document.getElementById("notificationsModal").classList.remove("open");
+      fetch(`${API_BASE_URL}/api/notifications/read`, { method: "POST", headers: getAuthHeaders(), body: JSON.stringify({}) }).catch(() => {});
     };
     document.getElementById("closeNotifModalBtn").onclick = () => document.getElementById("notificationsModal").classList.remove("open");
 
     // ==================== سجل التحديثات Changelog ====================
-    async function loadChangelogModal(autoOnly = false) {
+    async function loadChangelogModal() {
       try {
         const res = await fetch(`${API_BASE_URL}/api/changelog`);
         const data = await res.json();
         if (!res.ok || !data.ok) return;
-        const latest = data.latestVersion || "3.0.0";
-        const seen = localStorage.getItem(STORAGE_KEY_SEEN_CHANGELOG);
-        if (autoOnly && seen === latest) return;
-
-        document.getElementById("changelogNewBadge").style.display = seen !== latest ? "inline-block" : "none";
+        const latest = data.latestVersion || "3.1.0";
         document.getElementById("changelogContent").innerHTML = (data.changelog || []).map(v => `
           <div class="settings-group">
             <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1844,18 +1842,15 @@
         `).join("");
         document.getElementById("changelogModal").classList.add("open");
         localStorage.setItem(STORAGE_KEY_SEEN_CHANGELOG, latest);
-        document.getElementById("changelogNewBadge").style.display = "none";
       } catch {}
     }
-    function checkAndShowChangelogAuto() { loadChangelogModal(true); }
-    document.getElementById("navChangelogBtn").onclick = () => { closeDrawer(); loadChangelogModal(false); };
+    document.getElementById("navChangelogBtn").onclick = () => { closeDrawer(); loadChangelogModal(); };
     document.getElementById("closeChangelogBtn").onclick = () => document.getElementById("changelogModal").classList.remove("open");
 
-    // ==================== إعدادات الحساب + النشاطات + الإحصائيات + النسخ الاحتياطي ====================
-    async function openAccountSettingsModal() {
+    // ==================== إعدادات الحساب + التصدير الآمن ====================
+    function openAccountSettingsModal() {
       if (!currentUser) return;
       closeDrawer();
-      await refreshDeviceQuotaStatus();
       const cleanAv = isCartoonGeneratedUrl(currentUser.avatarUrl) ? FALLBACK_AVATAR : (currentUser.avatarUrl || FALLBACK_AVATAR);
       const img = document.getElementById("accModalAvatar");
       img.src = /^https?:\/\//i.test(cleanAv) ? getProxiedImageUrl(cleanAv) : cleanAv;
@@ -1867,10 +1862,11 @@
 
       document.getElementById("accountSettingsModal").classList.add("open");
 
-      try {
-        const res = await fetch(`${API_BASE_URL}/api/user/stats`, { headers: getAuthHeaders() });
-        const st = await res.json();
-        if (res.ok && st.ok) {
+      refreshDeviceQuotaStatus();
+      fetch(`${API_BASE_URL}/api/user/stats`, { headers: getAuthHeaders() })
+        .then(r => r.json())
+        .then(st => {
+          if (!st || !st.ok) return;
           const act = st.activity || {};
           document.getElementById("activitySummaryBox").innerHTML = `
             • آخر محادثة: <strong>${escapeHtml(act.lastChatBotName || "لا يوجد")}</strong><br/>
@@ -1890,8 +1886,7 @@
           document.getElementById("perBotStatsList").innerHTML = perBot.length
             ? perBot.map(b => `<div class="list-card" style="display:flex; justify-content:space-between;"><span>${escapeHtml(b.botName)}</span><strong style="color:#a5b4fc;">${b.totalMessages} رسالة</strong></div>`).join("")
             : `<span style="font-size:11.5px; color:var(--text-action);">لا توجد إحصائيات بوتات بعد.</span>`;
-        }
-      } catch {}
+        }).catch(() => {});
     }
 
     document.getElementById("navAccountSettingsBtn").onclick = openAccountSettingsModal;
@@ -1920,103 +1915,135 @@
       if (res.ok && data.ok) showToast("أمان الجلسات", data.message);
     };
 
-    document.getElementById("exportFullJsonBtn").onclick = async () => {
-      const res = await fetch(`${API_BASE_URL}/api/user/backup`, { headers: getAuthHeaders() });
-      const data = await res.json();
-      if (!res.ok || !data.ok) return alert("تعذر إنشاء النسخة الاحتياطية.");
-      data.customBots = JSON.parse(localStorage.getItem(`${userStoragePrefix()}custom_bots`) || "[]");
-      data.preferences = prefs;
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `yollo_backup_${currentUser.username}_${Date.now()}.json`;
-      a.click();
+    // تصدير آمن ونظيف: اليوم + الوقت + رسالة المستخدم + رد البوت فقط
+    document.getElementById("exportCleanBackupBtn").onclick = async () => {
+      const btn = document.getElementById("exportCleanBackupBtn");
+      btn.disabled = true; btn.textContent = "⏳ جاري تجهيز السجل النظيف...";
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/user/export-clean`, { headers: getAuthHeaders() });
+        const data = await res.json();
+        if (!res.ok || !data.ok) return alert("تعذر تصدير المحادثات.");
+        const blob = new Blob([data.content], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `yollo_chats_${currentUser.username}.txt`;
+        a.click();
+        showToast("تم التصدير", "تم تحميل نسخة المحادثات النظيفة بنجاح ✅");
+      } finally {
+        btn.disabled = false; btn.textContent = "⬇️ تصدير المحادثات (.txt)";
+      }
     };
 
-    document.getElementById("importFullJsonInput").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async (ev) => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (Array.isArray(parsed.customBots)) localStorage.setItem(`${userStoragePrefix()}custom_bots`, JSON.stringify(parsed.customBots));
-          const res = await fetch(`${API_BASE_URL}/api/user/restore`, { method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ chats: parsed.chats || {} }) });
-          const data = await res.json();
-          if (res.ok && data.ok) {
-            await syncUserIsolatedChatsFromServer();
-            renderBotsGrid(); updateDrawerContent();
-            showToast("استعادة ناجحة", data.message);
-          }
-        } catch { alert("ملف JSON غير صالح."); }
-      };
-      reader.readAsText(file);
-    });
-
-    // ==================== الأرشيف المحمي بكلمة سر ====================
+    // ==================== الأرشيف المستقل (مفتوح افتراضياً + كلمة سر مخصصة مستقلة) ====================
     document.getElementById("navArchiveBtn").onclick = () => {
       closeDrawer();
       const gate = document.getElementById("archivePinGate");
       const listPane = document.getElementById("archiveListPane");
       document.getElementById("archivePinInput").value = "";
-      if (archiveUnlocked) {
-        gate.style.display = "none"; listPane.style.display = "flex";
-        renderArchivedChatsList();
+
+      if (currentUser?.hasArchivePin && !archiveUnlockedThisSession) {
+        gate.style.display = "flex";
+        listPane.style.display = "none";
       } else {
-        gate.style.display = "flex"; listPane.style.display = "none";
-        document.getElementById("archivePinMsg").textContent = currentUser?.hasArchivePin ? "أدخل كلمة سر الأرشيف لفتحه:" : "أنشئ كلمة سر جديدة لحماية قسم الأرشيف:";
+        gate.style.display = "none";
+        listPane.style.display = "flex";
+        renderArchivePaneContent();
       }
       document.getElementById("archiveModal").classList.add("open");
     };
 
     document.getElementById("submitArchivePinBtn").onclick = async () => {
       const pin = document.getElementById("archivePinInput").value.trim();
-      if (!pin) return alert("أدخل كلمة السر.");
-      if (!currentUser.hasArchivePin) {
-        const res = await fetch(`${API_BASE_URL}/api/auth/archive-pin`, { method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ pin }) });
-        if (res.ok) {
-          currentUser.hasArchivePin = true;
-          localStorage.setItem(STORAGE_KEY_USER_SESSION, JSON.stringify(currentUser));
-          archiveUnlocked = true;
-        }
-      } else {
-        const res = await fetch(`${API_BASE_URL}/api/auth/verify-archive-pin`, { method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ pin }) });
-        const data = await res.json();
-        if (!data.valid) return alert("كلمة سر الأرشيف غير صحيحة!");
-        archiveUnlocked = true;
-      }
+      if (!pin) return alert("أدخل كلمة سر الأرشيف.");
+      const res = await fetch(`${API_BASE_URL}/api/auth/verify-archive-pin`, {
+        method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ pin })
+      });
+      const data = await res.json();
+      if (!data.valid) return alert("كلمة سر الأرشيف غير صحيحة!");
+      archiveUnlockedThisSession = true;
       document.getElementById("archivePinGate").style.display = "none";
       document.getElementById("archiveListPane").style.display = "flex";
-      renderArchivedChatsList();
+      renderArchivePaneContent();
     };
 
-    function renderArchivedChatsList() {
-      const listPane = document.getElementById("archiveListPane");
+    function renderArchivePaneContent() {
+      const hasPin = Boolean(currentUser?.hasArchivePin);
+      document.getElementById("archiveCurrentPinInput").style.display = hasPin ? "block" : "none";
+      document.getElementById("removeArchiveCustomPinBtn").style.display = hasPin ? "inline-flex" : "none";
+      document.getElementById("archivePinStatusDesc").textContent = hasPin
+        ? "الأرشيف محمي بكلمة سر مخصصة مستقلة عن حسابك. يمكنك تغييرها أو إلغاؤها أدناه."
+        : "الأرشيف مفتوح حالياً. يمكنك تعيين كلمة سر خاصة به (مستقلة عن كلمة سر الحساب) لحمايته.";
+
+      const itemsBox = document.getElementById("archivedChatsItems");
       const archivedBots = getAllBots().filter(b => getBotChatMeta(b.id).archived);
       if (!archivedBots.length) {
-        listPane.innerHTML = `<p style="font-size:12.5px; color:var(--text-action); text-align:center;">لا توجد محادثات مؤرشفة حالياً.</p>`;
+        itemsBox.innerHTML = `<p style="font-size:12.5px; color:var(--text-action); text-align:center; padding:8px;">لا توجد محادثات مؤرشفة حالياً.</p>`;
         return;
       }
-      listPane.innerHTML = "";
+      itemsBox.innerHTML = "";
       archivedBots.forEach(bot => {
         const row = document.createElement("div");
         row.className = "list-card";
         row.style.display = "flex"; row.style.justifyContent = "space-between"; row.style.alignItems = "center";
-        row.innerHTML = `<span>${escapeHtml(bot.name)}</span><button class="mini-tool-btn accent-tool">استرجاع للنشط 🔓</button>`;
+        row.innerHTML = `
+          <div style="display:flex; align-items:center; gap:8px;">
+            <img src="${resolveBotAvatar(bot)}" style="width:30px; height:30px; border-radius:50%; object-fit:cover;" />
+            <span>${escapeHtml(bot.name)}</span>
+          </div>
+          <button class="mini-tool-btn accent-tool">استرجاع للنشط 🔓</button>
+        `;
         row.querySelector("button").onclick = async () => {
-          const pin = prompt("أدخل كلمة سر الأرشيف لتأكيد الاسترجاع للنشط:");
-          if (!pin) return;
-          const res = await fetch(`${API_BASE_URL}/api/auth/verify-archive-pin`, { method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ pin }) });
-          const data = await res.json();
-          if (!data.valid) return alert("كلمة السر غير صحيحة!");
+          if (currentUser?.hasArchivePin) {
+            const pin = prompt("أدخل كلمة سر الأرشيف لتأكيد استرجاع المحادثة:");
+            if (!pin) return;
+            const res = await fetch(`${API_BASE_URL}/api/auth/verify-archive-pin`, {
+              method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ pin })
+            });
+            const data = await res.json();
+            if (!data.valid) return alert("كلمة سر الأرشيف غير صحيحة!");
+          }
           updateBotChatMeta(bot.id, { archived: false });
-          renderArchivedChatsList();
+          renderArchivePaneContent();
           updateDrawerContent();
           showToast("تم الاسترجاع", `عادت محادثة ${bot.name} إلى القائمة النشطة.`);
         };
-        listPane.appendChild(row);
+        itemsBox.appendChild(row);
       });
     }
+
+    document.getElementById("saveArchiveCustomPinBtn").onclick = async () => {
+      const currentPin = document.getElementById("archiveCurrentPinInput").value.trim();
+      const newPin = document.getElementById("archiveNewPinInput").value.trim();
+      if (!newPin || newPin.length < 3) return alert("أدخل كلمة سر جديدة للأرشيف (3 أحرف على الأقل).");
+      const res = await fetch(`${API_BASE_URL}/api/auth/archive-pin`, {
+        method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ currentPin, pin: newPin })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) return alert(data.error || "تعذر حفظ كلمة سر الأرشيف.");
+      currentUser.hasArchivePin = true;
+      archiveUnlockedThisSession = true;
+      localStorage.setItem(STORAGE_KEY_USER_SESSION, JSON.stringify(currentUser));
+      document.getElementById("archiveCurrentPinInput").value = "";
+      document.getElementById("archiveNewPinInput").value = "";
+      renderArchivePaneContent();
+      showToast("تم الحفظ", "تم تفعيل كلمة سر الأرشيف المخصصة بنجاح 🔒");
+    };
+
+    document.getElementById("removeArchiveCustomPinBtn").onclick = async () => {
+      const currentPin = document.getElementById("archiveCurrentPinInput").value.trim();
+      if (!currentPin) return alert("أدخل كلمة السر الحالية للأرشيف لإلغاء القفل.");
+      const res = await fetch(`${API_BASE_URL}/api/auth/archive-pin`, {
+        method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ currentPin, pin: "" })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) return alert(data.error || "كلمة السر الحالية غير صحيحة.");
+      currentUser.hasArchivePin = false;
+      localStorage.setItem(STORAGE_KEY_USER_SESSION, JSON.stringify(currentUser));
+      document.getElementById("archiveCurrentPinInput").value = "";
+      renderArchivePaneContent();
+      showToast("تم الإلغاء", "أصبح الأرشيف مفتوحاً بدون كلمة سر.");
+    };
+
     document.getElementById("closeArchiveModalBtn").onclick = () => document.getElementById("archiveModal").classList.remove("open");
 
     // ==================== استيراد شخصية بكود ====================
@@ -2041,63 +2068,183 @@
       showToast("تم الاستيراد", `تمت إضافة "${newBot.name}" وانتهت صلاحية الكود فوراً.`);
     };
 
-    // ==================== المجموعات ====================
-    document.getElementById("navGroupsBtn").onclick = async () => {
-      closeDrawer();
-      await loadGroupsModal();
-      document.getElementById("groupsModal").classList.add("open");
-    };
-    document.getElementById("closeGroupsModalBtn").onclick = () => document.getElementById("groupsModal").classList.remove("open");
+    // ==================== نظام المجموعات الكامل ====================
+    async function refreshGroupsCache() {
+      if (!currentUser) return;
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/groups`, { headers: getAuthHeaders() });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          cachedJoinedGroups = data.groups || [];
+          cachedMyCreatedGroups = data.myGroups || [];
+          document.getElementById("countGroups").textContent = String(cachedJoinedGroups.length);
+          document.getElementById("countMyGroups").textContent = String(cachedMyCreatedGroups.length);
+        }
+      } catch {}
+    }
 
-    async function loadGroupsModal() {
+    function checkInviteLinkParam() {
+      const params = new URLSearchParams(window.location.search);
+      const inviteGrpId = params.get("group");
+      if (inviteGrpId && currentUser) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+        openGroupChatById(inviteGrpId);
+      }
+    }
+
+    document.getElementById("newGroupAvatarFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (file) {
+        compressImageFileToBase64(file, (b64) => {
+          newGroupCustomAvatarBase64 = b64;
+          document.getElementById("newGroupAvatarPreview").src = b64;
+        });
+      }
+    });
+
+    function openGroupsModal() {
+      closeDrawer();
+      newGroupCustomAvatarBase64 = "";
+      selectedNewGroupBotIds = [];
+      document.getElementById("newGroupNameInput").value = "";
+      document.getElementById("newGroupAvatarPreview").src = FALLBACK_AVATAR;
+
+      const pickerGrid = document.getElementById("newGroupBotsPickerGrid");
+      pickerGrid.innerHTML = "";
+      getAllBots().forEach(bot => {
+        const item = document.createElement("div");
+        item.className = "bot-picker-item";
+        item.innerHTML = `
+          <img referrerpolicy="no-referrer" src="${resolveBotAvatar(bot)}" />
+          <span>${escapeHtml(bot.name)}</span>
+        `;
+        item.onclick = () => {
+          const idx = selectedNewGroupBotIds.indexOf(bot.id);
+          if (idx !== -1) {
+            selectedNewGroupBotIds.splice(idx, 1);
+            item.classList.remove("selected");
+          } else {
+            if (selectedNewGroupBotIds.length >= 3) {
+              return showToast("تنبيه", "الحد الأقصى هو 3 شخصيات في المجموعة.");
+            }
+            selectedNewGroupBotIds.push(bot.id);
+            item.classList.add("selected");
+            if (!newGroupCustomAvatarBase64) {
+              document.getElementById("newGroupAvatarPreview").src = resolveBotAvatar(bot);
+            }
+          }
+        };
+        pickerGrid.appendChild(item);
+      });
+
+      renderModalGroupsList();
+      document.getElementById("groupsModal").classList.add("open");
+      refreshGroupsCache().then(() => renderModalGroupsList());
+    }
+
+    function renderModalGroupsList() {
       const container = document.getElementById("groupsListContainer");
-      const res = await fetch(`${API_BASE_URL}/api/groups`, { headers: getAuthHeaders() });
-      const data = await res.json();
-      const groups = data.groups || [];
-      container.innerHTML = groups.length ? "" : `<p style="font-size:12px; color:var(--text-action);">لا توجد مجموعات بعد.</p>`;
-      groups.forEach(g => {
+      if (!cachedJoinedGroups.length) {
+        container.innerHTML = `<p style="font-size:12px; color:var(--text-action);">لا توجد مجموعات بعد.</p>`;
+        return;
+      }
+      container.innerHTML = "";
+      cachedJoinedGroups.forEach(g => {
         const div = document.createElement("div");
-        div.className = "list-card";
-        div.style.cursor = "pointer";
-        div.innerHTML = `<strong style="color:#fff;">👥 ${escapeHtml(g.name)}</strong><div style="font-size:11px; color:#a5b4fc; margin-top:2px;">${g.bots.map(b => b.name).join(" • ")} (${g.members.length} أعضاء)</div>`;
+        div.className = "group-row-card";
+        div.innerHTML = `
+          <div class="group-row-main">
+            <img class="group-avatar-circle" referrerpolicy="no-referrer" src="${resolveBotAvatar(g.avatarUrl)}" />
+            <div style="min-width:0; flex:1;">
+              <strong style="color:#fff; font-size:13.5px;">${escapeHtml(g.name)}</strong>
+              <div class="group-bots-avatars-stack">
+                ${(g.bots || []).map(b => `<span class="mini-bot-chip"><img src="${resolveBotAvatar(b)}" />${escapeHtml(b.name)}</span>`).join("")}
+              </div>
+            </div>
+          </div>
+        `;
         div.onclick = () => { document.getElementById("groupsModal").classList.remove("open"); openGroupChatById(g.id); };
         container.appendChild(div);
       });
-
-      const cbWrap = document.getElementById("newGroupBotsCheckboxes");
-      cbWrap.innerHTML = getAllBots().slice(0, 20).map(b => `
-        <label style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer; color:#e5e7eb;">
-          <input type="checkbox" class="grp-bot-cb" value="${escapeHtml(b.id)}" style="width:auto; min-height:auto;" />
-          <span>${escapeHtml(b.name)}</span>
-        </label>
-      `).join("");
     }
+
+    document.getElementById("navGroupsBtn").onclick = openGroupsModal;
+    document.getElementById("closeGroupsModalBtn").onclick = () => document.getElementById("groupsModal").classList.remove("open");
 
     document.getElementById("createGroupBtn").onclick = async () => {
       const name = document.getElementById("newGroupNameInput").value.trim();
-      const selected = Array.from(document.querySelectorAll(".grp-bot-cb:checked")).map(c => c.value).slice(0, 3);
-      if (!name || !selected.length) return alert("أدخل اسم المجموعة واختر من 1 إلى 3 شخصيات.");
-      const res = await fetch(`${API_BASE_URL}/api/groups`, { method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ name, botKeys: selected }) });
-      const data = await res.json();
-      if (!res.ok || !data.ok) return alert(data.error || "فشل إنشاء المجموعة.");
-      document.getElementById("newGroupNameInput").value = "";
-      document.getElementById("groupsModal").classList.remove("open");
-      openGroupChatById(data.group.id);
+      if (!name || !selectedNewGroupBotIds.length) return alert("أدخل اسم المجموعة واختر من 1 إلى 3 شخصيات.");
+
+      const btn = document.getElementById("createGroupBtn");
+      btn.disabled = true; btn.textContent = "⏳ جاري الإنشاء...";
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/groups`, {
+          method: "POST",
+          headers: getAuthHeaders(),
+          body: JSON.stringify({
+            name,
+            botKeys: selectedNewGroupBotIds,
+            avatarUrl: newGroupCustomAvatarBase64 || ""
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) return alert(data.error || "فشل إنشاء المجموعة.");
+
+        cachedJoinedGroups.unshift(data.group);
+        cachedMyCreatedGroups.unshift(data.group);
+        renderBotsGrid();
+
+        document.getElementById("groupsModal").classList.remove("open");
+        openGroupChatById(data.group.id);
+      } finally {
+        btn.disabled = false; btn.textContent = "✨ إنشاء المجموعة الآن";
+      }
     };
 
     async function openGroupChatById(groupId) {
       const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(groupId)}`, { headers: getAuthHeaders() });
       const data = await res.json();
       if (!res.ok || !data.ok) return alert(data.error || "تعذر فتح المجموعة.");
+
       currentGroup = data.group;
-      document.getElementById("groupHeaderName").textContent = `👥 ${currentGroup.name}`;
-      document.getElementById("groupHeaderMeta").textContent = `${currentGroup.bots.map(b => b.name).join(" • ")}`;
+      currentGroupIsMember = Boolean(data.isMember);
+
+      document.getElementById("groupHeaderAvatar").src = resolveBotAvatar(currentGroup.avatarUrl);
+      document.getElementById("groupHeaderName").textContent = currentGroup.name;
+      document.getElementById("groupHeaderMeta").textContent = `${currentGroup.bots.map(b => b.name).join(" • ")} (${currentGroup.members.length} أعضاء)`;
+
+      // إذا لم يكن منضماً بعد (دخل عبر رابط دعوة): يظهر زر "انضمام إلى المجموعة" مكان شريط الإرسال
+      document.getElementById("groupInputArea").style.display = currentGroupIsMember ? "flex" : "none";
+      document.getElementById("groupJoinFooter").classList.toggle("open", !currentGroupIsMember);
+      document.getElementById("groupConverseBtn").style.display = currentGroupIsMember ? "inline-flex" : "none";
+      document.getElementById("groupManageBtn").style.display = currentGroupIsMember ? "inline-flex" : "none";
+
       document.getElementById("homeView").classList.remove("active");
       document.getElementById("chatView").classList.remove("active");
       document.getElementById("groupChatView").classList.add("active");
+
       renderGroupMessages(data.messages || []);
       if (data.cooldownRemainingMs > 0) startGroupCooldownTimer(Math.ceil(data.cooldownRemainingMs / 1000));
     }
+
+    document.getElementById("joinGroupConfirmBtn").onclick = async () => {
+      if (!currentGroup) return;
+      const btn = document.getElementById("joinGroupConfirmBtn");
+      btn.disabled = true; btn.textContent = "⏳ جاري الانضمام...";
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(currentGroup.id)}/join`, {
+          method: "POST", headers: getAuthHeaders()
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          showToast("مرحباً بك!", `انضممت إلى مجموعة "${currentGroup.name}" بنجاح ✅`);
+          await refreshGroupsCache();
+          await openGroupChatById(currentGroup.id);
+        }
+      } finally {
+        btn.disabled = false; btn.textContent = "➕ انضمام إلى المجموعة";
+      }
+    };
 
     function renderGroupMessages(list) {
       const box = document.getElementById("groupChatContainer");
@@ -2109,7 +2256,13 @@
         row.className = `msg-row ${m.role === "system" ? "system" : (isMe ? "user" : "bot")}`;
         row.id = `g_${m.id}`;
         if (m.role === "bot" && m.replyToUserUid === currentUser?.uid) repliesToMe.push(m);
+
+        const avatarHtml = m.role === "bot"
+          ? `<img class="msg-avatar" referrerpolicy="no-referrer" src="${resolveBotAvatar(m.senderAvatar)}" />`
+          : "";
+
         row.innerHTML = `
+          ${avatarHtml}
           <div class="msg-content-wrap">
             ${m.role !== "system" ? `<div class="msg-sender-label">${escapeHtml(m.senderName)}</div>` : ""}
             <div class="bubble">${m.role === "bot" ? formatRoleplayText(m.content) : escapeHtml(m.content)}</div>
@@ -2134,6 +2287,36 @@
       };
     }
 
+    // إظهار الشخصيات بصورها الدائرية فوق الحقل عند كتابة @
+    document.getElementById("groupMsgInput").addEventListener("input", function() {
+      const val = this.value;
+      const bar = document.getElementById("groupMentionBar");
+      if (!currentGroup || !/@([^\s@]*)$/.test(val)) {
+        bar.classList.remove("open");
+        return;
+      }
+      const query = (val.match(/@([^\s@]*)$/)?.[1] || "").toLowerCase();
+      const matches = (currentGroup.bots || []).filter(b => !query || b.name.toLowerCase().includes(query));
+      if (!matches.length) {
+        bar.classList.remove("open");
+        return;
+      }
+      bar.innerHTML = "";
+      matches.forEach(bot => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "mention-bot-pill";
+        pill.innerHTML = `<img referrerpolicy="no-referrer" src="${resolveBotAvatar(bot)}" /><span>${escapeHtml(bot.name)}</span>`;
+        pill.onclick = () => {
+          this.value = this.value.replace(/@([^\s@]*)$/, `@${bot.name} `);
+          bar.classList.remove("open");
+          this.focus();
+        };
+        bar.appendChild(pill);
+      });
+      bar.classList.add("open");
+    });
+
     function startGroupCooldownTimer(sec) {
       const btn = document.getElementById("groupSendBtn");
       if (groupCooldownInterval) clearInterval(groupCooldownInterval);
@@ -2156,6 +2339,8 @@
       const input = document.getElementById("groupMsgInput");
       const text = input.value.trim();
       if (!text) return;
+      document.getElementById("groupMentionBar").classList.remove("open");
+
       const btn = document.getElementById("groupSendBtn");
       btn.disabled = true; btn.textContent = "⏳...";
       try {
@@ -2192,22 +2377,46 @@
     document.getElementById("groupBackBtn").onclick = () => {
       document.getElementById("groupChatView").classList.remove("active");
       document.getElementById("homeView").classList.add("active");
+      refreshGroupsCache().then(() => renderBotsGrid());
     };
 
     document.getElementById("groupManageBtn").onclick = () => {
       if (!currentGroup) return;
+      const isAdmin = currentGroup.adminUid === currentUser?.uid;
+      const inviteUrl = `${window.location.origin}${window.location.pathname}?group=${encodeURIComponent(currentGroup.id)}`;
+      document.getElementById("groupInviteLinkInput").value = inviteUrl;
+
+      document.getElementById("groupAdminInviteSection").style.display = isAdmin ? "flex" : "none";
+      document.getElementById("groupAddBotRow").style.display = isAdmin ? "flex" : "none";
+
       const list = document.getElementById("groupManageBotsList");
       list.innerHTML = currentGroup.bots.map(b => `
         <div class="list-card" style="display:flex; justify-content:space-between; align-items:center;">
-          <span>${escapeHtml(b.name)}</span>
-          <button class="mini-tool-btn" onclick="manageGroupBot('remove','${escapeHtml(b.id)}')">إخراج</button>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <img src="${resolveBotAvatar(b)}" style="width:28px; height:28px; border-radius:50%; object-fit:cover;" />
+            <span>${escapeHtml(b.name)}</span>
+          </div>
+          ${isAdmin ? `<button class="mini-tool-btn" onclick="manageGroupBot('remove','${escapeHtml(b.id)}')">إخراج</button>` : ""}
         </div>
       `).join("");
-      document.getElementById("groupAddBotSelect").innerHTML = getAllBots().map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.name)}</option>`).join("");
+
+      const existingIds = new Set(currentGroup.bots.map(b => b.id));
+      document.getElementById("groupAddBotSelect").innerHTML = getAllBots()
+        .map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.name)}${existingIds.has(b.id) ? " (موجودة)" : ""}</option>`)
+        .join("");
       document.getElementById("groupManageModal").classList.add("open");
     };
 
+    document.getElementById("copyGroupInviteLinkBtn").onclick = () => {
+      const link = document.getElementById("groupInviteLinkInput").value;
+      navigator.clipboard.writeText(link).catch(() => {});
+      showToast("تم النسخ", "تم نسخ رابط الدعوة للمجموعة 🔗");
+    };
+
     window.manageGroupBot = async (action, botKey) => {
+      if (action === "add" && currentGroup?.bots?.some(b => b.id === botKey)) {
+        return alert("الشخصية موجودة بالفعل في المجموعة. اختر شخصية أخرى.");
+      }
       const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(currentGroup.id)}/bots`, {
         method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ action, botKey })
       });
@@ -2215,6 +2424,7 @@
       if (!res.ok || !data.ok) return alert(data.error || "غير مسموح");
       currentGroup = data.group;
       document.getElementById("groupManageModal").classList.remove("open");
+      await refreshGroupsCache();
       openGroupChatById(currentGroup.id);
     };
     document.getElementById("groupAddBotConfirmBtn").onclick = () => manageGroupBot("add", document.getElementById("groupAddBotSelect").value);
@@ -2277,7 +2487,6 @@
         if (res.ok && Array.isArray(data.bots)) {
           serverBots = data.bots.map(b => ({ ...b, rawAvatarUrl: resolveRawOriginalUrl(b), avatarUrl: resolveBotAvatar(b) }));
           localStorage.setItem(STORAGE_KEY_SERVER_BOTS_CACHE, JSON.stringify(serverBots));
-          renderBotsGrid(); updateDrawerContent();
         }
       } catch {}
     }
@@ -2385,9 +2594,9 @@
     }
 
     document.getElementById("ctxPinBtn").onclick = () => { if (!contextMenuBot) return; const m = getBotChatMeta(contextMenuBot.id); updateBotChatMeta(contextMenuBot.id, { pinned: !m.pinned }); closeContextMenu(); updateDrawerContent(); };
-    document.getElementById("ctxArchiveBtn").onclick = () => { if (!contextMenuBot) return; updateBotChatMeta(contextMenuBot.id, { archived: true }); closeContextMenu(); updateDrawerContent(); showToast("تمت الأرشفة", "انتقلت المحادثة إلى الأرشيف المحمي."); };
+    document.getElementById("ctxArchiveBtn").onclick = () => { if (!contextMenuBot) return; updateBotChatMeta(contextMenuBot.id, { archived: true }); closeContextMenu(); updateDrawerContent(); showToast("تمت الأرشفة", "انتقلت المحادثة إلى الأرشيف."); };
 
-    document.getElementById("ctxStatsBtn").onclick = async () => {
+    document.getElementById("ctxStatsBtn").onclick = () => {
       if (!contextMenuBot) return;
       const bot = contextMenuBot; closeContextMenu(); closeDrawer();
       const msgs = loadBotMessages(bot);
@@ -2513,7 +2722,7 @@
       if (!activeBots.length) listEl.innerHTML = `<p style="font-size:12px; color:var(--text-action); padding:4px 6px;">لا توجد محادثات نشطة بعد.</p>`;
     }
 
-    // ==================== الصفحة الرئيسية ====================
+    // ==================== الصفحة الرئيسية وعرض المجموعات في الشريط العلوي ====================
     function renderBotsGrid() {
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       const grid = document.getElementById("botsGrid");
@@ -2523,10 +2732,10 @@
 
       document.getElementById("countAll").textContent = String(allBots.length);
       document.getElementById("countFav").textContent = String(allBots.filter(b => favs.has(b.id)).length);
-      document.getElementById("countFemale").textContent = String(allBots.filter(b => b.categories?.includes("female")).length);
-      document.getElementById("countAnime").textContent = String(allBots.filter(b => b.categories?.includes("anime")).length);
       document.getElementById("countStory").textContent = String(allBots.filter(b => b.categories?.includes("story")).length);
       document.getElementById("countCustom").textContent = String(allBots.filter(b => b.isCustom).length);
+      document.getElementById("countGroups").textContent = String(cachedJoinedGroups.length);
+      document.getElementById("countMyGroups").textContent = String(cachedMyCreatedGroups.length);
 
       const recentBots = allBots.filter(b => isChatActive(b)).slice(0, 6);
       document.getElementById("quickResumeStrip").classList.toggle("hidden", !recentBots.length);
@@ -2539,6 +2748,55 @@
         pill.onclick = () => requestOpenBotChat(bot);
         qrList.appendChild(pill);
       });
+
+      // عرض "المجموعات" أو "مجموعاتي" عند اختيارهما من الشريط العلوي
+      if (activeCategory === "groups" || activeCategory === "my_groups") {
+        const targetGroups = (activeCategory === "my_groups" ? cachedMyCreatedGroups : cachedJoinedGroups)
+          .filter(g => !query || g.name.toLowerCase().includes(query) || (g.bots || []).some(b => b.name.toLowerCase().includes(query)));
+
+        const wrap = document.createElement("div");
+        wrap.className = "group-card-grid";
+
+        const createTopBtn = document.createElement("button");
+        createTopBtn.className = "primary-cta";
+        createTopBtn.textContent = "✨ إنشاء مجموعة جديدة";
+        createTopBtn.onclick = openGroupsModal;
+        wrap.appendChild(createTopBtn);
+
+        if (!targetGroups.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = activeCategory === "my_groups"
+            ? "لم تقم بإنشاء أي مجموعة بعد."
+            : "لست منضماً إلى أي مجموعة حالياً.";
+          wrap.appendChild(empty);
+        } else {
+          targetGroups.forEach(g => {
+            const card = document.createElement("div");
+            card.className = "group-row-card";
+            card.innerHTML = `
+              <div class="group-row-main">
+                <img class="group-avatar-circle" referrerpolicy="no-referrer" src="${resolveBotAvatar(g.avatarUrl)}" />
+                <div style="min-width:0; flex:1;">
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <strong style="color:#fff; font-size:14.5px;">${escapeHtml(g.name)}</strong>
+                    ${g.adminUid === currentUser?.uid ? `<span class="status-pill-badge local-custom">مدير 👑</span>` : ""}
+                  </div>
+                  <div class="group-bots-avatars-stack">
+                    ${(g.bots || []).map(b => `<span class="mini-bot-chip"><img src="${resolveBotAvatar(b)}" />${escapeHtml(b.name)}</span>`).join("")}
+                  </div>
+                </div>
+              </div>
+              <span style="font-size:12px; color:#a5b4fc; font-weight:700;">دخول ←</span>
+            `;
+            card.onclick = () => openGroupChatById(g.id);
+            wrap.appendChild(card);
+          });
+        }
+
+        grid.appendChild(wrap);
+        return;
+      }
 
       const filtered = allBots.filter(bot => {
         const mCat = activeCategory === "all" || (activeCategory === "favorites" && favs.has(bot.id)) || (activeCategory === "custom" && bot.isCustom) || (bot.categories && bot.categories.includes(activeCategory));
@@ -2579,7 +2837,12 @@
     document.getElementById("categoryTabs").querySelectorAll(".filter-pill").forEach(btn => {
       btn.onclick = () => {
         document.getElementById("categoryTabs").querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active"); activeCategory = btn.dataset.filter; renderBotsGrid();
+        btn.classList.add("active");
+        activeCategory = btn.dataset.filter;
+        renderBotsGrid();
+        if (activeCategory === "groups" || activeCategory === "my_groups") {
+          refreshGroupsCache().then(() => renderBotsGrid());
+        }
       };
     });
     document.getElementById("searchInput").oninput = renderBotsGrid;
@@ -2702,15 +2965,10 @@
 
       const hits = [];
       messages.forEach((m, idx) => {
-        if (m.type !== "image" && (m.content || "").toLowerCase().includes(q)) {
-          hits.push({ msg: m, index: idx });
-        }
+        if (m.type !== "image" && (m.content || "").toLowerCase().includes(q)) hits.push({ msg: m, index: idx });
       });
 
-      if (!hits.length) {
-        box.innerHTML = `<p style="font-size:12px; color:var(--text-action);">لا توجد نتائج.</p>`;
-        return;
-      }
+      if (!hits.length) { box.innerHTML = `<p style="font-size:12px; color:var(--text-action);">لا توجد نتائج.</p>`; return; }
 
       box.innerHTML = "";
       hits.forEach(({ msg: m, index }) => {
@@ -2755,9 +3013,24 @@
 
     function renderStoryHub() {
       const tl = currentBotDb?.timeline || [];
-      document.getElementById("timelineList").innerHTML = tl.length
-        ? tl.map(t => `<div class="list-card"><strong style="color:#fde68a;">${escapeHtml(t.day)}:</strong> ${escapeHtml(t.event)}</div>`).join("")
-        : `<p style="font-size:12px; color:var(--text-action);">لم يتم تسجيل أحداث بعد.</p>`;
+      const tlContainer = document.getElementById("timelineList");
+      tlContainer.innerHTML = "";
+      if (!tl.length) {
+        tlContainer.innerHTML = `<p style="font-size:12px; color:var(--text-action);">لا توجد أحداث مسجلة في الجلسة الحالية.</p>`;
+      } else {
+        tl.forEach((t, idx) => {
+          const card = document.createElement("div");
+          card.className = "list-card";
+          card.style.display = "flex"; card.style.justifyContent = "space-between"; card.style.alignItems = "center"; card.style.gap = "8px";
+          card.innerHTML = `<div><strong style="color:#fde68a;">${escapeHtml(t.day)}:</strong> ${escapeHtml(t.event)}</div><button class="mini-tool-btn">حذف</button>`;
+          card.querySelector("button").onclick = async () => {
+            currentBotDb.timeline.splice(idx, 1);
+            await syncBotDedicatedDB(currentBot, { timeline: currentBotDb.timeline });
+            renderStoryHub();
+          };
+          tlContainer.appendChild(card);
+        });
+      }
 
       const npcs = currentBotDb?.npcs || [];
       const npcsBox = document.getElementById("npcsList");
@@ -2774,26 +3047,23 @@
         npcsBox.appendChild(div);
       });
 
-      document.getElementById("longTermMemoryView").textContent = currentBotDb?.longTermMemory || "لا توجد ذاكرة مستخرجة بعد (تُستخرج تلقائياً كل 15 رسالة أو اضغط تحديث الآن).";
+      document.getElementById("longTermMemoryView").textContent = currentBotDb?.longTermMemory || "لا توجد ذاكرة مستخرجة بعد.";
     }
 
     document.getElementById("refreshStoryExtractBtn").onclick = async () => {
       if (!currentBot) return;
       const btn = document.getElementById("refreshStoryExtractBtn");
-      btn.disabled = true; btn.textContent = "⏳ جاري التحليل والاستخراج...";
+      btn.disabled = true; btn.textContent = "⏳ جاري تحليل الجلسة الحالية...";
       try {
         await saveMessages();
         const activeSessionMessages = messages
           .filter(m => m.type !== "image" && m.content && m.role !== "error")
-          .map(m => ({ role: m.role, content: stripMoodTag(m.content) }));
+          .map(m => ({ id: m.id, role: m.role, type: "text", content: stripMoodTag(m.content) }));
 
         const res = await fetch(`${API_BASE_URL}/api/bot-db/${encodeURIComponent(currentBot.id)}/extract-memory`, {
           method: "POST",
           headers: getAuthHeaders(),
-          body: JSON.stringify({
-            messages: activeSessionMessages,
-            replaceExisting: true
-          })
+          body: JSON.stringify({ messages: activeSessionMessages })
         });
         const data = await res.json();
         if (res.ok && data.ok) {
