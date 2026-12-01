@@ -2911,34 +2911,35 @@
             }
             saveEditBtn.disabled = true;
             saveEditBtn.textContent = "⏳...";
-            const targetId = msg.id || msg.serverId;
-            try {
-              const res = await fetch(`${API_BASE_URL}/api/edit-message`, {
-                method: "POST",
-                headers: getAuthHeaders(),
-                body: JSON.stringify({
-                  botId: currentBot.botId,
-                  botKey: currentBot.id,
-                  messageId: targetId,
-                  newContent: newTxt
-                })
-              });
-              const data = await res.json();
-              if (res.ok && data.ok) {
-                messages[index] = {
-                  ...messages[index],
-                  ...data.message,
-                  role: msg.role
-                };
-              } else {
-                messages[index].content = newTxt;
-                messages[index].edited = true;
-                messages[index].role = msg.role;
-                await saveMessages();
-              }
-              localStorage.setItem(getStorageKey(currentBot), JSON.stringify(messages));
-              renderAllMessages();
-              showToast("تم التعديل", "تم تعديل الرسالة وحفظها في مكانها ✅");
+
+            if (!Array.isArray(messages[index].editHistory)) {
+              messages[index].editHistory = [];
+            }
+            messages[index].editHistory.push({
+              oldContent: originalText,
+              editedAt: new Date().toISOString()
+            });
+            messages[index].content = newTxt;
+            messages[index].edited = true;
+            messages[index].editedAt = new Date().toISOString();
+
+            localStorage.setItem(getStorageKey(currentBot), JSON.stringify(messages));
+            await saveMessages();
+
+            fetch(`${API_BASE_URL}/api/edit-message`, {
+              method: "POST",
+              headers: getAuthHeaders(),
+              body: JSON.stringify({
+                botId: currentBot.botId,
+                botKey: currentBot.id,
+                messageId: msg.id || msg.serverId,
+                newContent: newTxt
+              })
+            }).catch(() => {});
+
+            renderAllMessages();
+            showToast("تم التعديل", "تم تحديث الرسالة نفسها في مكانها ✅");
+          };
             } catch {
               saveEditBtn.disabled = false;
               saveEditBtn.textContent = "💾 حفظ";
