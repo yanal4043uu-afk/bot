@@ -2782,12 +2782,29 @@
       const btn = document.getElementById("refreshStoryExtractBtn");
       btn.disabled = true; btn.textContent = "⏳ جاري التحليل والاستخراج...";
       try {
-        const res = await fetch(`${API_BASE_URL}/api/bot-db/${encodeURIComponent(currentBot.id)}/extract-memory`, { method: "POST", headers: getAuthHeaders() });
+        await saveMessages();
+        const activeSessionMessages = messages
+          .filter(m => m.type !== "image" && m.content && m.role !== "error")
+          .map(m => ({ role: m.role, content: stripMoodTag(m.content) }));
+
+        const res = await fetch(`${API_BASE_URL}/api/bot-db/${encodeURIComponent(currentBot.id)}/extract-memory`, {
+          method: "POST",
+          headers: getAuthHeaders(),
+          body: JSON.stringify({
+            messages: activeSessionMessages,
+            replaceExisting: true
+          })
+        });
         const data = await res.json();
         if (res.ok && data.ok) {
-          currentBotDb = { ...(currentBotDb || {}), longTermMemory: data.longTermMemory, timeline: data.timeline, npcs: data.npcs };
+          currentBotDb = {
+            ...(currentBotDb || {}),
+            longTermMemory: data.longTermMemory,
+            timeline: data.timeline,
+            npcs: data.npcs
+          };
           renderStoryHub();
-          showToast("تم التحديث", "تم استخراج الذاكرة والأحداث والشخصيات الثانوية.");
+          showToast("تم التحديث", "تم استخراج الذاكرة والأحداث من رسائل الجلسة الحالية فقط ✅");
         }
       } finally { btn.disabled = false; btn.textContent = "🔄 تحديث الذاكرة والدفتر الآن"; }
     };
