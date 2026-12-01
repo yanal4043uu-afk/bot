@@ -8,7 +8,7 @@
     :root {
       --app-height: 100dvh;
       --bg-main: #070a10;
-      --bg-header: rgba(13, 18, 29, 0.92);
+      --bg-header: rgba(13, 18, 29, 0.94);
       --bg-sidebar: #0b101b;
       --bg-card: #111724;
       --bg-bot: rgba(22, 30, 46, 0.94);
@@ -202,35 +202,35 @@
     .context-action-btn.danger-action:hover { background: rgba(239, 68, 68, 0.16); }
 
     /* ==================== الواجهة الرئيسية ==================== */
-    .home-header { background-color: var(--bg-header); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-color); padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; z-index: 10; }
+    .home-header { background-color: var(--bg-header); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-color); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; z-index: 10; }
     .header-right-group { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .menu-btn { background: var(--bg-input); border: 1px solid var(--border-color); color: #fff; width: 38px; height: 38px; border-radius: 11px; font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; position: relative; }
-    .notif-badge-dot { position: absolute; top: -4px; left: -4px; background: var(--danger); color: #fff; font-size: 10px; font-weight: 800; min-width: 18px; height: 18px; border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 4px; }
+    .menu-btn { background: var(--bg-input); border: 1px solid var(--border-color); color: #fff; width: 36px; height: 36px; border-radius: 10px; font-size: 17px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; position: relative; }
+    .notif-badge-dot { position: absolute; top: -4px; left: -4px; background: var(--danger); color: #fff; font-size: 10px; font-weight: 800; min-width: 17px; height: 17px; border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 4px; }
     .notif-badge-dot.show { display: flex; }
 
-    .brand { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 16px; color: #fff; }
-    .brand-badge { background: linear-gradient(135deg, var(--accent), #ec4899); padding: 2px 7px; border-radius: 7px; font-size: 10px; font-weight: 700; }
+    .brand { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 15.5px; color: #fff; }
+    .brand-badge { background: linear-gradient(135deg, var(--accent), #ec4899); padding: 2px 6px; border-radius: 6px; font-size: 9.5px; font-weight: 700; }
     .search-box { flex: 1; max-width: 210px; }
-    .search-box input { width: 100%; background: var(--bg-input); border: 1px solid var(--border-color); border-radius: 999px; padding: 8px 14px; color: #fff; font-size: 12.5px; outline: none; }
+    .search-box input { width: 100%; background: var(--bg-input); border: 1px solid var(--border-color); border-radius: 999px; padding: 7px 13px; color: #fff; font-size: 12.5px; outline: none; }
 
-    .quick-resume-strip { padding: 10px 14px 4px; display: flex; flex-direction: column; gap: 7px; }
+    .quick-resume-strip { padding: 9px 14px 3px; display: flex; flex-direction: column; gap: 6px; }
     .quick-resume-strip.hidden { display: none; }
-    .quick-resume-label { font-size: 11.5px; font-weight: 700; color: #cbd5e1; display: flex; align-items: center; gap: 5px; }
-    .quick-resume-list { display: flex; gap: 9px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .quick-resume-label { font-size: 11px; font-weight: 700; color: #cbd5e1; display: flex; align-items: center; gap: 5px; }
+    .quick-resume-list { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
     .quick-resume-list::-webkit-scrollbar { display: none; }
-    .resume-pill-card { display: flex; align-items: center; gap: 8px; background: var(--bg-card); border: 1px solid var(--border-color); padding: 6px 11px 6px 8px; border-radius: 999px; cursor: pointer; flex-shrink: 0; }
-    .resume-pill-card img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: top center; border: 1.5px solid var(--accent); }
-    .resume-pill-card span { font-size: 12px; font-weight: 700; color: #fff; max-width: 110px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .resume-pill-card { display: flex; align-items: center; gap: 7px; background: var(--bg-card); border: 1px solid var(--border-color); padding: 5px 10px 5px 7px; border-radius: 999px; cursor: pointer; flex-shrink: 0; }
+    .resume-pill-card img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; object-position: top center; border: 1.5px solid var(--accent); }
+    .resume-pill-card span { font-size: 11.5px; font-weight: 700; color: #fff; max-width: 110px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .filter-section { padding: 10px 14px 6px; background-color: var(--bg-main); }
-    .pill-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+    .filter-section { padding: 8px 14px 6px; background-color: var(--bg-main); }
+    .pill-tabs { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; }
     .pill-tabs::-webkit-scrollbar { display: none; }
-    .filter-pill { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-action); padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .filter-pill { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-action); padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
     .filter-pill.active { background: linear-gradient(135deg, var(--accent), var(--accent-secondary)); color: #fff; border-color: transparent; box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 35%, transparent); }
-    .filter-pill .pill-count { background: rgba(255, 255, 255, 0.12); padding: 1px 6px; border-radius: 999px; font-size: 10.5px; }
+    .filter-pill .pill-count { background: rgba(255, 255, 255, 0.12); padding: 1px 6px; border-radius: 999px; font-size: 10px; }
 
-    .bots-grid-wrapper { flex: 1; overflow-y: auto; padding: 10px 14px 28px; }
-    .bots-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .bots-grid-wrapper { flex: 1; overflow-y: auto; padding: 8px 14px 28px; }
+    .bots-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
     @media (min-width: 600px) { .bots-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (min-width: 860px) { .bots-grid { grid-template-columns: repeat(4, 1fr); } }
 
@@ -256,7 +256,7 @@
     .tag-chip { background: rgba(255, 255, 255, 0.07); color: #e2e8f0; font-size: 10px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
     .empty-state { grid-column: 1 / -1; text-align: center; padding: 40px 16px; color: var(--text-action); font-size: 13.5px; }
 
-    /* ==================== واجهة المحادثة + وضع القراءة + مؤثرات الوقت ==================== */
+    /* ==================== هيدر المحادثة المدمج والنظيف (سطر واحد فقط) ==================== */
     .ambient-bg { position: absolute; inset: 0; background-size: cover; background-position: top center; filter: blur(44px) saturate(1.25); opacity: var(--ambient-opacity); pointer-events: none; z-index: 0; transform: scale(1.12); transition: filter 0.8s ease, opacity 0.6s ease; }
     .atmosphere-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(circle at 50% 35%, var(--atmo-color), transparent 72%); box-shadow: inset 0 0 70px var(--atmo-color); transition: background 0.85s ease, box-shadow 0.85s ease; }
     #chatView.atmo-tension .atmosphere-overlay { animation: tensionPulse 2.4s ease-in-out infinite; }
@@ -268,7 +268,7 @@
     @keyframes romanticBreathe { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
     @keyframes shockFlash { 0% { background-color: rgba(245, 158, 11, 0.32); } 100% { background-color: transparent; } }
 
-    /* وضع القراءة المريحة (تعديل 5) */
+    /* وضع القراءة المريحة */
     #chatView.reading-mode .quick-bar,
     #chatView.reading-mode .format-toolbar,
     #chatView.reading-mode .director-bar,
@@ -284,31 +284,150 @@
     }
     #chatView.reading-mode .exit-reading-fab { display: inline-flex; align-items: center; gap: 6px; }
 
-    header.chat-header { background-color: var(--bg-header); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-color); padding: 9px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; z-index: 10; }
-    .chat-header-right { display: flex; align-items: center; gap: 6px; min-width: 0; }
-    .back-btn { background: var(--bg-input); border: 1px solid var(--border-color); color: #fff; width: 32px; height: 32px; border-radius: 9px; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .bot-profile { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .header-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; object-position: top center; flex-shrink: 0; border: 2px solid rgba(255, 255, 255, 0.2); }
-    .bot-info { min-width: 0; }
-    .bot-info h1 { font-size: 13.5px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .status-line { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--text-action); margin-top: 2px; flex-wrap: wrap; }
-    .status-dot { width: 7px; height: 7px; border-radius: 50%; background-color: var(--success); }
+    header.chat-header {
+      background-color: var(--bg-header);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 8px 12px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+    .chat-header-right {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+    .back-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .bot-profile {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+    .header-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+    }
+    .bot-info {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .bot-info h1 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+    .status-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--text-action);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background-color: var(--success); flex-shrink: 0; }
     .status-dot.typing { background-color: #f59e0b; animation: pulse 1s infinite; }
-    .mood-pill-indicator { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-color); color: #e2e8f0; padding: 1px 6px; border-radius: 999px; font-size: 9.5px; font-weight: 600; }
-    .story-time-pill { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); color: #fde68a; padding: 1px 6px; border-radius: 999px; font-size: 9.5px; font-weight: 700; }
-    .save-status-pill { font-size: 9.5px; color: #6ee7b7; opacity: 0.9; }
+    .meta-sep { opacity: 0.4; }
+    .story-time-inline { color: #fde68a; font-weight: 600; }
+    .save-status-pill { font-size: 10px; color: #6ee7b7; }
 
-    .header-controls { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-    .icon-btn { background: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-primary); padding: 6px 8px; border-radius: 9px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+    .header-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .chat-more-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .chat-more-btn.has-memory::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* شبكة أدوات المحادثة المنبثقة (تستبدل زحمة الهيدر) */
+    .chat-tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .chat-tool-tile {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-color);
+      border-radius: 13px;
+      padding: 12px 10px;
+      color: #f3f4f6;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-align: right;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .chat-tool-tile:hover { background: rgba(255, 255, 255, 0.07); border-color: var(--accent); }
+    .chat-tool-tile.active-tile { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+    .chat-tool-tile.danger-tile { color: #fca5a5; border-color: rgba(239, 68, 68, 0.3); }
+
+    .icon-btn { background: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-primary); padding: 6px 9px; border-radius: 9px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
     .icon-btn.danger { color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
-    .icon-btn.has-memory { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 20%, var(--bg-input)); }
 
     #chatContainer, #groupChatContainer { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 14px; scroll-behavior: smooth; position: relative; z-index: 1; }
     .load-older-btn { align-self: center; background: var(--bg-input); border: 1px solid var(--border-strong); color: #c7d2fe; padding: 6px 14px; border-radius: 999px; font-size: 12px; cursor: pointer; margin-bottom: 6px; }
 
-    .character-intro { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 12px 12px 16px; margin-bottom: 4px; border-bottom: 1px solid var(--border-color); }
-    .intro-avatar { width: 82px; height: 82px; border-radius: 50%; object-fit: cover; object-position: top center; border: 2px solid rgba(255, 255, 255, 0.22); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); margin-bottom: 10px; }
-    .intro-name { font-size: 16.5px; font-weight: 700; color: #ffffff; margin-bottom: 6px; }
+    .character-intro { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 10px 12px 14px; margin-bottom: 4px; border-bottom: 1px solid var(--border-color); }
+    .intro-avatar { width: 78px; height: 78px; border-radius: 50%; object-fit: cover; object-position: top center; border: 2px solid rgba(255, 255, 255, 0.22); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); margin-bottom: 9px; }
+    .intro-name { font-size: 16px; font-weight: 700; color: #ffffff; margin-bottom: 5px; }
     .intro-bio { font-size: 12.5px; line-height: 1.55; color: var(--text-action); max-width: 92%; direction: ltr; }
 
     .msg-row { display: flex; align-items: flex-start; gap: 8px; max-width: var(--bubble-max-width); animation: fadeIn 0.2s ease-out; transition: transform 0.15s ease; }
@@ -367,7 +486,7 @@
     .reply-preview-text { font-size: 12px; color: #cbd5e1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .reply-preview-text strong { color: #a5b4fc; margin-left: 5px; }
 
-    /* أزرار تليجرام العائمة داخل المجموعات (تعديل 11) */
+    /* أزرار تليجرام العائمة داخل المجموعات */
     .group-fab-stack {
       position: absolute; bottom: 72px; left: 14px; z-index: 15;
       display: flex; flex-direction: column; gap: 8px;
@@ -390,13 +509,13 @@
     .director-bar.open { display: flex; }
     .director-chip { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, var(--bg-input)), var(--bg-input)); border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent); color: #e0e7ff; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap; cursor: pointer; }
 
-    .quick-bar { display: flex; gap: 7px; padding: 7px 12px; overflow-x: auto; background-color: rgba(7, 10, 16, 0.9); border-top: 1px solid var(--border-color); scrollbar-width: none; position: relative; z-index: 2; }
+    .quick-bar { display: flex; gap: 7px; padding: 6px 12px; overflow-x: auto; background-color: rgba(7, 10, 16, 0.9); border-top: 1px solid var(--border-color); scrollbar-width: none; position: relative; z-index: 2; }
     .quick-bar.hidden { display: none; }
-    .chip { background-color: var(--bg-input); border: 1px solid var(--border-color); color: #cbd5e1; padding: 6px 12px; border-radius: 999px; font-size: 12px; white-space: nowrap; cursor: pointer; }
+    .chip { background-color: var(--bg-input); border: 1px solid var(--border-color); color: #cbd5e1; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; white-space: nowrap; cursor: pointer; }
 
-    .format-toolbar { display: flex; align-items: center; gap: 6px; padding: 6px 12px; background-color: #0c111d; border-top: 1px solid var(--border-color); position: relative; z-index: 2; }
+    .format-toolbar { display: flex; align-items: center; gap: 6px; padding: 5px 12px; background-color: #0c111d; border-top: 1px solid var(--border-color); position: relative; z-index: 2; }
     .format-toolbar.hidden { display: none; }
-    .fmt-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color); color: #cbd5e1; font-size: 11.5px; padding: 4px 10px; border-radius: 7px; cursor: pointer; }
+    .fmt-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color); color: #cbd5e1; font-size: 11px; padding: 4px 9px; border-radius: 7px; cursor: pointer; }
     .fmt-btn.director-toggle { margin-right: auto; border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: #c7d2fe; }
 
     .input-area { background-color: var(--bg-header); border-top: 1px solid var(--border-color); padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); display: flex; gap: 8px; align-items: flex-end; position: relative; z-index: 2; }
@@ -677,14 +796,13 @@
     </div>
   </section>
 
-  <!-- ==================== 2. واجهة المحادثة الفردية ==================== -->
+  <!-- ==================== 2. واجهة المحادثة الفردية (هيدر نظيف ومدمج) ==================== -->
   <section id="chatView" class="view">
     <div class="ambient-bg" id="ambientBg"></div>
     <div class="atmosphere-overlay" id="atmosphereOverlay"></div>
 
     <header class="chat-header">
       <div class="chat-header-right">
-        <button class="back-btn" id="openDrawerChatBtn" title="القائمة">☰</button>
         <button class="back-btn" id="backBtn" title="العودة للرئيسية">→</button>
         <div class="bot-profile">
           <img class="header-avatar" id="chatHeaderAvatar" referrerpolicy="no-referrer" src="" alt="" />
@@ -692,21 +810,18 @@
             <h1 id="chatHeaderName">Cow Girl Emma</h1>
             <div class="status-line">
               <span class="status-dot" id="statusDot"></span>
-              <span id="statusText">متصل • جاهز</span>
-              <span class="mood-pill-indicator" id="moodIndicatorBadge">🌿 هادئ</span>
-              <span class="story-time-pill" id="storyTimeBadge">📅 اليوم 1 • 08:00 صباحاً</span>
+              <span id="statusText">متصل</span>
+              <span class="meta-sep">•</span>
+              <span id="moodIndicatorBadge">🌿 هادئ</span>
+              <span class="meta-sep">•</span>
+              <span class="story-time-inline" id="storyTimeBadge">اليوم 1، 08:00 ص</span>
               <span class="save-status-pill" id="saveStatusPill"></span>
             </div>
           </div>
         </div>
       </div>
       <div class="header-controls">
-        <button class="icon-btn" id="searchInChatBtn" title="بحث داخل المحادثة">🔍</button>
-        <button class="icon-btn" id="readingModeBtn" title="وضع القراءة المريحة">📖</button>
-        <button class="icon-btn" id="storyHubBtn" title="الذاكرة والدفتر والشخصيات الثانوية">📚</button>
-        <button class="icon-btn" id="sceneMemoryBtn" title="ذاكرة المشهد الثابتة">🧠</button>
-        <button class="icon-btn" id="chatPersonaQuickBtn" title="هويتك في القصة">🎭</button>
-        <button class="icon-btn danger" id="clearBtn">مسح</button>
+        <button class="chat-more-btn" id="openChatToolsBtn" title="أدوات المحادثة">⋮</button>
       </div>
     </header>
 
@@ -728,19 +843,19 @@
     <div class="quick-bar" id="quickBar"></div>
 
     <div class="format-toolbar" id="formatToolbar">
-      <button type="button" class="fmt-btn" data-wrap="*">*فعل / وقت*</button>
+      <button type="button" class="fmt-btn" data-wrap="*">*فعل*</button>
       <button type="button" class="fmt-btn" data-wrap='"'>"حوار"</button>
-      <button type="button" class="fmt-btn" data-wrap="()">(ملاحظة / وقت)</button>
+      <button type="button" class="fmt-btn" data-wrap="()">(ملاحظة)</button>
       <button type="button" class="fmt-btn director-toggle" id="toggleDirectorBarBtn">🎬 توجيه</button>
     </div>
 
     <div class="input-area">
-      <textarea id="msgInput" rows="1" placeholder="اكتب رسالتك هنا... (لتغيير الوقت اكتبه داخل *...* أو (...))"></textarea>
+      <textarea id="msgInput" rows="1" placeholder="اكتب رسالتك هنا..."></textarea>
       <button id="sendBtn" class="send-primary-btn">إرسال</button>
     </div>
   </section>
 
-  <!-- ==================== 3. واجهة المجموعات (تعديل 11) ==================== -->
+  <!-- ==================== 3. واجهة المجموعات ==================== -->
   <section id="groupChatView" class="view">
     <header class="chat-header">
       <div class="chat-header-right">
@@ -760,7 +875,6 @@
 
     <main id="groupChatContainer"></main>
 
-    <!-- أزرار تليجرام العائمة: المنشن (#) والنزول للأسفل (⬇️) -->
     <div class="group-fab-stack">
       <button type="button" class="group-fab-btn" id="groupMentionsFab" title="البوتات التي ردت عليك">
         #
@@ -775,32 +889,43 @@
     </div>
   </section>
 
-  <!-- ==================== النوافذ المنبثقة الجديدة والحالية ==================== -->
+  <!-- ==================== نافذة أدوات المحادثة المجمعة (Bottom Sheet) ==================== -->
+  <div class="modal-backdrop bottom-sheet" id="chatToolsSheet">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>🛠️ أدوات وخيارات المحادثة</h2>
+        <button class="close-drawer-btn" id="closeChatToolsBtn">✕</button>
+      </div>
+      <div class="chat-tools-grid">
+        <button type="button" class="chat-tool-tile" id="searchInChatBtn">🔍 البحث في المحادثة</button>
+        <button type="button" class="chat-tool-tile" id="readingModeBtn">📖 وضع القراءة المريحة</button>
+        <button type="button" class="chat-tool-tile" id="storyHubBtn">📚 الذاكرة ودفتر الأحداث</button>
+        <button type="button" class="chat-tool-tile" id="sceneMemoryBtn">🧠 ذاكرة المشهد الثابتة</button>
+        <button type="button" class="chat-tool-tile" id="chatPersonaQuickBtn">🎭 هويتك في القصة</button>
+        <button type="button" class="chat-tool-tile" id="openDrawerFromChatToolBtn">☰ القائمة الجانبية</button>
+        <button type="button" class="chat-tool-tile danger-tile" id="clearBtn" style="grid-column: 1 / -1; justify-content: center;">🗑️ مسح رسائل المحادثة</button>
+      </div>
+    </div>
+  </div>
 
-  <!-- البحث داخل المحادثة (تعديل 3) -->
+  <!-- ==================== بقية النوافذ المنبثقة ==================== -->
   <div class="modal-backdrop" id="searchChatModal">
     <div class="modal">
       <h2>🔍 البحث داخل المحادثة</h2>
       <input type="search" id="searchInChatInput" placeholder="اكتب كلمة أو جملة للبحث..." />
       <div id="searchInChatResults" style="display:flex; flex-direction:column; gap:8px; max-height:300px; overflow-y:auto;"></div>
-      <div class="modal-actions">
-        <button class="icon-btn" id="closeSearchChatBtn">إغلاق</button>
-      </div>
+      <div class="modal-actions"><button class="icon-btn" id="closeSearchChatBtn">إغلاق</button></div>
     </div>
   </div>
 
-  <!-- سجل تعديلات الرسالة (تعديل 2) -->
   <div class="modal-backdrop" id="editHistoryModal">
     <div class="modal">
       <h2>🕒 سجل تعديلات الرسالة</h2>
       <div id="editHistoryList" style="display:flex; flex-direction:column; gap:8px;"></div>
-      <div class="modal-actions">
-        <button class="icon-btn" id="closeEditHistoryBtn">إغلاق</button>
-      </div>
+      <div class="modal-actions"><button class="icon-btn" id="closeEditHistoryBtn">إغلاق</button></div>
     </div>
   </div>
 
-  <!-- مركز القصة: الذاكرة + دفتر الأحداث + الشخصيات الثانوية (تعديل 6، 7، 9) -->
   <div class="modal-backdrop" id="storyHubModal">
     <div class="modal">
       <h2>📚 مركز ذاكرة القصة</h2>
@@ -809,12 +934,10 @@
         <button class="hub-tab-btn" data-hub="npcs">👥 الثانوية</button>
         <button class="hub-tab-btn" data-hub="memory">🧠 الذاكرة</button>
       </div>
-
       <div id="hubTimelinePane" style="display:flex; flex-direction:column; gap:8px;">
         <div id="timelineList" style="display:flex; flex-direction:column; gap:7px; max-height:240px; overflow-y:auto;"></div>
         <button class="primary-cta" id="refreshStoryExtractBtn">🔄 تحديث الذاكرة والدفتر الآن</button>
       </div>
-
       <div id="hubNpcsPane" style="display:none; flex-direction:column; gap:8px;">
         <div id="npcsList" style="display:flex; flex-direction:column; gap:7px; max-height:200px; overflow-y:auto;"></div>
         <div class="modal-row">
@@ -823,18 +946,13 @@
         </div>
         <button class="primary-cta" id="addNpcManualBtn">➕ إضافة شخصية ثانوية</button>
       </div>
-
       <div id="hubMemoryPane" style="display:none; flex-direction:column; gap:8px;">
-        <div class="list-card" id="longTermMemoryView" style="line-height:1.6; white-space:pre-wrap;">لا توجد ذاكرة مستخرجة بعد (تُستخرج تلقائياً كل 15 رسالة).</div>
+        <div class="list-card" id="longTermMemoryView" style="line-height:1.6; white-space:pre-wrap;">لا توجد ذاكرة مستخرجة بعد.</div>
       </div>
-
-      <div class="modal-actions">
-        <button class="icon-btn" id="closeStoryHubBtn">إغلاق</button>
-      </div>
+      <div class="modal-actions"><button class="icon-btn" id="closeStoryHubBtn">إغلاق</button></div>
     </div>
   </div>
 
-  <!-- نافذة التلخيص وتصدير TXT (تعديل 10 و 18) -->
   <div class="modal-backdrop" id="summaryModal">
     <div class="modal">
       <h2>📝 ملخص القصة وتصدير المحادثة</h2>
@@ -843,13 +961,10 @@
         <button class="primary-cta" id="downloadTxtTranscriptBtn">⬇️ تحميل السجل كامل (.txt)</button>
         <button class="secondary-cta" id="copySummaryBtn" style="width:auto; padding:0 14px;">نسخ</button>
       </div>
-      <div class="modal-actions">
-        <button class="icon-btn" id="closeSummaryBtn">إغلاق</button>
-      </div>
+      <div class="modal-actions"><button class="icon-btn" id="closeSummaryBtn">إغلاق</button></div>
     </div>
   </div>
 
-  <!-- نافذة المجموعات وإنشائها وإدارتها (تعديل 11) -->
   <div class="modal-backdrop" id="groupsModal">
     <div class="modal">
       <h2>👥 المجموعات متعددة الشخصيات</h2>
@@ -860,9 +975,7 @@
         <div id="newGroupBotsCheckboxes" style="display:flex; flex-direction:column; gap:5px; max-height:130px; overflow-y:auto; padding:4px;"></div>
         <button class="primary-cta" id="createGroupBtn">✨ إنشاء المجموعة</button>
       </div>
-      <div class="modal-actions">
-        <button class="icon-btn" id="closeGroupsModalBtn">إغلاق</button>
-      </div>
+      <div class="modal-actions"><button class="icon-btn" id="closeGroupsModalBtn">إغلاق</button></div>
     </div>
   </div>
 
@@ -884,13 +997,10 @@
           <button class="icon-btn" id="groupAddBotConfirmBtn">➕ إضافة</button>
         </div>
       </div>
-      <div class="modal-actions">
-        <button class="icon-btn" id="closeGroupManageBtn">إغلاق</button>
-      </div>
+      <div class="modal-actions"><button class="icon-btn" id="closeGroupManageBtn">إغلاق</button></div>
     </div>
   </div>
 
-  <!-- مركز الإشعارات (تعديل 14) -->
   <div class="modal-backdrop" id="notificationsModal">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -898,37 +1008,28 @@
         <button class="mini-tool-btn" id="markAllNotifsReadBtn">تحديد الكل كمقروء ✓</button>
       </div>
       <div id="notificationsList" style="display:flex; flex-direction:column; gap:8px; max-height:320px; overflow-y:auto;"></div>
-      <div class="modal-actions">
-        <button class="icon-btn" id="closeNotifModalBtn">إغلاق</button>
-      </div>
+      <div class="modal-actions"><button class="icon-btn" id="closeNotifModalBtn">إغلاق</button></div>
     </div>
   </div>
 
-  <!-- استيراد شخصية بكود (تعديل 15) -->
   <div class="modal-backdrop" id="importBotModal">
     <div class="modal">
       <h2>📥 استيراد شخصية بكود مشاركة</h2>
       <p style="font-size:12px; color:var(--text-action);">أدخل الكود (صالح لمرة واحدة وينتهي فور الاستيراد):</p>
       <input type="text" id="importBotCodeInput" dir="ltr" placeholder="CHAR-XXXXXX" style="text-align:center; font-weight:bold; letter-spacing:2px;" />
       <button class="primary-cta" id="confirmImportBotBtn">استيراد الشخصية الآن ✅</button>
-      <div class="modal-actions">
-        <button class="icon-btn" id="closeImportBotBtn">إغلاق</button>
-      </div>
+      <div class="modal-actions"><button class="icon-btn" id="closeImportBotBtn">إغلاق</button></div>
     </div>
   </div>
 
-  <!-- إحصائيات شخصية محددة (تعديل 16) -->
   <div class="modal-backdrop" id="botStatsModal">
     <div class="modal">
       <h2 id="botStatsTitle">📊 إحصائيات الشخصية</h2>
       <div class="stats-grid" id="botStatsGrid"></div>
-      <div class="modal-actions">
-        <button class="icon-btn" id="closeBotStatsBtn">إغلاق</button>
-      </div>
+      <div class="modal-actions"><button class="icon-btn" id="closeBotStatsBtn">إغلاق</button></div>
     </div>
   </div>
 
-  <!-- الأرشيف المحمي بكلمة سر (تعديل 17) -->
   <div class="modal-backdrop" id="archiveModal">
     <div class="modal">
       <h2>📦 الأرشيف المحمي 🔒</h2>
@@ -938,24 +1039,18 @@
         <button class="primary-cta" id="submitArchivePinBtn">فتح الأرشيف 🔓</button>
       </div>
       <div id="archiveListPane" style="display:none; flex-direction:column; gap:8px; max-height:300px; overflow-y:auto;"></div>
-      <div class="modal-actions">
-        <button class="icon-btn" id="closeArchiveModalBtn">إغلاق</button>
-      </div>
+      <div class="modal-actions"><button class="icon-btn" id="closeArchiveModalBtn">إغلاق</button></div>
     </div>
   </div>
 
-  <!-- سجل التحديثات Changelog (تعديل 19) -->
   <div class="modal-backdrop" id="changelogModal">
     <div class="modal">
       <h2>✨ ما الجديد في Yollo RP</h2>
       <div id="changelogContent" style="display:flex; flex-direction:column; gap:10px; max-height:340px; overflow-y:auto;"></div>
-      <div class="modal-actions">
-        <button class="primary-cta" id="closeChangelogBtn">رائع، فهمت!</button>
-      </div>
+      <div class="modal-actions"><button class="primary-cta" id="closeChangelogBtn">رائع، فهمت!</button></div>
     </div>
   </div>
 
-  <!-- نافذة ذاكرة المشهد الثابتة -->
   <div class="modal-backdrop" id="sceneMemoryModal">
     <div class="modal">
       <h2 id="sceneMemoryModalTitle">🧠 ذاكرة المشهد الثابتة</h2>
@@ -968,7 +1063,6 @@
     </div>
   </div>
 
-  <!-- نافذة إعدادات الحساب + سجل النشاطات + الإحصائيات الكاملة + النسخ الاحتياطي (تعديل 13، 16، 18، 21) -->
   <div class="modal-backdrop" id="accountSettingsModal">
     <div class="modal">
       <h2>👤 إعدادات الحساب والهوية</h2>
@@ -980,20 +1074,17 @@
         </div>
       </div>
 
-      <!-- ملخص سجل النشاطات (تعديل 13) -->
       <div class="settings-group">
         <div class="settings-group-title">📋 ملخص نشاطات الحساب</div>
         <div id="activitySummaryBox" style="font-size:12px; color:#cbd5e1; line-height:1.7;">جاري التحميل...</div>
       </div>
 
-      <!-- الإحصائيات الكاملة لكل البوتات (تعديل 16) -->
       <div class="settings-group">
         <div class="settings-group-title">📊 الإحصائيات الشاملة</div>
         <div class="stats-grid" id="fullAccountStatsGrid"></div>
         <div id="perBotStatsList" style="display:flex; flex-direction:column; gap:5px; max-height:130px; overflow-y:auto; margin-top:4px;"></div>
       </div>
 
-      <!-- النسخ الاحتياطي والاستعادة JSON (تعديل 18) -->
       <div class="settings-group">
         <div class="settings-group-title">💾 النسخ الاحتياطي والاستعادة (JSON)</div>
         <div style="display:flex; gap:8px;">
@@ -1005,7 +1096,6 @@
         </div>
       </div>
 
-      <!-- تعديل البيانات -->
       <div class="settings-group">
         <div class="settings-group-title">تعديل البيانات الشخصية</div>
         <input type="text" id="editAccountNameInput" placeholder="الاسم الظاهر..." />
@@ -1029,19 +1119,15 @@
     </div>
   </div>
 
-  <!-- نافذة البحث عن المستخدمين -->
   <div class="modal-backdrop" id="userSearchModal">
     <div class="modal">
       <h2>🔍 البحث عن مستخدمين</h2>
       <input type="search" id="userSearchInput" placeholder="مثال: 48291034 أو yanal" />
       <div id="userSearchResults" style="display:flex; flex-direction:column; gap:8px; max-height:260px; overflow-y:auto;"></div>
-      <div class="modal-actions">
-        <button class="icon-btn" id="closeUserSearchBtn">إغلاق</button>
-      </div>
+      <div class="modal-actions"><button class="icon-btn" id="closeUserSearchBtn">إغلاق</button></div>
     </div>
   </div>
 
-  <!-- نافذة معاينة الشخصية -->
   <div class="modal-backdrop bottom-sheet" id="previewModal">
     <div class="modal">
       <div class="preview-top">
@@ -1059,7 +1145,6 @@
     </div>
   </div>
 
-  <!-- نافذة إنشاء / تعديل الشخصية -->
   <div class="modal-backdrop" id="botEditorModal">
     <div class="modal">
       <h2 id="botEditorTitle">✨ إنشاء شخصية جديدة</h2>
@@ -1078,7 +1163,6 @@
     </div>
   </div>
 
-  <!-- نافذة هويتك في القصة -->
   <div class="modal-backdrop" id="personaModal">
     <div class="modal">
       <h2 id="personaModalTitle">🎭 هويتك في القصة</h2>
@@ -1107,7 +1191,6 @@
     </div>
   </div>
 
-  <!-- نافذة قفل المحادثة بكلمة سر -->
   <div class="modal-backdrop" id="lockModal">
     <div class="modal">
       <h2 id="lockModalTitle">🔒 قفل المحادثة بكلمة سر</h2>
@@ -1120,7 +1203,6 @@
     </div>
   </div>
 
-  <!-- نافذة الإعدادات والتخصيص -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <h2>⚙️ تخصيص الواجهة والدردشة</h2>
@@ -1350,7 +1432,7 @@
       initialQuickReplies: [{ label: "مرحبا", text: "مرحبا" }, { label: "*ينظر حوله بدهشة*", text: "*ينظر حوله في المنزل المتهالك بدهشة* من أنتِ؟" }]
     }];
 
-    // ==================== المفضلة (تعديل 12) ====================
+    // ==================== المفضلة ====================
     function getFavoritesSet() {
       try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_FAVORITES) || "[]")); } catch { return new Set(); }
     }
@@ -1363,11 +1445,11 @@
 
     // ==================== محرك الإضاءات والأجواء ====================
     const ATMOSPHERE_THEMES = {
-      tension: { label: "⚡ توتر وخطر", color: "rgba(239, 68, 68, 0.24)", glow: "rgba(239, 68, 68, 0.28)", cls: "atmo-tension", freq: 210 },
-      romantic: { label: "💖 دفء ورومانسية", color: "rgba(236, 72, 153, 0.22)", glow: "rgba(236, 72, 153, 0.26)", cls: "atmo-romantic", freq: 640 },
-      mystery: { label: "🌙 غموض وهمس", color: "rgba(139, 92, 246, 0.22)", glow: "rgba(139, 92, 246, 0.25)", cls: "atmo-mystery", freq: 360 },
-      melancholy: { label: "🌧️ حزن وهدوء", color: "rgba(56, 189, 248, 0.20)", glow: "rgba(56, 189, 248, 0.22)", cls: "atmo-melancholy", freq: 310 },
-      shock: { label: "🔥 ذروة ومفاجأة", color: "rgba(245, 158, 11, 0.24)", glow: "rgba(245, 158, 11, 0.28)", cls: "atmo-shock", freq: 760 },
+      tension: { label: "⚡ توتر", color: "rgba(239, 68, 68, 0.24)", glow: "rgba(239, 68, 68, 0.28)", cls: "atmo-tension", freq: 210 },
+      romantic: { label: "💖 دفء", color: "rgba(236, 72, 153, 0.22)", glow: "rgba(236, 72, 153, 0.26)", cls: "atmo-romantic", freq: 640 },
+      mystery: { label: "🌙 غموض", color: "rgba(139, 92, 246, 0.22)", glow: "rgba(139, 92, 246, 0.25)", cls: "atmo-mystery", freq: 360 },
+      melancholy: { label: "🌧️ حزن", color: "rgba(56, 189, 248, 0.20)", glow: "rgba(56, 189, 248, 0.22)", cls: "atmo-melancholy", freq: 310 },
+      shock: { label: "🔥 مفاجأة", color: "rgba(245, 158, 11, 0.24)", glow: "rgba(245, 158, 11, 0.28)", cls: "atmo-shock", freq: 760 },
       calm: { label: "🌿 هادئ", color: "rgba(16, 185, 129, 0.14)", glow: "rgba(99, 102, 241, 0.20)", cls: "atmo-calm", freq: 480 }
     };
 
@@ -1396,7 +1478,7 @@
       if (playSound) playUiPop(theme.freq);
     }
 
-    // ==================== نظام الوقت اليدوي داخل *...* أو (...) فقط (تعديل 8) ====================
+    // ==================== نظام الوقت اليدوي داخل *...* أو (...) فقط ====================
     function parseManualStoryTime(userText, currentStoryTime) {
       const matches = [...String(userText || "").matchAll(/\*([^*]+)\*|\(([^)]+)\)/g)];
       if (!matches.length) return null;
@@ -1427,7 +1509,7 @@
 
     function updateStoryTimeBadgeUI(st) {
       const el = document.getElementById("storyTimeBadge");
-      if (el && st) el.textContent = `📅 اليوم ${st.day || 1} • ${st.time || "08:00 صباحاً"}`;
+      if (el && st) el.textContent = `اليوم ${st.day || 1}، ${st.time || "08:00 ص"}`;
     }
 
     function triggerTimeShiftVisualEffect() {
@@ -1643,7 +1725,7 @@
     document.getElementById("navLogoutBtn").onclick = performLogoutWithConfirm;
     document.getElementById("accModalLogoutBtn").onclick = performLogoutWithConfirm;
 
-    // ==================== مركز الإشعارات (تعديل 14) ====================
+    // ==================== مركز الإشعارات ====================
     async function fetchNotifications(showToasts = false) {
       if (!currentUser) return;
       try {
@@ -1712,7 +1794,7 @@
     };
     document.getElementById("closeNotifModalBtn").onclick = () => document.getElementById("notificationsModal").classList.remove("open");
 
-    // ==================== سجل التحديثات Changelog (تعديل 19) ====================
+    // ==================== سجل التحديثات Changelog ====================
     async function loadChangelogModal(autoOnly = false) {
       try {
         const res = await fetch(`${API_BASE_URL}/api/changelog`);
@@ -1757,7 +1839,6 @@
 
       document.getElementById("accountSettingsModal").classList.add("open");
 
-      // جلب الإحصائيات والنشاطات
       try {
         const res = await fetch(`${API_BASE_URL}/api/user/stats`, { headers: getAuthHeaders() });
         const st = await res.json();
@@ -1811,7 +1892,6 @@
       if (res.ok && data.ok) showToast("أمان الجلسات", data.message);
     };
 
-    // تصدير واستعادة الكل JSON (تعديل 18)
     document.getElementById("exportFullJsonBtn").onclick = async () => {
       const res = await fetch(`${API_BASE_URL}/api/user/backup`, { headers: getAuthHeaders() });
       const data = await res.json();
@@ -1845,7 +1925,7 @@
       reader.readAsText(file);
     });
 
-    // ==================== الأرشيف المحمي بكلمة سر (تعديل 17) ====================
+    // ==================== الأرشيف المحمي بكلمة سر ====================
     document.getElementById("navArchiveBtn").onclick = () => {
       closeDrawer();
       const gate = document.getElementById("archivePinGate");
@@ -1911,7 +1991,7 @@
     }
     document.getElementById("closeArchiveModalBtn").onclick = () => document.getElementById("archiveModal").classList.remove("open");
 
-    // ==================== استيراد شخصية بكود (تعديل 15) ====================
+    // ==================== استيراد شخصية بكود ====================
     document.getElementById("navImportBotBtn").onclick = () => { closeDrawer(); document.getElementById("importBotCodeInput").value = ""; document.getElementById("importBotModal").classList.add("open"); };
     document.getElementById("closeImportBotBtn").onclick = () => document.getElementById("importBotModal").classList.remove("open");
     document.getElementById("confirmImportBotBtn").onclick = async () => {
@@ -1933,7 +2013,7 @@
       showToast("تم الاستيراد", `تمت إضافة "${newBot.name}" وانتهت صلاحية الكود فوراً.`);
     };
 
-    // ==================== المجموعات (تعديل 11) ====================
+    // ==================== المجموعات ====================
     document.getElementById("navGroupsBtn").onclick = async () => {
       closeDrawer();
       await loadGroupsModal();
@@ -2197,17 +2277,17 @@
     async function syncBotDedicatedDB(bot, payload) {
       if (!bot || !currentUser) return false;
       const pill = document.getElementById("saveStatusPill");
-      if (pill) pill.textContent = "⏳ جاري الحفظ...";
+      if (pill) pill.textContent = "⏳";
       try {
         const res = await fetch(`${API_BASE_URL}/api/bot-db/${encodeURIComponent(bot.id)}`, {
           method: "POST", headers: getAuthHeaders(), body: JSON.stringify(payload)
         });
         if (res.ok) {
-          if (pill) { pill.textContent = "✓ تم الحفظ"; setTimeout(() => { if (pill.textContent === "✓ تم الحفظ") pill.textContent = ""; }, 2000); }
+          if (pill) { pill.textContent = "✓"; setTimeout(() => { if (pill.textContent === "✓") pill.textContent = ""; }, 1800); }
           return true;
         }
       } catch {}
-      if (pill) pill.textContent = "⚠️ فشل الحفظ";
+      if (pill) pill.textContent = "⚠️";
       return false;
     }
 
@@ -2296,7 +2376,6 @@
     };
     document.getElementById("closeBotStatsBtn").onclick = () => document.getElementById("botStatsModal").classList.remove("open");
 
-    // تلخيص وتصدير TXT من الثلاث نقاط (تعديل 10 و 18)
     document.getElementById("ctxSummarizeBtn").onclick = async () => {
       if (!contextMenuBot) return;
       const bot = contextMenuBot; closeContextMenu(); closeDrawer();
@@ -2322,7 +2401,6 @@
     document.getElementById("copySummaryBtn").onclick = () => { navigator.clipboard.writeText(document.getElementById("summaryTextBox").textContent); showToast("تم النسخ", "تم نسخ الملخص."); };
     document.getElementById("closeSummaryBtn").onclick = () => document.getElementById("summaryModal").classList.remove("open");
 
-    // مشاركة بكود لمرة واحدة (تعديل 15)
     document.getElementById("ctxShareCodeBtn").onclick = async () => {
       if (!contextMenuBot) return;
       const bot = contextMenuBot; closeContextMenu();
@@ -2370,7 +2448,6 @@
     function openDrawer() { updateDrawerContent(); document.getElementById("drawerBackdrop").classList.add("open"); document.getElementById("sidebarDrawer").classList.add("open"); }
     function closeDrawer() { closeContextMenu(); document.getElementById("drawerBackdrop").classList.remove("open"); document.getElementById("sidebarDrawer").classList.remove("open"); }
     document.getElementById("openDrawerHomeBtn").onclick = openDrawer;
-    document.getElementById("openDrawerChatBtn").onclick = openDrawer;
     document.getElementById("closeDrawerBtn").onclick = closeDrawer;
     document.getElementById("drawerBackdrop").onclick = closeDrawer;
 
@@ -2479,7 +2556,22 @@
     });
     document.getElementById("searchInput").oninput = renderBotsGrid;
 
-    // ==================== المحادثة الفردية (Reply + Edit + Search + Reading + SSE + Pagination) ====================
+    // ==================== المحادثة الفردية وقائمة أدوات المحادثة ====================
+    function updateChatToolsBtnIndicator() {
+      if (!currentBot) return;
+      const hasMem = Boolean((localStorage.getItem(`${userStoragePrefix()}scene_mem_${currentBot.id}`) || "").trim());
+      document.getElementById("openChatToolsBtn").classList.toggle("has-memory", hasMem);
+      document.getElementById("sceneMemoryBtn").classList.toggle("active-tile", hasMem);
+    }
+
+    document.getElementById("openChatToolsBtn").onclick = () => {
+      updateChatToolsBtnIndicator();
+      document.getElementById("chatToolsSheet").classList.add("open");
+    };
+    document.getElementById("closeChatToolsBtn").onclick = () => document.getElementById("chatToolsSheet").classList.remove("open");
+    document.getElementById("chatToolsSheet").onclick = (e) => { if (e.target.id === "chatToolsSheet") document.getElementById("chatToolsSheet").classList.remove("open"); };
+    document.getElementById("openDrawerFromChatToolBtn").onclick = () => { document.getElementById("chatToolsSheet").classList.remove("open"); openDrawer(); };
+
     function getStorageKey(bot) { return `${userStoragePrefix()}chat_${bot.id}`; }
     function getDefaultMessages(bot) {
       const list = [{ id: `msg_init_${Date.now()}`, role: "bot", type: "text", ltr: /[a-zA-Z]{10,}/.test(bot.greeting) && !/[\u0600-\u06FF]/.test(bot.greeting), content: bot.greeting }];
@@ -2513,6 +2605,7 @@
       currentBot = bot;
       visibleMessagesLimit = 40;
       clearReplyTarget();
+      updateChatToolsBtnIndicator();
       document.getElementById("chatView").classList.remove("reading-mode");
       document.getElementById("chatHeaderAvatar").src = resolveBotAvatar(bot);
       document.getElementById("chatHeaderName").textContent = bot.name;
@@ -2538,7 +2631,6 @@
       } catch {}
     }
 
-    // الرد على رسالة محددة (تعديل 1)
     function setReplyTarget(msg) {
       pendingReplyTarget = {
         id: msg.id || msg.serverId || "",
@@ -2561,12 +2653,14 @@
       }
     }
 
-    // وضع القراءة المريحة (تعديل 5)
-    document.getElementById("readingModeBtn").onclick = () => document.getElementById("chatView").classList.toggle("reading-mode");
+    document.getElementById("readingModeBtn").onclick = () => {
+      document.getElementById("chatToolsSheet").classList.remove("open");
+      document.getElementById("chatView").classList.toggle("reading-mode");
+    };
     document.getElementById("exitReadingFab").onclick = () => document.getElementById("chatView").classList.remove("reading-mode");
 
-    // البحث داخل المحادثة (تعديل 3)
     document.getElementById("searchInChatBtn").onclick = () => {
+      document.getElementById("chatToolsSheet").classList.remove("open");
       document.getElementById("searchInChatInput").value = "";
       document.getElementById("searchInChatResults").innerHTML = "";
       document.getElementById("searchChatModal").classList.add("open");
@@ -2594,8 +2688,8 @@
       });
     };
 
-    // مركز الذاكرة والدفتر والشخصيات الثانوية (تعديل 6، 7، 9)
     document.getElementById("storyHubBtn").onclick = () => {
+      document.getElementById("chatToolsSheet").classList.remove("open");
       renderStoryHub();
       document.getElementById("storyHubModal").classList.add("open");
     };
@@ -2662,7 +2756,7 @@
       renderStoryHub();
     };
 
-    // ==================== عرض الرسائل مع Pagination + Swipe Reply + Edit ====================
+    // ==================== عرض الرسائل ====================
     function formatRoleplayText(rawText) {
       const cleaned = stripMoodTag(rawText);
       return cleaned.split(/(\*[^*]+\*|"[^"]+"|“[^”]+”|«[^»]+»)/g).map(part => {
@@ -2679,7 +2773,6 @@
       const msgKeyId = msg.id || msg.serverId || `idx_${index}`;
       row.dataset.msgId = msgKeyId;
 
-      // دعم السحب للرد (Swipe to Reply)
       let touchStartX = 0;
       row.addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
       row.addEventListener("touchend", (e) => {
@@ -2753,7 +2846,6 @@
         replyBtn.onclick = () => setReplyTarget(msg);
         tools.appendChild(replyBtn);
 
-        // إمكانية تعديل جميع رسائل الجلسة (تعديل 2)
         const editBtn = document.createElement("button");
         editBtn.className = "mini-tool-btn"; editBtn.textContent = "✏️ تعديل";
         editBtn.onclick = async () => {
@@ -2851,7 +2943,7 @@
       isSending = active;
       document.getElementById("sendBtn").disabled = active;
       document.getElementById("statusDot").classList.toggle("typing", active);
-      document.getElementById("statusText").textContent = active ? (customLabel || "تفكر...") : "متصل • جاهز";
+      document.getElementById("statusText").textContent = active ? (customLabel || "تفكر...") : "متصل";
     }
 
     async function sendMessage(customText) {
@@ -2860,7 +2952,6 @@
       const text = (customText ?? input.value).trim();
       if (!text) return;
 
-      // فحص تغيير الوقت اليدوي داخل *...* أو (...) فقط (تعديل 8)
       const newTime = parseManualStoryTime(text, currentBotDb?.storyTime);
       if (newTime) {
         if (!currentBotDb) currentBotDb = {};
@@ -2882,9 +2973,8 @@
       await fetchBotReply(text, false, replySnapshot);
     }
 
-    // بث حقيقي مباشر SSE Streaming مع مؤشر التفكير والكتابة + زر إعادة المحاولة (تعديل 4 و 20)
     async function fetchBotReply(userText, isContinue = false, replyTo = null) {
-      setTypingState(true, "تفكر... 💭");
+      setTypingState(true, "تفكر...");
       const box = document.getElementById("chatContainer");
       const liveRow = document.createElement("div");
       liveRow.className = "msg-row bot";
@@ -3000,19 +3090,24 @@
     });
 
     document.getElementById("clearBtn").onclick = async () => {
+      document.getElementById("chatToolsSheet").classList.remove("open");
       if (!currentBot || !confirm("هل تريد مسح محتوى المحادثة؟")) return;
       await fetch(`${API_BASE_URL}/api/clear`, { method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ botId: currentBot.botId, botKey: currentBot.id }) }).catch(() => {});
       messages = getDefaultMessages(currentBot); saveMessages(); renderAllMessages();
     };
 
     document.getElementById("sceneMemoryBtn").onclick = () => {
+      document.getElementById("chatToolsSheet").classList.remove("open");
       if (!currentBot) return;
       document.getElementById("sceneMemoryInput").value = localStorage.getItem(`${userStoragePrefix()}scene_mem_${currentBot.id}`) || "";
       document.getElementById("sceneMemoryModal").classList.add("open");
     };
     document.getElementById("cancelSceneMemoryBtn").onclick = () => document.getElementById("sceneMemoryModal").classList.remove("open");
     document.getElementById("saveSceneMemoryBtn").onclick = () => {
-      if (currentBot) localStorage.setItem(`${userStoragePrefix()}scene_mem_${currentBot.id}`, document.getElementById("sceneMemoryInput").value.trim());
+      if (currentBot) {
+        localStorage.setItem(`${userStoragePrefix()}scene_mem_${currentBot.id}`, document.getElementById("sceneMemoryInput").value.trim());
+        updateChatToolsBtnIndicator();
+      }
       document.getElementById("sceneMemoryModal").classList.remove("open");
     };
 
@@ -3041,7 +3136,10 @@
       document.getElementById("personaBioInput").value = p.bio || "";
       document.getElementById("personaModal").classList.add("open");
     }
-    document.getElementById("chatPersonaQuickBtn").onclick = () => { if (currentBot) openPersonaModalForBot(currentBot); };
+    document.getElementById("chatPersonaQuickBtn").onclick = () => {
+      document.getElementById("chatToolsSheet").classList.remove("open");
+      if (currentBot) openPersonaModalForBot(currentBot);
+    };
     document.getElementById("cancelPersonaBtn").onclick = () => document.getElementById("personaModal").classList.remove("open");
     document.getElementById("savePersonaBtn").onclick = () => {
       if (!personaBotTarget) return;
