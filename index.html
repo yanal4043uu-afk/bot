@@ -394,7 +394,7 @@
       background: var(--accent);
     }
 
-    /* شبكة أدوات المحادثة المنبثقة (تستبدل زحمة الهيدر) */
+    /* شبكة أدوات المحادثة المنبثقة */
     .chat-tools-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -2667,7 +2667,7 @@
       setTimeout(() => document.getElementById("searchInChatInput").focus(), 50);
     };
     document.getElementById("closeSearchChatBtn").onclick = () => document.getElementById("searchChatModal").classList.remove("open");
-        document.getElementById("searchInChatInput").oninput = (e) => {
+    document.getElementById("searchInChatInput").oninput = (e) => {
       const q = e.target.value.trim().toLowerCase();
       const box = document.getElementById("searchInChatResults");
       if (!q) { box.innerHTML = ""; return; }
@@ -2862,7 +2862,8 @@
         tools.className = "msg-tools";
 
         const replyBtn = document.createElement("button");
-        replyBtn.className = "mini-tool-btn"; replyBtn.textContent = "↩️ رد";
+        replyBtn.className = "mini-tool-btn";
+        replyBtn.textContent = "↩️ رد";
         replyBtn.onclick = () => setReplyTarget(msg);
         tools.appendChild(replyBtn);
 
@@ -2940,11 +2941,6 @@
             renderAllMessages();
             showToast("تم التعديل", "تم تحديث الرسالة نفسها في مكانها ✅");
           };
-            } catch {
-              saveEditBtn.disabled = false;
-              saveEditBtn.textContent = "💾 حفظ";
-            }
-          };
 
           actionsRow.appendChild(cancelEditBtn);
           actionsRow.appendChild(saveEditBtn);
@@ -2956,22 +2952,37 @@
 
         if (msg.role === "bot" && index === messages.length - 1) {
           const contBtn = document.createElement("button");
-          contBtn.className = "mini-tool-btn accent-tool"; contBtn.textContent = "▶️ استمرار";
+          contBtn.className = "mini-tool-btn accent-tool";
+          contBtn.textContent = "▶️ استمرار";
           contBtn.onclick = () => fetchBotReply("", true);
           tools.appendChild(contBtn);
         }
 
         const copyBtn = document.createElement("button");
-        copyBtn.className = "mini-tool-btn"; copyBtn.textContent = "نسخ";
-        copyBtn.onclick = () => { navigator.clipboard.writeText(stripMoodTag(msg.content)); copyBtn.textContent = "تم ✓"; setTimeout(() => copyBtn.textContent = "نسخ", 1000); };
+        copyBtn.className = "mini-tool-btn";
+        copyBtn.textContent = "نسخ";
+        copyBtn.onclick = () => {
+          navigator.clipboard.writeText(stripMoodTag(msg.content));
+          copyBtn.textContent = "تم ✓";
+          setTimeout(() => copyBtn.textContent = "نسخ", 1000);
+        };
         tools.appendChild(copyBtn);
 
         if (index >= 1) {
           const delBtn = document.createElement("button");
-          delBtn.className = "mini-tool-btn"; delBtn.textContent = "حذف";
+          delBtn.className = "mini-tool-btn";
+          delBtn.textContent = "حذف";
           delBtn.onclick = async () => {
-            if (msg.serverId || msg.id) await fetch(`${API_BASE_URL}/api/delete-message`, { method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ messageId: msg.serverId || msg.id, botId: currentBot.botId, botKey: currentBot.id }) }).catch(() => {});
-            messages.splice(index, 1); saveMessages(); renderAllMessages();
+            if (msg.serverId || msg.id) {
+              await fetch(`${API_BASE_URL}/api/delete-message`, {
+                method: "POST",
+                headers: getAuthHeaders(),
+                body: JSON.stringify({ messageId: msg.serverId || msg.id, botId: currentBot.botId, botKey: currentBot.id })
+              }).catch(() => {});
+            }
+            messages.splice(index, 1);
+            saveMessages();
+            renderAllMessages();
           };
           tools.appendChild(delBtn);
         }
