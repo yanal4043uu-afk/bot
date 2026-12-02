@@ -313,7 +313,7 @@
     .join-group-footer {
       background: var(--bg-header); border-top: 1px solid var(--border-color);
       padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
-      display: none; justify-content: center; align-items: center; z-index: 4;
+      display: none; flex-direction: column; gap: 8px; justify-content: center; align-items: center; z-index: 4;
     }
     .join-group-footer.open { display: flex; }
 
@@ -395,7 +395,10 @@
     .msg-row.user { align-self: flex-start; flex-direction: row; }
     .msg-row.bot, .msg-row.error { align-self: flex-end; flex-direction: row-reverse; }
     .msg-row.system { align-self: center; max-width: 90%; }
-    .msg-row.highlight-flash .bubble { box-shadow: 0 0 0 2px #fbbf24, 0 0 22px rgba(251, 191, 36, 0.45) !important; }
+    .msg-row.highlight-flash .bubble {
+      box-shadow: 0 0 0 2.5px #fbbf24, 0 0 26px rgba(251, 191, 36, 0.65) !important;
+      background-color: rgba(251, 191, 36, 0.16) !important;
+    }
 
     .msg-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: top center; flex-shrink: 0; margin-top: 2px; border: 1.5px solid rgba(255, 255, 255, 0.22); }
     .msg-content-wrap { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
@@ -404,7 +407,7 @@
     .reply-quote-box { background: rgba(0, 0, 0, 0.28); border-right: 3px solid #a5b4fc; padding: 5px 8px; border-radius: 8px; margin-bottom: 6px; font-size: 11.5px; cursor: pointer; color: #cbd5e1; }
     .reply-quote-box strong { display: block; color: #e0e7ff; font-size: 11px; margin-bottom: 2px; }
 
-    .bubble { padding: 11px 14px; border-radius: 16px; line-height: 1.72; font-size: var(--chat-font-size); white-space: pre-wrap; word-wrap: break-word; backdrop-filter: blur(8px); transition: box-shadow 0.4s ease; }
+    .bubble { padding: 11px 14px; border-radius: 16px; line-height: 1.72; font-size: var(--chat-font-size); white-space: pre-wrap; word-wrap: break-word; backdrop-filter: blur(8px); transition: box-shadow 0.4s ease, background-color 0.4s ease; }
     .msg-row.user .bubble { background: linear-gradient(135deg, var(--accent), var(--accent-secondary)); color: #fff; border-bottom-right-radius: 4px; box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 28%, transparent); }
     .msg-row.bot .bubble { background-color: var(--bg-bot); border: 1px solid var(--border-color); color: var(--text-primary); border-bottom-left-radius: 4px; box-shadow: 0 4px 18px var(--atmo-glow); }
     .msg-row.system .bubble { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color); color: #cbd5e1; font-size: 12px; text-align: center; padding: 7px 14px; }
@@ -435,8 +438,14 @@
     .reply-preview-text strong { color: #a5b4fc; margin-left: 5px; }
 
     .group-fab-stack { position: absolute; bottom: 72px; left: 14px; z-index: 15; display: flex; flex-direction: column; gap: 8px; }
-    .group-fab-btn { width: 40px; height: 40px; border-radius: 50%; background: rgba(17, 23, 36, 0.94); border: 1px solid var(--border-strong); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55); position: relative; }
-    .group-fab-btn .fab-badge { position: absolute; top: -4px; right: -4px; background: var(--accent); color: #fff; font-size: 10px; min-width: 17px; height: 17px; border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 4px; }
+    .group-fab-btn { width: 42px; height: 42px; border-radius: 50%; background: rgba(17, 23, 36, 0.94); border: 1.5px solid var(--border-strong); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55); position: relative; transition: all 0.2s ease; }
+    .group-fab-btn.has-unread-mentions {
+      border-color: #fbbf24;
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.45);
+    }
+    .group-fab-btn .fab-badge { position: absolute; top: -4px; right: -4px; background: #f59e0b; color: #111827; font-size: 10.5px; font-weight: 800; min-width: 18px; height: 18px; border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 4px; }
     .group-fab-btn .fab-badge.show { display: flex; }
 
     .director-bar { display: none; gap: 6px; padding: 6px 12px; overflow-x: auto; background-color: rgba(12, 17, 29, 0.96); border-top: 1px solid var(--border-color); scrollbar-width: none; position: relative; z-index: 2; }
@@ -505,6 +514,12 @@
     .hub-tab-btn { background: transparent; border: none; color: var(--text-action); padding: 7px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .hub-tab-btn.active { background: var(--accent); color: #fff; }
     .list-card { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); border-radius: 11px; padding: 9px 11px; font-size: 12.5px; }
+
+    .restrict-check-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-color); font-size: 12.5px; color: #f3f4f6;
+    }
 
     @keyframes bounce { 0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; } 40% { transform: scale(1); opacity: 1; } }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
@@ -697,7 +712,7 @@
         <button class="menu-btn" id="openDrawerHomeBtn" title="القائمة">☰</button>
         <div class="brand">
           <span>Yollo RP</span>
-          <span class="brand-badge">v3.2</span>
+          <span class="brand-badge">v3.3</span>
         </div>
       </div>
       <div class="search-box">
@@ -813,7 +828,7 @@
     <main id="groupChatContainer"></main>
 
     <div class="group-fab-stack">
-      <button type="button" class="group-fab-btn" id="groupMentionsFab" title="الانتقال للإشارات المتسلسلة">
+      <button type="button" class="group-fab-btn" id="groupMentionsFab" title="الانتقال للإشارات الموجهة إليك">
         #
         <span class="fab-badge" id="groupMentionsBadge">0</span>
       </button>
@@ -831,6 +846,9 @@
 
     <!-- زر الانضمام للمجموعة مثل تيليجرام لمن دخل عبر رابط دعوة -->
     <div class="join-group-footer" id="groupJoinFooter">
+      <div id="kickedWarningNotice" style="display:none; font-size:12px; color:#fca5a5; text-align:center;">
+        ⛔ أنت مطرود من هذه المجموعة. للدخول يجب استخدام رابط دعوة مخصص للمطرودين.
+      </div>
       <button type="button" class="primary-cta" id="joinGroupConfirmBtn" style="max-width:340px;">➕ انضمام إلى المجموعة</button>
     </div>
   </section>
@@ -917,12 +935,22 @@
         </div>
       </div>
 
-      <!-- رابط الدعوة -->
+      <!-- رابط الدعوة العادي -->
       <div class="settings-group" id="groupInviteLinkSection">
         <div class="settings-group-title">🔗 رابط الدعوة للمجموعة</div>
         <div style="display:flex; gap:6px;">
           <input type="text" id="groupInviteLinkInput" dir="ltr" readonly style="font-size:11.5px;" />
           <button class="icon-btn" style="background:var(--accent); border-color:var(--accent);" id="copyGroupInviteLinkBtn">نسخ 🔗</button>
+        </div>
+      </div>
+
+      <!-- رابط الدعوة المخصص للمطرودين (يظهر للمدير والمشرفين) -->
+      <div class="settings-group" id="groupKickedInviteSection" style="display:none; border-color:rgba(245,158,11,0.4);">
+        <div class="settings-group-title" style="color:#fde68a;">🛡️ رابط دعوة مخصص للمطرودين (للمدير والمشرفين)</div>
+        <p style="font-size:11px; color:var(--text-action);">العضو المطرود لا يمكنه العودة عبر الرابط العادي، فقط عبر هذا الرابط المخصص:</p>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="groupKickedInviteLinkInput" dir="ltr" readonly style="font-size:11.5px;" />
+          <button class="icon-btn" style="background:#d97706; border-color:#d97706;" id="copyKickedInviteLinkBtn">نسخ 🔑</button>
         </div>
       </div>
 
@@ -955,6 +983,37 @@
       <button type="button" class="secondary-cta" id="leaveGroupBtn" style="display:none; color:#fca5a5; border-color:rgba(239,68,68,0.4);">
         🚪 مغادرة المجموعة
       </button>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة التقييد الاحترافي المخصص للعضو ==================== -->
+  <div class="modal-backdrop" id="memberRestrictModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 id="restrictMemberTitle">⚖️ إدارة قيود العضو</h2>
+        <button class="close-drawer-btn" id="closeRestrictModalBtn">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--text-action);">اختر القيود التي تريد تطبيقها على العضو أو قم بفك التقييد بالكامل:</p>
+
+      <label class="restrict-check-row">
+        <span>🚫 منع إرسال الرسائل في المجموعة</span>
+        <input type="checkbox" id="chkRestrictSend" style="width:18px; height:18px; min-height:auto;" />
+      </label>
+
+      <label class="restrict-check-row">
+        <span>🔕 منع منشن الأعضاء الآخرين (@user)</span>
+        <input type="checkbox" id="chkRestrictMention" style="width:18px; height:18px; min-height:auto;" />
+      </label>
+
+      <label class="restrict-check-row">
+        <span>💬 منع تشغيل الحوار التلقائي بين الشخصيات</span>
+        <input type="checkbox" id="chkRestrictConverse" style="width:18px; height:18px; min-height:auto;" />
+      </label>
+
+      <div style="display:flex; gap:8px; margin-top:4px;">
+        <button type="button" class="primary-cta" id="saveMemberRestrictionsBtn">💾 حفظ القيود</button>
+        <button type="button" class="secondary-cta" id="unrestrictMemberAllBtn" style="color:#6ee7b7; border-color:rgba(16,185,129,0.4);">🔓 فك التقييد بالكامل</button>
+      </div>
     </div>
   </div>
 
@@ -1322,8 +1381,10 @@
     let currentGroup = null;
     let currentGroupMember = null;
     let currentGroupIsMember = true;
+    let currentGroupInviteCodeUsed = "";
     let currentGroupMessages = [];
-    let mentionQueueIndices = [];
+    let editingGroupMessageId = null;
+    let restrictingTargetMember = null;
     let groupPollInterval = null;
     let groupCooldownInterval = null;
 
@@ -1787,7 +1848,7 @@
     document.getElementById("navLogoutBtn").onclick = performLogoutWithConfirm;
     document.getElementById("accModalLogoutBtn").onclick = performLogoutWithConfirm;
 
-    // ==================== مركز الإشعارات (سريع وفوري) ====================
+    // ==================== مركز الإشعارات (بدون تكرار + مسح إشعار الذكر عند القراءة) ====================
     function renderNotificationsList(list) {
       const container = document.getElementById("notificationsList");
       if (!list || !list.length) {
@@ -1795,18 +1856,27 @@
         return;
       }
       container.innerHTML = list.map(n => `
-        <div class="list-card" style="border-color:${n.read ? 'var(--border-color)' : 'var(--accent)'};">
+        <div class="list-card" style="border-color:${n.read ? 'var(--border-color)' : 'var(--accent)'}; cursor:${n.type === 'group_mention' ? 'pointer' : 'default'};" onclick="${n.type === 'group_mention' && n.payload?.groupId ? `openMentionFromNotif('${escapeHtml(n.id)}','${escapeHtml(n.payload.groupId)}')` : ''}">
           <div style="font-weight:700; color:#fff; margin-bottom:3px;">${escapeHtml(n.title)}</div>
           <div style="color:#cbd5e1; margin-bottom:6px;">${escapeHtml(n.body)}</div>
           ${n.actionable && !n.handled ? `
             <div style="display:flex; gap:6px;">
-              <button class="mini-tool-btn accent-tool" onclick="handleNotifAction('${n.id}','accept')">قبول ✅</button>
-              <button class="mini-tool-btn" onclick="handleNotifAction('${n.id}','reject')">رفض ❌</button>
+              <button class="mini-tool-btn accent-tool" onclick="event.stopPropagation(); handleNotifAction('${n.id}','accept')">قبول ✅</button>
+              <button class="mini-tool-btn" onclick="event.stopPropagation(); handleNotifAction('${n.id}','reject')">رفض ❌</button>
             </div>
           ` : (n.handled ? `<span style="font-size:11px; color:#6ee7b7;">تمت المعالجة ✓</span>` : "")}
         </div>
       `).join("");
     }
+
+    window.openMentionFromNotif = async (notifId, groupId) => {
+      document.getElementById("notificationsModal").classList.remove("open");
+      cachedNotifications = cachedNotifications.filter(n => n.id !== notifId);
+      fetch(`${API_BASE_URL}/api/notifications/read`, {
+        method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ groupId })
+      }).catch(() => {});
+      await openGroupChatById(groupId);
+    };
 
     async function fetchNotifications(showToasts = false) {
       if (!currentUser) return [];
@@ -1873,7 +1943,7 @@
         const res = await fetch(`${API_BASE_URL}/api/changelog`);
         const data = await res.json();
         if (!res.ok || !data.ok) return;
-        const latest = data.latestVersion || "3.2.0";
+        const latest = data.latestVersion || "3.3.0";
         document.getElementById("changelogContent").innerHTML = (data.changelog || []).map(v => `
           <div class="settings-group">
             <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -2110,7 +2180,58 @@
       showToast("تم الاستيراد", `تمت إضافة "${newBot.name}" وانتهت صلاحية الكود فوراً.`);
     };
 
-    // ==================== نظام المجموعات المتكامل (مزامنة فورية + # متسلسل + صلاحيات) ====================
+    // ==================== نظام المجموعات المتقدم (localStorage للمقروء + # الأصفر + التقييد + رابط المطرودين) ====================
+    function getGroupReadMentionsKey(groupId) {
+      return `${userStoragePrefix()}grp_read_mentions_${groupId}`;
+    }
+
+    function getReadMentionsSet(groupId) {
+      try {
+        return new Set(JSON.parse(localStorage.getItem(getGroupReadMentionsKey(groupId)) || "[]"));
+      } catch {
+        return new Set();
+      }
+    }
+
+    function markGroupMentionAsRead(groupId, messageId) {
+      if (!groupId || !messageId) return;
+      const set = getReadMentionsSet(groupId);
+      set.add(String(messageId));
+      const trimmed = Array.from(set).slice(-300);
+      localStorage.setItem(getGroupReadMentionsKey(groupId), JSON.stringify(trimmed));
+    }
+
+    // اكتشاف الذكر الصريح فقط (@اسمك أو @يوزرك من شخص آخر أو بوت آخر، وليس من رسائلك أنت)
+    function isExplicitMentionForMe(msg) {
+      if (!currentUser || !msg || msg.role === "system") return false;
+      // لا تحتسب رسائلك أنت أبداً
+      if (msg.senderUid && msg.senderUid === currentUser.uid) return false;
+
+      const content = String(msg.content || "").toLowerCase();
+      const myUsername = String(currentUser.username || "").trim().toLowerCase();
+      const myName = String(currentUser.name || "").trim().toLowerCase();
+
+      const explicitByUsername = myUsername && content.includes(`@${myUsername}`);
+      const explicitByName = myName && content.includes(`@${myName}`);
+
+      return Boolean(explicitByUsername || explicitByName);
+    }
+
+    function getUnreadMentionMessages(groupId, list) {
+      const readSet = getReadMentionsSet(groupId);
+      return (list || []).filter(m => isExplicitMentionForMe(m) && !readSet.has(String(m.id)));
+    }
+
+    function updateGroupMentionFabUI() {
+      if (!currentGroup) return;
+      const unread = getUnreadMentionMessages(currentGroup.id, currentGroupMessages);
+      const fab = document.getElementById("groupMentionsFab");
+      const badge = document.getElementById("groupMentionsBadge");
+      badge.textContent = String(unread.length);
+      badge.classList.toggle("show", unread.length > 0);
+      fab.classList.toggle("has-unread-mentions", unread.length > 0);
+    }
+
     async function refreshGroupsCache() {
       if (!currentUser) return;
       try {
@@ -2146,7 +2267,12 @@
 
     document.getElementById("editGroupAvatarFileInput").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
-      if (file) compressImageFileToBase64(file, (b64) => { editGroupCustomAvatarBase64 = b64; });
+      if (file) {
+        compressImageFileToBase64(file, (b64) => {
+          editGroupCustomAvatarBase64 = b64;
+          showToast("الصورة جاهزة", "اضغط حفظ لتطبيق الصورة الجديدة دون مسح الرسائل.");
+        });
+      }
     });
 
     function openGroupsModal() {
@@ -2255,7 +2381,7 @@
       }
     };
 
-    function applyGroupHeaderAndPermissions() {
+    function applyGroupHeaderAndPermissions(isKickedFlag = false) {
       if (!currentGroup) return;
       document.getElementById("groupHeaderAvatar").src = resolveBotAvatar(currentGroup.avatarUrl);
       document.getElementById("groupHeaderName").textContent = currentGroup.name;
@@ -2264,46 +2390,78 @@
 
       document.getElementById("groupInputArea").style.display = currentGroupIsMember ? "flex" : "none";
       document.getElementById("groupJoinFooter").classList.toggle("open", !currentGroupIsMember);
+      document.getElementById("kickedWarningNotice").style.display = (!currentGroupIsMember && isKickedFlag) ? "block" : "none";
       document.getElementById("groupConverseBtn").style.display = currentGroupIsMember ? "inline-flex" : "none";
       document.getElementById("groupManageBtn").style.display = currentGroupIsMember ? "inline-flex" : "none";
     }
 
     async function pollGroupLiveState(groupId, forceRender = false) {
       if (!currentUser || !currentGroup || currentGroup.id !== groupId) return;
+      // لا تعطل الكتابة أثناء التعديل المباشر لرسالة داخل المجموعة
+      if (editingGroupMessageId) return;
+
       try {
         const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(groupId)}`, { headers: getAuthHeaders() });
         const data = await res.json();
         if (!res.ok || !data.ok) return;
 
-        const prevLen = currentGroupMessages.length;
-        const prevSerialized = JSON.stringify(currentGroupMessages);
-        const nextSerialized = JSON.stringify(data.messages || []);
+        // إذا تم طرد المستخدم للتو أثناء وجوده في المجموعة
+        if (currentGroupIsMember && !data.isMember) {
+          currentGroupIsMember = false;
+          currentGroupMember = null;
+          currentGroup = data.group;
+          currentGroupMessages = [];
+          applyGroupHeaderAndPermissions(Boolean(data.isKicked));
+          renderGroupMessages([], false);
+          showToast("تنبيه", "تم إخراجك من المجموعة.");
+          return;
+        }
+
+        const prevRole = currentGroupMember?.role;
+        const prevCanEdit = currentGroupMember?.canEdit;
+        const prevCanDelete = currentGroupMember?.canDelete;
 
         currentGroup = data.group;
         currentGroupMember = data.member || null;
         currentGroupIsMember = Boolean(data.isMember);
-        currentGroupMessages = data.messages || [];
 
-        applyGroupHeaderAndPermissions();
+        const roleOrPermsChanged = prevRole !== currentGroupMember?.role ||
+          prevCanEdit !== currentGroupMember?.canEdit ||
+          prevCanDelete !== currentGroupMember?.canDelete;
 
-        if (forceRender || prevLen !== currentGroupMessages.length || prevSerialized !== nextSerialized) {
-          renderGroupMessages(currentGroupMessages, currentGroupMessages.length > prevLen);
+        // دمج آمن للرسائل: لا نمسح الرسائل الموجودة أبداً إذا رجع السيرفر بقائمة أقدم أو فارغة مؤقتاً
+        const incoming = Array.isArray(data.messages) ? data.messages : [];
+        const prevSerialized = JSON.stringify(currentGroupMessages);
+        if (incoming.length > 0 || currentGroupMessages.length === 0) {
+          const nonTempLocal = currentGroupMessages.filter(m => String(m.id).startsWith("tmp_g_") && !incoming.some(x => x.content === m.content && x.senderUid === m.senderUid));
+          currentGroupMessages = [...incoming, ...nonTempLocal];
+        }
+        const nextSerialized = JSON.stringify(currentGroupMessages);
+
+        applyGroupHeaderAndPermissions(Boolean(data.isKicked));
+
+        if (forceRender || roleOrPermsChanged || prevSerialized !== nextSerialized) {
+          renderGroupMessages(currentGroupMessages, incoming.length > JSON.parse(prevSerialized).length);
+        } else {
+          updateGroupMentionFabUI();
         }
       } catch {}
     }
 
-    async function openGroupChatById(groupId) {
-      const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(groupId)}`, { headers: getAuthHeaders() });
+    async function openGroupChatById(groupIdOrInviteCode) {
+      currentGroupInviteCodeUsed = String(groupIdOrInviteCode || "").trim();
+      editingGroupMessageId = null;
+
+      const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(currentGroupInviteCodeUsed)}`, { headers: getAuthHeaders() });
       const data = await res.json();
       if (!res.ok || !data.ok) return alert(data.error || "تعذر فتح المجموعة.");
 
       currentGroup = data.group;
       currentGroupMember = data.member || null;
       currentGroupIsMember = Boolean(data.isMember);
-      currentGroupMessages = data.messages || [];
-      mentionQueueIndices = [];
+      currentGroupMessages = Array.isArray(data.messages) ? data.messages : [];
 
-      applyGroupHeaderAndPermissions();
+      applyGroupHeaderAndPermissions(Boolean(data.isKicked && !data.usedSpecialUnbanCode));
 
       document.getElementById("homeView").classList.remove("active");
       document.getElementById("chatView").classList.remove("active");
@@ -2325,34 +2483,23 @@
       const btn = document.getElementById("joinGroupConfirmBtn");
       btn.disabled = true; btn.textContent = "⏳ جاري الانضمام...";
       try {
-        const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(currentGroup.id)}/join`, {
-          method: "POST", headers: getAuthHeaders()
+        const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(currentGroupInviteCodeUsed || currentGroup.id)}/join`, {
+          method: "POST",
+          headers: getAuthHeaders(),
+          body: JSON.stringify({ inviteCode: currentGroupInviteCodeUsed || currentGroup.id })
         });
         const data = await res.json();
-        if (res.ok && data.ok) {
-          showToast("مرحباً بك!", `انضممت إلى مجموعة "${currentGroup.name}" بنجاح ✅`);
-          await refreshGroupsCache();
-          await openGroupChatById(currentGroup.id);
+        if (!res.ok || !data.ok) {
+          alert(data.error || "تعذر الانضمام إلى المجموعة.");
+          return;
         }
+        showToast("مرحباً بك!", `انضممت إلى مجموعة "${currentGroup.name}" بنجاح ✅`);
+        await refreshGroupsCache();
+        await openGroupChatById(currentGroup.id);
       } finally {
         btn.disabled = false; btn.textContent = "➕ انضمام إلى المجموعة";
       }
     };
-
-    function getMentionMatchedIndices(list) {
-      if (!currentUser) return [];
-      const myName = (currentUser.name || "").toLowerCase();
-      const myUser = (currentUser.username || "").toLowerCase();
-      const indices = [];
-      list.forEach((m, idx) => {
-        if (m.role === "system") return;
-        const mentionedByUid = m.mentionedUserUid === currentUser.uid || m.replyToUserUid === currentUser.uid;
-        const mentionedByText = (myUser && (m.content || "").toLowerCase().includes(`@${myUser}`)) ||
-          (myName && (m.content || "").toLowerCase().includes(`@${myName}`));
-        if (mentionedByUid || mentionedByText) indices.push(idx);
-      });
-      return indices;
-    }
 
     function renderGroupMessages(list, scrollToEnd = false) {
       const box = document.getElementById("groupChatContainer");
@@ -2373,28 +2520,157 @@
           ? resolveBotAvatar(m.senderAvatar)
           : (m.role === "user" ? resolveBotAvatar(m.senderAvatar || FALLBACK_AVATAR) : "");
 
-        const avatarHtml = avatarSrc
-          ? `<img class="msg-avatar" referrerpolicy="no-referrer" src="${avatarSrc}" />`
-          : "";
+        if (avatarSrc) {
+          const avImg = document.createElement("img");
+          avImg.className = "msg-avatar";
+          avImg.referrerPolicy = "no-referrer";
+          avImg.src = avatarSrc;
+          row.appendChild(avImg);
+        }
+
+        const wrap = document.createElement("div");
+        wrap.className = "msg-content-wrap";
+
+        if (m.role !== "system") {
+          const senderLbl = document.createElement("div");
+          senderLbl.className = "msg-sender-label";
+          senderLbl.textContent = `${m.senderName}${m.senderUsername ? ` (@${m.senderUsername})` : ""}`;
+          wrap.appendChild(senderLbl);
+        }
+
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+        if (m.role === "bot") {
+          bubble.innerHTML = formatRoleplayText(m.content);
+        } else {
+          bubble.textContent = m.content;
+        }
+        if (m.edited) {
+          const ed = document.createElement("div");
+          ed.className = "edited-badge";
+          ed.textContent = "تم التعديل ✎";
+          bubble.appendChild(ed);
+        }
+        wrap.appendChild(bubble);
 
         const canEditThis = m.role !== "system" && (isMe || canEditAny);
         const canDeleteThis = m.role !== "system" && (isMe || canDeleteAny);
 
-        const toolsHtml = (canEditThis || canDeleteThis) ? `
-          <div class="msg-tools">
-            ${canEditThis ? `<button type="button" class="mini-tool-btn" onclick="groupMsgEditPrompt('${escapeHtml(m.id)}')">✏️ تعديل</button>` : ""}
-            ${canDeleteThis ? `<button type="button" class="mini-tool-btn" onclick="groupMsgDeleteConfirm('${escapeHtml(m.id)}')">حذف</button>` : ""}
-          </div>
-        ` : "";
+        if (canEditThis || canDeleteThis) {
+          const tools = document.createElement("div");
+          tools.className = "msg-tools";
 
-        row.innerHTML = `
-          ${avatarHtml}
-          <div class="msg-content-wrap">
-            ${m.role !== "system" ? `<div class="msg-sender-label">${escapeHtml(m.senderName)}${m.senderUsername ? ` (@${escapeHtml(m.senderUsername)})` : ""}</div>` : ""}
-            <div class="bubble">${m.role === "bot" ? formatRoleplayText(m.content) : escapeHtml(m.content)}${m.edited ? `<div class="edited-badge">تم التعديل ✎</div>` : ""}</div>
-            ${toolsHtml}
-          </div>
-        `;
+          if (canEditThis) {
+            const editBtn = document.createElement("button");
+            editBtn.type = "button";
+            editBtn.className = "mini-tool-btn";
+            editBtn.textContent = "✏️ تعديل";
+            editBtn.onclick = () => {
+              if (bubble.querySelector(".inline-edit-area")) return;
+              editingGroupMessageId = m.id;
+              const originalText = m.content;
+              bubble.style.outline = "2px solid var(--warning)";
+              bubble.innerHTML = "";
+
+              const editArea = document.createElement("textarea");
+              editArea.className = "inline-edit-area";
+              editArea.value = originalText;
+              editArea.style.width = "100%";
+              editArea.style.minHeight = "85px";
+              editArea.style.background = "rgba(0,0,0,0.35)";
+              editArea.style.color = "#fff";
+              editArea.style.border = "1px solid rgba(255,255,255,0.25)";
+              editArea.style.borderRadius = "10px";
+              editArea.style.padding = "8px";
+              editArea.style.fontSize = "var(--chat-font-size)";
+
+              const actionsRow = document.createElement("div");
+              actionsRow.style.display = "flex";
+              actionsRow.style.gap = "6px";
+              actionsRow.style.marginTop = "8px";
+              actionsRow.style.justifyContent = "flex-end";
+
+              const saveEditBtn = document.createElement("button");
+              saveEditBtn.type = "button";
+              saveEditBtn.className = "mini-tool-btn accent-tool";
+              saveEditBtn.textContent = "💾 حفظ";
+
+              const cancelEditBtn = document.createElement("button");
+              cancelEditBtn.type = "button";
+              cancelEditBtn.className = "mini-tool-btn";
+              cancelEditBtn.textContent = "✕ إلغاء";
+
+              cancelEditBtn.onclick = () => {
+                editingGroupMessageId = null;
+                renderGroupMessages(currentGroupMessages, false);
+              };
+
+              saveEditBtn.onclick = async () => {
+                const newTxt = editArea.value.trim();
+                if (!newTxt || newTxt === originalText) {
+                  editingGroupMessageId = null;
+                  renderGroupMessages(currentGroupMessages, false);
+                  return;
+                }
+                saveEditBtn.disabled = true;
+                saveEditBtn.textContent = "⏳...";
+                try {
+                  const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(currentGroup.id)}/messages/action`, {
+                    method: "POST",
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({ messageId: m.id, action: "edit", newContent: newTxt })
+                  });
+                  const data = await res.json();
+                  editingGroupMessageId = null;
+                  if (res.ok && data.ok) {
+                    currentGroupMessages = data.messages || currentGroupMessages;
+                    renderGroupMessages(currentGroupMessages, false);
+                  } else {
+                    alert(data.error || "تعذر التعديل");
+                    renderGroupMessages(currentGroupMessages, false);
+                  }
+                } catch {
+                  editingGroupMessageId = null;
+                  renderGroupMessages(currentGroupMessages, false);
+                }
+              };
+
+              actionsRow.appendChild(cancelEditBtn);
+              actionsRow.appendChild(saveEditBtn);
+              bubble.appendChild(editArea);
+              bubble.appendChild(actionsRow);
+              editArea.focus();
+            };
+            tools.appendChild(editBtn);
+          }
+
+          if (canDeleteThis) {
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "mini-tool-btn";
+            delBtn.textContent = "حذف";
+            delBtn.onclick = async () => {
+              if (!confirm("هل تريد حذف هذه الرسالة من المجموعة؟")) return;
+              const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(currentGroup.id)}/messages/action`, {
+                method: "POST",
+                headers: getAuthHeaders(),
+                body: JSON.stringify({ messageId: m.id, action: "delete" })
+              });
+              const data = await res.json();
+              if (res.ok && data.ok) {
+                currentGroupMessages = data.messages || [];
+                renderGroupMessages(currentGroupMessages, false);
+              } else {
+                alert(data.error || "تعذر الحذف");
+              }
+            };
+            tools.appendChild(delBtn);
+          }
+
+          wrap.appendChild(tools);
+        }
+
+        row.appendChild(wrap);
         box.appendChild(row);
       });
 
@@ -2404,78 +2680,33 @@
         box.scrollTop = prevScrollTop;
       }
 
-      // تحديث زر الذكر # المتسلسل (شبيه بتيليجرام: يبدأ من الأحدث وينتقل للأقدم خطوة بخطوة)
-      const matched = getMentionMatchedIndices(list);
-      if (mentionQueueIndices.length === 0 && matched.length > 0) {
-        mentionQueueIndices = [...matched].reverse();
-      } else {
-        // أضف أي ذكر جديد في الأعلى
-        matched.slice().reverse().forEach(i => {
-          if (!mentionQueueIndices.includes(i)) mentionQueueIndices.unshift(i);
-        });
-      }
-
-      const badge = document.getElementById("groupMentionsBadge");
-      badge.textContent = String(mentionQueueIndices.length);
-      badge.classList.toggle("show", mentionQueueIndices.length > 0);
+      updateGroupMentionFabUI();
     }
 
-    window.groupMsgEditPrompt = async (messageId) => {
-      if (!currentGroup) return;
-      const target = currentGroupMessages.find(x => x.id === messageId);
-      if (!target) return;
-      const nextText = prompt("تعديل الرسالة:", target.content);
-      if (!nextText || !nextText.trim()) return;
-      const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(currentGroup.id)}/messages/action`, {
-        method: "POST", headers: getAuthHeaders(),
-        body: JSON.stringify({ messageId, action: "edit", newContent: nextText.trim() })
-      });
-      const data = await res.json();
-      if (res.ok && data.ok) {
-        currentGroupMessages = data.messages || [];
-        renderGroupMessages(currentGroupMessages, false);
-        showToast("تم التعديل", "تم تحديث الرسالة في المجموعة ✅");
-      } else {
-        alert(data.error || "تعذر التعديل");
-      }
-    };
-
-    window.groupMsgDeleteConfirm = async (messageId) => {
-      if (!currentGroup || !confirm("هل تريد حذف هذه الرسالة من المجموعة؟")) return;
-      const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(currentGroup.id)}/messages/action`, {
-        method: "POST", headers: getAuthHeaders(),
-        body: JSON.stringify({ messageId, action: "delete" })
-      });
-      const data = await res.json();
-      if (res.ok && data.ok) {
-        currentGroupMessages = data.messages || [];
-        renderGroupMessages(currentGroupMessages, false);
-        showToast("تم الحذف", "تم حذف الرسالة ✅");
-      } else {
-        alert(data.error || "تعذر الحذف");
-      }
-    };
-
+    // زر # المتسلسل: ينتقل للأحدث ثم الأقدم بتأثير ذهبي فقط دون إشعار علوي، ويحفظ حالة القراءة في localStorage
     document.getElementById("groupMentionsFab").onclick = () => {
-      if (!mentionQueueIndices.length) {
-        const allMatches = getMentionMatchedIndices(currentGroupMessages);
-        if (!allMatches.length) return showToast("الذكر @", "لا توجد رسائل تذكرك حالياً.");
-        mentionQueueIndices = [...allMatches].reverse();
-      }
-      const targetIdx = mentionQueueIndices.shift();
-      const badge = document.getElementById("groupMentionsBadge");
-      badge.textContent = String(mentionQueueIndices.length);
-      badge.classList.toggle("show", mentionQueueIndices.length > 0);
+      if (!currentGroup) return;
+      const unread = getUnreadMentionMessages(currentGroup.id, currentGroupMessages);
+      if (!unread.length) return;
 
-      const targetMsg = currentGroupMessages[targetIdx];
-      if (targetMsg) {
-        const el = document.getElementById(`g_${targetMsg.id}`);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "center" });
-          el.classList.add("highlight-flash");
-          setTimeout(() => el.classList.remove("highlight-flash"), 1500);
-        }
-        showToast("ذكر @", `رسالة من ${targetMsg.senderName} (${mentionQueueIndices.length} متبقية)`);
+      // نأخذ آخر رسالة غير مقروءة (الأحدث) ثم التي قبلها في الضغطة التالية
+      const targetMsg = unread[unread.length - 1];
+      markGroupMentionAsRead(currentGroup.id, targetMsg.id);
+      updateGroupMentionFabUI();
+
+      // إزالة إشعار الذكر المرتبط من مركز الإشعارات أيضاً
+      cachedNotifications = cachedNotifications.filter(n => !(n.type === "group_mention" && n.payload?.groupId === currentGroup.id));
+      fetch(`${API_BASE_URL}/api/notifications/read`, {
+        method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ groupId: currentGroup.id })
+      }).catch(() => {});
+
+      const el = document.getElementById(`g_${targetMsg.id}`);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.remove("highlight-flash");
+        void el.offsetWidth;
+        el.classList.add("highlight-flash");
+        setTimeout(() => el.classList.remove("highlight-flash"), 1800);
       }
     };
 
@@ -2491,16 +2722,14 @@
       const botCandidates = (currentGroup.bots || []).map(b => ({
         handle: b.name,
         label: b.name,
-        avatar: resolveBotAvatar(b),
-        tagType: "بوت"
+        avatar: resolveBotAvatar(b)
       }));
       const memberCandidates = (currentGroup.members || [])
         .filter(m => m.uid !== currentUser?.uid)
         .map(m => ({
           handle: m.username || m.name,
           label: `${m.name} (@${m.username})`,
-          avatar: resolveBotAvatar(m.avatarUrl || FALLBACK_AVATAR),
-          tagType: "عضو"
+          avatar: resolveBotAvatar(m.avatarUrl || FALLBACK_AVATAR)
         }));
 
       const matches = [...botCandidates, ...memberCandidates]
@@ -2529,6 +2758,10 @@
     function startGroupCooldownTimer(sec) {
       const btn = document.getElementById("groupSendBtn");
       if (groupCooldownInterval) clearInterval(groupCooldownInterval);
+      if (!sec || sec <= 0) {
+        btn.disabled = false; btn.textContent = "إرسال";
+        return;
+      }
       let left = sec;
       btn.disabled = true;
       btn.textContent = `⏳ ${left}ث`;
@@ -2550,7 +2783,6 @@
       if (!text) return;
       document.getElementById("groupMentionBar").classList.remove("open");
 
-      // إظهار رسالة المستخدم فوراً على الشاشة لسرعة الاستجابة
       const optimisticMsg = {
         id: `tmp_g_${Date.now()}`,
         role: "user",
@@ -2576,12 +2808,11 @@
         if (!res.ok || !data.ok) {
           alert(data.error || "تعذر الإرسال");
           await pollGroupLiveState(currentGroup.id, true);
-          if (data.waitSec) startGroupCooldownTimer(data.waitSec);
-          else { btn.disabled = false; btn.textContent = "إرسال"; }
+          startGroupCooldownTimer(data.waitSec || 0);
           return;
         }
         await pollGroupLiveState(currentGroup.id, true);
-        startGroupCooldownTimer(data.cooldownSec || 2);
+        startGroupCooldownTimer(data.cooldownSec || 0);
       } catch {
         btn.disabled = false; btn.textContent = "إرسال";
       }
@@ -2603,6 +2834,7 @@
 
     document.getElementById("groupBackBtn").onclick = () => {
       if (groupPollInterval) clearInterval(groupPollInterval);
+      editingGroupMessageId = null;
       document.getElementById("groupChatView").classList.remove("active");
       document.getElementById("homeView").classList.add("active");
       refreshGroupsCache().then(() => renderBotsGrid());
@@ -2611,14 +2843,25 @@
     document.getElementById("groupManageBtn").onclick = () => {
       if (!currentGroup) return;
       const isAdmin = currentGroup.adminUid === currentUser?.uid;
+      const isMod = currentGroupMember?.role === "mod";
+      const canManageKicked = isAdmin || isMod || Boolean(currentGroupMember?.canKick);
       editGroupCustomAvatarBase64 = "";
 
       document.getElementById("groupAdminSettingsSection").style.display = isAdmin ? "flex" : "none";
       document.getElementById("editGroupNameInput").value = currentGroup.name || "";
       document.getElementById("editGroupPrivacySelect").value = currentGroup.isPublic === false ? "private" : "public";
 
-      const inviteUrl = `${window.location.origin}${window.location.pathname}?group=${encodeURIComponent(currentGroup.id)}`;
-      document.getElementById("groupInviteLinkInput").value = inviteUrl;
+      const baseUrl = `${window.location.origin}${window.location.pathname}`;
+      document.getElementById("groupInviteLinkInput").value = `${baseUrl}?group=${encodeURIComponent(currentGroup.id)}`;
+
+      // رابط الدعوة المخصص للمطرودين (يظهر للمدير والمشرفين)
+      const kickedSec = document.getElementById("groupKickedInviteSection");
+      if (canManageKicked && currentGroup.kickedInviteCode) {
+        kickedSec.style.display = "flex";
+        document.getElementById("groupKickedInviteLinkInput").value = `${baseUrl}?group=${encodeURIComponent(currentGroup.kickedInviteCode)}`;
+      } else {
+        kickedSec.style.display = "none";
+      }
 
       const canInvite = isAdmin || Boolean(currentGroupMember?.canInvite);
       document.getElementById("groupAdminInviteSection").style.display = canInvite ? "flex" : "none";
@@ -2642,14 +2885,20 @@
         .map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.name)}${existingIds.has(b.id) ? " (موجودة)" : ""}</option>`)
         .join("");
 
-      // الأعضاء والقائد والمشرفون مع التقييد التدريجي والترقية
+      // الأعضاء والقائد والمشرفون مع التقييد الاحترافي والترقية والطرد
       const mBox = document.getElementById("groupMembersListBox");
       mBox.innerHTML = "";
       (currentGroup.members || []).forEach(m => {
         const isOwnerRow = m.uid === currentGroup.adminUid;
         const roleBadge = isOwnerRow ? "👑 قائد المجموعة" : (m.role === "mod" ? "🛡️ مشرف" : "👤 عضو");
-        const rLevel = Number(m.restrictionLevel || 0);
-        const rLabel = rLevel === 0 ? "مسموح" : (rLevel === 1 ? "مقيّد 1: منع الإرسال" : (rLevel === 2 ? "مقيّد 2: منع المنشن" : "مقيّد 3: منع الحوار"));
+        const activeRestrictions = [
+          m.restrictSend ? "منع الإرسال" : "",
+          m.restrictMention ? "منع المنشن" : "",
+          m.restrictConverse ? "منع الحوار" : ""
+        ].filter(Boolean);
+        const restrictSummary = activeRestrictions.length ? `⛔ مقيّد (${activeRestrictions.join(" + ")})` : "✅ نشط بدون قيود";
+
+        const canKickThisMember = !isOwnerRow && (isAdmin || (isMod && m.role === "member"));
 
         const row = document.createElement("div");
         row.className = "list-card";
@@ -2659,15 +2908,15 @@
               <img src="${resolveBotAvatar(m.avatarUrl || FALLBACK_AVATAR)}" style="width:32px; height:32px; border-radius:50%; object-fit:cover; flex-shrink:0;" />
               <div style="min-width:0;">
                 <div style="font-weight:700; color:#fff; font-size:12.5px;">${escapeHtml(m.name)} <span style="color:#a5b4fc; font-size:11px;">(@${escapeHtml(m.username)} • ID: ${escapeHtml(m.id)})</span></div>
-                <div style="font-size:11px; color:#fde68a;">${roleBadge} • ${rLabel}</div>
+                <div style="font-size:11px; color:#fde68a;">${roleBadge} • ${restrictSummary}</div>
               </div>
             </div>
           </div>
-          ${(isAdmin && !isOwnerRow) ? `
+          ${(!isOwnerRow && (isAdmin || canKickThisMember)) ? `
             <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;">
-              <button type="button" class="mini-tool-btn accent-tool" onclick="togglePromoteMember('${escapeHtml(m.uid)}','${m.role === "mod" ? "member" : "mod"}')">${m.role === "mod" ? "إلغاء الإشراف" : "ترقية لمشرف 🛡️"}</button>
-              <button type="button" class="mini-tool-btn" onclick="cycleRestrictMember('${escapeHtml(m.uid)}',${rLevel})">تقييد تدريجي (${rLevel}/3)</button>
-              <button type="button" class="mini-tool-btn" style="color:#fca5a5;" onclick="kickGroupMember('${escapeHtml(m.uid)}')">طرد ✕</button>
+              ${isAdmin ? `<button type="button" class="mini-tool-btn accent-tool" onclick="togglePromoteMember('${escapeHtml(m.uid)}','${m.role === "mod" ? "member" : "mod"}')">${m.role === "mod" ? "إلغاء الإشراف" : "ترقية لمشرف 🛡️"}</button>` : ""}
+              ${isAdmin ? `<button type="button" class="mini-tool-btn" onclick="openMemberRestrictModal('${escapeHtml(m.uid)}')">⚖️ تقييد / فك تقييد</button>` : ""}
+              ${canKickThisMember ? `<button type="button" class="mini-tool-btn" style="color:#fca5a5;" onclick="kickGroupMember('${escapeHtml(m.uid)}')">طرد ✕</button>` : ""}
             </div>
           ` : ""}
         `;
@@ -2677,6 +2926,60 @@
       document.getElementById("groupManageModal").classList.add("open");
     };
 
+    // فتح نافذة التقييد الاحترافي المخصص للعضو
+    window.openMemberRestrictModal = (targetUid) => {
+      if (!currentGroup) return;
+      const memberObj = (currentGroup.members || []).find(m => m.uid === targetUid);
+      if (!memberObj) return;
+      restrictingTargetMember = memberObj;
+      document.getElementById("restrictMemberTitle").textContent = `⚖️ قيود العضو: ${memberObj.name}`;
+      document.getElementById("chkRestrictSend").checked = Boolean(memberObj.restrictSend);
+      document.getElementById("chkRestrictMention").checked = Boolean(memberObj.restrictMention);
+      document.getElementById("chkRestrictConverse").checked = Boolean(memberObj.restrictConverse);
+      document.getElementById("memberRestrictModal").classList.add("open");
+    };
+
+    document.getElementById("closeRestrictModalBtn").onclick = () => {
+      document.getElementById("memberRestrictModal").classList.remove("open");
+      restrictingTargetMember = null;
+    };
+
+    document.getElementById("saveMemberRestrictionsBtn").onclick = async () => {
+      if (!currentGroup || !restrictingTargetMember) return;
+      const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(currentGroup.id)}/members/manage`, {
+        method: "POST", headers: getAuthHeaders(),
+        body: JSON.stringify({
+          targetUid: restrictingTargetMember.uid,
+          restrictSend: document.getElementById("chkRestrictSend").checked,
+          restrictMention: document.getElementById("chkRestrictMention").checked,
+          restrictConverse: document.getElementById("chkRestrictConverse").checked
+        })
+      });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        currentGroup = data.group;
+        document.getElementById("memberRestrictModal").classList.remove("open");
+        document.getElementById("groupManageBtn").click();
+        showToast("تم التحديث", "تم حفظ إعدادات التقييد للعضو ✅");
+      }
+    };
+
+    document.getElementById("unrestrictMemberAllBtn").onclick = async () => {
+      if (!currentGroup || !restrictingTargetMember) return;
+      const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(currentGroup.id)}/members/manage`, {
+        method: "POST", headers: getAuthHeaders(),
+        body: JSON.stringify({ targetUid: restrictingTargetMember.uid, unrestrictAll: true })
+      });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        currentGroup = data.group;
+        document.getElementById("memberRestrictModal").classList.remove("open");
+        document.getElementById("groupManageBtn").click();
+        showToast("فك التقييد", "تم رفع جميع القيود عن العضو بنجاح 🔓");
+      }
+    };
+
+    // تحديث إعدادات المجموعة دون مسح الرسائل أبداً
     document.getElementById("saveGroupSettingsBtn").onclick = async () => {
       if (!currentGroup) return;
       const name = document.getElementById("editGroupNameInput").value.trim();
@@ -2692,48 +2995,30 @@
       const data = await res.json();
       if (res.ok && data.ok) {
         currentGroup = data.group;
-        applyGroupHeaderAndPermissions();
+        applyGroupHeaderAndPermissions(false);
+        renderGroupMessages(currentGroupMessages, false);
         await refreshGroupsCache();
-        renderBotsGrid();
-        showToast("تم الحفظ", "تم تحديث إعدادات المجموعة بنجاح ✅");
+        showToast("تم الحفظ", "تم تحديث إعدادات المجموعة مع الحفاظ على جميع الرسائل ✅");
       } else {
         alert(data.error || "تعذر الحفظ");
       }
     };
 
     window.togglePromoteMember = async (targetUid, nextRole) => {
-      const canEdit = nextRole === "mod";
-      const canDelete = nextRole === "mod";
-      const canInvite = nextRole === "mod";
       const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(currentGroup.id)}/members/manage`, {
         method: "POST", headers: getAuthHeaders(),
-        body: JSON.stringify({ targetUid, role: nextRole, canEdit, canDelete, canInvite })
+        body: JSON.stringify({ targetUid, role: nextRole })
       });
       const data = await res.json();
       if (res.ok && data.ok) {
         currentGroup = data.group;
         document.getElementById("groupManageBtn").click();
-        showToast("الصلاحيات", nextRole === "mod" ? "تمت ترقية العضو لمشرف بصلاحيات التعديل والحذف والدعوة 🛡️" : "تمت إعادة العضو لحالة عضو عادي");
-      }
-    };
-
-    window.cycleRestrictMember = async (targetUid, currentLevel) => {
-      const nextLevel = (Number(currentLevel || 0) + 1) % 4;
-      const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(currentGroup.id)}/members/manage`, {
-        method: "POST", headers: getAuthHeaders(),
-        body: JSON.stringify({ targetUid, restrictionLevel: nextLevel })
-      });
-      const data = await res.json();
-      if (res.ok && data.ok) {
-        currentGroup = data.group;
-        document.getElementById("groupManageBtn").click();
-        const msgs = ["تم رفع التقييد بالكامل ✅", "تقييد المستوى 1: منع الإرسال", "تقييد المستوى 2: منع منشن الأعضاء", "تقييد المستوى 3: منع الحوار التلقائي"];
-        showToast("تقييد تدريجي", msgs[nextLevel]);
+        showToast("الصلاحيات", nextRole === "mod" ? "تمت ترقية العضو لمشرف بصلاحيات كاملة 🛡️" : "تم إلغاء الإشراف وإعادته لعضو عادي فوراً");
       }
     };
 
     window.kickGroupMember = async (targetUid) => {
-      if (!confirm("هل تريد إخراج هذا العضو من المجموعة؟")) return;
+      if (!confirm("هل تريد طرد هذا العضو من المجموعة؟ لن يتمكن من العودة إلا عبر رابط الدعوة المخصص للمطرودين.")) return;
       const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(currentGroup.id)}/members/manage`, {
         method: "POST", headers: getAuthHeaders(),
         body: JSON.stringify({ targetUid, action: "kick" })
@@ -2742,7 +3027,9 @@
       if (res.ok && data.ok) {
         currentGroup = data.group;
         document.getElementById("groupManageBtn").click();
-        showToast("تم الطرد", "تم إخراج العضو من المجموعة.");
+        showToast("تم الطرد", "تم طرد العضو وتقييد عودته بالرابط المخصص.");
+      } else {
+        alert(data.error || "غير مسموح");
       }
     };
 
@@ -2764,7 +3051,13 @@
     document.getElementById("copyGroupInviteLinkBtn").onclick = () => {
       const link = document.getElementById("groupInviteLinkInput").value;
       navigator.clipboard.writeText(link).catch(() => {});
-      showToast("تم النسخ", "تم نسخ رابط الدعوة للمجموعة 🔗");
+      showToast("تم النسخ", "تم نسخ رابط الدعوة العادي للمجموعة 🔗");
+    };
+
+    document.getElementById("copyKickedInviteLinkBtn").onclick = () => {
+      const link = document.getElementById("groupKickedInviteLinkInput").value;
+      navigator.clipboard.writeText(link).catch(() => {});
+      showToast("تم النسخ", "تم نسخ رابط الدعوة المخصص للمطرودين 🔑");
     };
 
     window.manageGroupBot = async (action, botKey) => {
@@ -2777,9 +3070,9 @@
       const data = await res.json();
       if (!res.ok || !data.ok) return alert(data.error || "غير مسموح");
       currentGroup = data.group;
-      document.getElementById("groupManageModal").classList.remove("open");
+      applyGroupHeaderAndPermissions(false);
+      document.getElementById("groupManageBtn").click();
       await refreshGroupsCache();
-      openGroupChatById(currentGroup.id);
     };
     document.getElementById("groupAddBotConfirmBtn").onclick = () => manageGroupBot("add", document.getElementById("groupAddBotSelect").value);
     document.getElementById("sendGroupInviteBtn").onclick = async () => {
