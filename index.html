@@ -712,7 +712,7 @@
         <button class="menu-btn" id="openDrawerHomeBtn" title="القائمة">☰</button>
         <div class="brand">
           <span>Yollo RP</span>
-          <span class="brand-badge">v3.3.2</span>
+          <span class="brand-badge">v3.3.3</span>
         </div>
       </div>
       <div class="search-box">
@@ -1389,6 +1389,8 @@
     let groupPollInterval = null;
     let groupPollInFlight = false;
     let groupPollAbortController = null;
+    let groupSseAbortController = null;
+    let groupSseReconnectTimer = null;
     let pendingGroupMutations = 0;
     let locallyDeletedMsgIds = new Set();
     let pendingLocalEdits = new Map();
@@ -1853,6 +1855,7 @@
       if (!confirm("هل تريد تسجيل الخروج من جلستك الحالية؟")) return;
       if (notifPollInterval) clearInterval(notifPollInterval);
       if (groupPollInterval) clearInterval(groupPollInterval);
+      disconnectGroupEventStream();
       closeDrawer();
       document.getElementById("accountSettingsModal").classList.remove("open");
       currentUser = null; archiveUnlockedThisSession = false;
@@ -2533,6 +2536,152 @@
       return true;
     }
 
+    function disconnectGroupEventStream() {
+      if (groupSseReconnectTimer) {
+        clearTimeout(groupSseReconnectTimer);
+        groupSseReconnectTimer = null;
+      }
+      if (groupSseAbortController) {
+        try { groupSseAbortController.abort(); } catch {}
+        groupSseAbortController = null;
+      }
+    }
+
+    function applyIncomingGroupSyncPayload(data, forceRender = false, allowDuringMutation = false) {
+      if (!data || !data.ok || !currentGroup || data.group?.id !== currentGroup.id) return;
+
+      // إذا تم طرد المستخدم للتو أثناء وجوده في المجموعة
+      if (currentGroupIsMember && !data.isMember) {
+        editingGroupMessageId = null;
+        document.getElementById("groupManageModal").classList.remove("open");
+        document.getElementById("memberRestrictModal").classList.remove("open");
+        currentGroupIsMember = false;
+        currentGroupMember = null;
+        currentGroup = data.group;
+        currentGroupMessages = [];
+        currentGroupMessagesRev = 0;
+        lastRenderedGroupSig = "";
+        applyGroupHeaderAndPermissions(Boolean(data.isKicked), Boolean(data.usedSpecialUnbanCode));
+        renderGroupMessages([], false);
+        showToast("تنبيه", "تم إخراجك من المجموعة.");
+        return;
+      }
+
+      const prevRole = currentGroupMember?.role;
+      const prevCanEdit = currentGroupMember?.canEdit;
+      const prevCanDelete = currentGroupMember?.canDelete;
+      const prevRestrictSend = currentGroupMember?.restrictSend;
+      const prevRestrictMention = currentGroupMember?.restrictMention;
+      const prevRestrictConverse = currentGroupMember?.restrictConverse;
+
+      currentGroup = data.group;
+      currentGroupMember = data.member || null;
+      currentGroupIsMember = Boolean(data.isMember);
+
+      const roleOrPermsChanged =
+        prevRole !== currentGroupMember?.role ||
+        prevCanEdit !== currentGroupMember?.canEdit ||
+        prevCanDelete !== currentGroupMember?.canDelete ||
+        prevRestrictSend !== currentGroupMember?.restrictSend ||
+        prevRestrictMention !== currentGroupMember?.restrictMention ||
+        prevRestrictConverse !== currentGroupMember?.restrictConverse;
+
+      // إشعار فوري وتطبيق لحظي عند سحب الإشراف أو تقييد المستخدم
+      if (prevRole === "mod" && currentGroupMember?.role === "member") {
+        document.getElementById("groupManageModal").classList.remove("open");
+        document.getElementById("memberRestrictModal").classList.remove("open");
+        if (editingGroupMessageId) {
+          const targetEditingMsg = currentGroupMessages.find(m => m.id === editingGroupMessageId);
+          if (!targetEditingMsg || targetEditingMsg.senderUid !== currentUser?.uid) {
+            editingGroupMessageId = null;
+          }
+        }
+        showToast("تحديث الصلاحيات", "تم إلغاء الإشراف عنك وعدت كعضو عادي فوراً.");
+      }
+
+      if (!prevRestrictSend && currentGroupMember?.restrictSend) {
+        showToast("تنبيه", "⛔ تم تقييدك من إرسال الرسائل في هذه المجموعة فوراً.");
+      } else if (prevRestrictSend && !currentGroupMember?.restrictSend) {
+        showToast("تنبيه", "🔓 تم فك التقييد عنك، يمكنك الإرسال الآن.");
+      }
+
+      applyGroupHeaderAndPermissions(Boolean(data.isKicked), Boolean(data.usedSpecialUnbanCode));
+
+      if (!forceRender && !allowDuringMutation && pendingGroupMutations > 0) {
+        updateGroupMentionFabUI();
+        return;
+      }
+
+      const prevCount = currentGroupMessages.length;
+      const incoming = Array.isArray(data.messages) ? data.messages : [];
+      if (incoming.length > 0 || currentGroupMessages.length === 0) {
+        const accepted = mergeAuthoritativeGroupMessages(incoming, data.messagesRev);
+        if (!accepted && !roleOrPermsChanged) return;
+      }
+
+      if (editingGroupMessageId) {
+        updateGroupMentionFabUI();
+        return;
+      }
+
+      const nextSig = computeGroupMessagesSignature(currentGroupMessages);
+      if (forceRender || roleOrPermsChanged || nextSig !== lastRenderedGroupSig) {
+        renderGroupMessages(currentGroupMessages, currentGroupMessages.length > prevCount);
+      } else {
+        updateGroupMentionFabUI();
+      }
+    }
+
+    async function connectGroupEventStream(groupId) {
+      disconnectGroupEventStream();
+      if (!currentUser || !groupId) return;
+
+      const controller = new AbortController();
+      groupSseAbortController = controller;
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(groupId)}/stream`, {
+          method: "GET",
+          headers: getAuthHeaders({ "Accept": "text/event-stream" }),
+          signal: controller.signal
+        });
+        if (!res.ok || !res.body) throw new Error("SSE_UNAVAILABLE");
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder("utf-8");
+        let buffer = "";
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done || controller.signal.aborted) break;
+          buffer += decoder.decode(value, { stream: true });
+          const blocks = buffer.split("\n\n");
+          buffer = blocks.pop() || "";
+
+          for (const block of blocks) {
+            if (!block.trim() || block.startsWith(":")) continue;
+            const evMatch = block.match(/^event:\s*(.+)$/m);
+            const dataMatch = block.match(/^data:\s*(.+)$/m);
+            if (!dataMatch) continue;
+            const evName = evMatch ? evMatch[1].trim() : "message";
+            if (evName === "group_sync") {
+              try {
+                const payload = JSON.parse(dataMatch[1]);
+                applyIncomingGroupSyncPayload(payload, false, true);
+              } catch {}
+            }
+          }
+        }
+      } catch (err) {
+        if (err?.name === "AbortError") return;
+      }
+
+      // إعادة اتصال تلقائية سريعة إذا انقطع البث والمستخدم ما زال داخل المجموعة
+      if (!controller.signal.aborted && document.getElementById("groupChatView").classList.contains("active") && currentGroup?.id === groupId) {
+        groupSseReconnectTimer = setTimeout(() => connectGroupEventStream(groupId), 2000);
+      }
+    }
+
     async function pollGroupLiveState(groupId, forceRender = false) {
       if (!currentUser || !currentGroup || currentGroup.id !== groupId) return;
       if (groupPollInFlight) return;
@@ -2670,12 +2819,16 @@
       renderGroupMessages(currentGroupMessages, true);
       if (data.cooldownRemainingMs > 0) startGroupCooldownTimer(Math.ceil(data.cooldownRemainingMs / 1000));
 
+      // فتح بث فوري (SSE) لتلقي التقييد والحذف والتعديل والرسائل لحظياً بدون تأخير
+      connectGroupEventStream(currentGroup.id);
+
+      // Polling احتياطي كل 10 ثوانٍ فقط في حال انقطاع الشبكة
       if (groupPollInterval) clearInterval(groupPollInterval);
       groupPollInterval = setInterval(() => {
         if (document.getElementById("groupChatView").classList.contains("active") && currentGroup?.id) {
           pollGroupLiveState(currentGroup.id, false);
         }
-      }, 2000);
+      }, 10000);
     }
 
     document.getElementById("joinGroupConfirmBtn").onclick = async () => {
@@ -3123,6 +3276,7 @@
     };
 
     document.getElementById("groupBackBtn").onclick = () => {
+      disconnectGroupEventStream();
       abortActiveGroupPoll();
       if (groupPollInterval) clearInterval(groupPollInterval);
       editingGroupMessageId = null;
