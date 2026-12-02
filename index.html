@@ -712,7 +712,7 @@
         <button class="menu-btn" id="openDrawerHomeBtn" title="القائمة">☰</button>
         <div class="brand">
           <span>Yollo RP</span>
-          <span class="brand-badge">v3.3</span>
+          <span class="brand-badge">v3.3.1</span>
         </div>
       </div>
       <div class="search-box">
@@ -1413,6 +1413,17 @@
       return String(text || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
+    function escapeRegex(str) {
+      return String(str || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function hasExplicitAtMention(text, target) {
+      const cleanTarget = String(target || "").trim();
+      if (!cleanTarget) return false;
+      const rx = new RegExp(`(?:^|\\s)@${escapeRegex(cleanTarget)}(?=$|\\s|[،,.:!?؛()\\[\\]"'«»])`, "i");
+      return rx.test(String(text || ""));
+    }
+
     function getProxiedImageUrl(originalUrl) {
       const clean = String(originalUrl || "").trim();
       if (!clean || /^data:image\//i.test(clean)) return clean || FALLBACK_AVATAR;
@@ -1849,6 +1860,15 @@
     document.getElementById("accModalLogoutBtn").onclick = performLogoutWithConfirm;
 
     // ==================== مركز الإشعارات (بدون تكرار + مسح إشعار الذكر عند القراءة) ====================
+    function updateNotifBadgeUI() {
+      const unreadCount = (cachedNotifications || []).filter(n => !n.read).length;
+      const badge = document.getElementById("notifBadgeDot");
+      if (badge) {
+        badge.textContent = String(unreadCount);
+        badge.classList.toggle("show", unreadCount > 0);
+      }
+    }
+
     function renderNotificationsList(list) {
       const container = document.getElementById("notificationsList");
       if (!list || !list.length) {
@@ -1856,7 +1876,7 @@
         return;
       }
       container.innerHTML = list.map(n => `
-        <div class="list-card" style="border-color:${n.read ? 'var(--border-color)' : 'var(--accent)'}; cursor:${n.type === 'group_mention' ? 'pointer' : 'default'};" onclick="${n.type === 'group_mention' && n.payload?.groupId ? `openMentionFromNotif('${escapeHtml(n.id)}','${escapeHtml(n.payload.groupId)}')` : ''}">
+        <div class="list-card" style="border-color:${n.read ? 'var(--border-color)' : 'var(--accent)'}; cursor:${n.type === 'group_mention' ? 'pointer' : 'default'};" onclick="${n.type === 'group_mention' && n.payload?.groupId ? `openMentionFromNotif('${escapeHtml(n.id)}','${escapeHtml(n.payload.groupId)}','${escapeHtml(n.payload?.messageId || '')}')` : ''}">
           <div style="font-weight:700; color:#fff; margin-bottom:3px;">${escapeHtml(n.title)}</div>
           <div style="color:#cbd5e1; margin-bottom:6px;">${escapeHtml(n.body)}</div>
           ${n.actionable && !n.handled ? `
@@ -1869,13 +1889,32 @@
       `).join("");
     }
 
-    window.openMentionFromNotif = async (notifId, groupId) => {
+    window.openMentionFromNotif = async (notifId, groupId, messageId) => {
       document.getElementById("notificationsModal").classList.remove("open");
       cachedNotifications = cachedNotifications.filter(n => n.id !== notifId);
+      updateNotifBadgeUI();
+      if (messageId) {
+        markGroupMentionAsRead(groupId, messageId);
+      }
       fetch(`${API_BASE_URL}/api/notifications/read`, {
-        method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ groupId })
+        method: "POST",
+        headers: getAuthHeaders(),
+        body: JSON.stringify(messageId ? { groupId, messageId } : { id: notifId })
       }).catch(() => {});
       await openGroupChatById(groupId);
+      if (messageId) {
+        updateGroupMentionFabUI();
+        requestAnimationFrame(() => {
+          const el = document.getElementById(`g_${messageId}`);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+            el.classList.remove("highlight-flash");
+            void el.offsetWidth;
+            el.classList.add("highlight-flash");
+            setTimeout(() => el.classList.remove("highlight-flash"), 1800);
+          }
+        });
+      }
     };
 
     async function fetchNotifications(showToasts = false) {
@@ -2201,18 +2240,20 @@
       localStorage.setItem(getGroupReadMentionsKey(groupId), JSON.stringify(trimmed));
     }
 
-    // اكتشاف الذكر الصريح فقط (@اسمك أو @يوزرك من شخص آخر أو بوت آخر، وليس من رسائلك أنت)
+    // اكتشاف الذكر الصريح فقط (@اسمك أو @يوزرك من شخص آخر أو بوت آخر، وليس من رسائلك أنت ولا تطابق جزئي)
     function isExplicitMentionForMe(msg) {
       if (!currentUser || !msg || msg.role === "system") return false;
-      // لا تحتسب رسائلك أنت أبداً
+      // استبعاد رسائلك أنت تماماً
       if (msg.senderUid && msg.senderUid === currentUser.uid) return false;
-
-      const content = String(msg.content || "").toLowerCase();
       const myUsername = String(currentUser.username || "").trim().toLowerCase();
       const myName = String(currentUser.name || "").trim().toLowerCase();
+      if (msg.role === "user" && msg.senderUsername && myUsername && msg.senderUsername.toLowerCase() === myUsername) {
+        return false;
+      }
 
-      const explicitByUsername = myUsername && content.includes(`@${myUsername}`);
-      const explicitByName = myName && content.includes(`@${myName}`);
+      const content = String(msg.content || "");
+      const explicitByUsername = myUsername && hasExplicitAtMention(content, myUsername);
+      const explicitByName = myName && hasExplicitAtMention(content, myName);
 
       return Boolean(explicitByUsername || explicitByName);
     }
@@ -2381,7 +2422,7 @@
       }
     };
 
-    function applyGroupHeaderAndPermissions(isKickedFlag = false) {
+    function applyGroupHeaderAndPermissions(isKickedFlag = false, usedSpecialUnban = false) {
       if (!currentGroup) return;
       document.getElementById("groupHeaderAvatar").src = resolveBotAvatar(currentGroup.avatarUrl);
       document.getElementById("groupHeaderName").textContent = currentGroup.name;
@@ -2390,15 +2431,46 @@
 
       document.getElementById("groupInputArea").style.display = currentGroupIsMember ? "flex" : "none";
       document.getElementById("groupJoinFooter").classList.toggle("open", !currentGroupIsMember);
-      document.getElementById("kickedWarningNotice").style.display = (!currentGroupIsMember && isKickedFlag) ? "block" : "none";
-      document.getElementById("groupConverseBtn").style.display = currentGroupIsMember ? "inline-flex" : "none";
+      document.getElementById("kickedWarningNotice").style.display = (!currentGroupIsMember && isKickedFlag && !usedSpecialUnban) ? "block" : "none";
+      const joinBtn = document.getElementById("joinGroupConfirmBtn");
+      if (joinBtn) {
+        joinBtn.textContent = (!currentGroupIsMember && isKickedFlag && usedSpecialUnban)
+          ? "🔑 انضمام عبر رابط الدعوة المخصص للمطرودين"
+          : "➕ انضمام إلى المجموعة";
+      }
+
+      const converseBtn = document.getElementById("groupConverseBtn");
+      converseBtn.style.display = currentGroupIsMember ? "inline-flex" : "none";
+      const restrictedConverse = Boolean(currentGroupMember?.restrictConverse);
+      converseBtn.disabled = restrictedConverse;
+      converseBtn.style.opacity = restrictedConverse ? "0.45" : "1";
+      converseBtn.title = restrictedConverse ? "⛔ أنت مقيّد من تشغيل الحوار التلقائي" : "اجعل الشخصيات تتحاور";
+
       document.getElementById("groupManageBtn").style.display = currentGroupIsMember ? "inline-flex" : "none";
+
+      // تطبيق حالة التقييد أو فك التقييد فوراً على حقل الكتابة
+      const msgInp = document.getElementById("groupMsgInput");
+      const sendBtn = document.getElementById("groupSendBtn");
+      const restrictedSend = Boolean(currentGroupMember?.restrictSend);
+      if (msgInp && sendBtn) {
+        msgInp.disabled = restrictedSend;
+        if (restrictedSend) {
+          msgInp.placeholder = "⛔ أنت مقيّد من إرسال الرسائل في هذه المجموعة";
+          sendBtn.disabled = true;
+        } else {
+          msgInp.placeholder = currentGroupMember?.restrictMention
+            ? "اكتب رسالتك... (ملاحظة: منشن الأعضاء مقيّد عليك)"
+            : "اكتب رسالتك... اكتب @ لمنشن شخصية أو عضو";
+          if (!groupCooldownInterval) {
+            sendBtn.disabled = false;
+            sendBtn.textContent = "إرسال";
+          }
+        }
+      }
     }
 
     async function pollGroupLiveState(groupId, forceRender = false) {
       if (!currentUser || !currentGroup || currentGroup.id !== groupId) return;
-      // لا تعطل الكتابة أثناء التعديل المباشر لرسالة داخل المجموعة
-      if (editingGroupMessageId) return;
 
       try {
         const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(groupId)}`, { headers: getAuthHeaders() });
@@ -2407,11 +2479,14 @@
 
         // إذا تم طرد المستخدم للتو أثناء وجوده في المجموعة
         if (currentGroupIsMember && !data.isMember) {
+          editingGroupMessageId = null;
+          document.getElementById("groupManageModal").classList.remove("open");
+          document.getElementById("memberRestrictModal").classList.remove("open");
           currentGroupIsMember = false;
           currentGroupMember = null;
           currentGroup = data.group;
           currentGroupMessages = [];
-          applyGroupHeaderAndPermissions(Boolean(data.isKicked));
+          applyGroupHeaderAndPermissions(Boolean(data.isKicked), Boolean(data.usedSpecialUnbanCode));
           renderGroupMessages([], false);
           showToast("تنبيه", "تم إخراجك من المجموعة.");
           return;
@@ -2420,17 +2495,38 @@
         const prevRole = currentGroupMember?.role;
         const prevCanEdit = currentGroupMember?.canEdit;
         const prevCanDelete = currentGroupMember?.canDelete;
+        const prevRestrictSend = currentGroupMember?.restrictSend;
+        const prevRestrictMention = currentGroupMember?.restrictMention;
+        const prevRestrictConverse = currentGroupMember?.restrictConverse;
 
         currentGroup = data.group;
         currentGroupMember = data.member || null;
         currentGroupIsMember = Boolean(data.isMember);
 
-        const roleOrPermsChanged = prevRole !== currentGroupMember?.role ||
+        const roleOrPermsChanged =
+          prevRole !== currentGroupMember?.role ||
           prevCanEdit !== currentGroupMember?.canEdit ||
-          prevCanDelete !== currentGroupMember?.canDelete;
+          prevCanDelete !== currentGroupMember?.canDelete ||
+          prevRestrictSend !== currentGroupMember?.restrictSend ||
+          prevRestrictMention !== currentGroupMember?.restrictMention ||
+          prevRestrictConverse !== currentGroupMember?.restrictConverse;
 
-        // دمج آمن للرسائل: لا نمسح الرسائل الموجودة أبداً إذا رجع السيرفر بقائمة أقدم أو فارغة مؤقتاً
+        // إذا تم إلغاء الإشراف عن المستخدم فوراً: سحب الصلاحيات وإغلاق نافذة الإدارة وإلغاء تعديل رسائل الآخرين
+        if (prevRole === "mod" && currentGroupMember?.role === "member") {
+          document.getElementById("groupManageModal").classList.remove("open");
+          document.getElementById("memberRestrictModal").classList.remove("open");
+          if (editingGroupMessageId) {
+            const targetEditingMsg = currentGroupMessages.find(m => m.id === editingGroupMessageId);
+            if (!targetEditingMsg || targetEditingMsg.senderUid !== currentUser?.uid) {
+              editingGroupMessageId = null;
+            }
+          }
+          showToast("تحديث الصلاحيات", "تم إلغاء الإشراف عنك وعدت كعضو عادي فوراً.");
+        }
+
+        // دمج آمن للرسائل: لا نمسح الرسائل الموجودة أبداً إذا رجع السيرفر بقائمة فارغة مؤقتاً
         const incoming = Array.isArray(data.messages) ? data.messages : [];
+        const prevCount = currentGroupMessages.length;
         const prevSerialized = JSON.stringify(currentGroupMessages);
         if (incoming.length > 0 || currentGroupMessages.length === 0) {
           const nonTempLocal = currentGroupMessages.filter(m => String(m.id).startsWith("tmp_g_") && !incoming.some(x => x.content === m.content && x.senderUid === m.senderUid));
@@ -2438,10 +2534,16 @@
         }
         const nextSerialized = JSON.stringify(currentGroupMessages);
 
-        applyGroupHeaderAndPermissions(Boolean(data.isKicked));
+        applyGroupHeaderAndPermissions(Boolean(data.isKicked), Boolean(data.usedSpecialUnbanCode));
+
+        // لا نقاطع المستخدم أثناء التعديل المباشر لرسالة يملك صلاحية تعديلها
+        if (editingGroupMessageId) {
+          updateGroupMentionFabUI();
+          return;
+        }
 
         if (forceRender || roleOrPermsChanged || prevSerialized !== nextSerialized) {
-          renderGroupMessages(currentGroupMessages, incoming.length > JSON.parse(prevSerialized).length);
+          renderGroupMessages(currentGroupMessages, incoming.length > prevCount);
         } else {
           updateGroupMentionFabUI();
         }
@@ -2461,7 +2563,7 @@
       currentGroupIsMember = Boolean(data.isMember);
       currentGroupMessages = Array.isArray(data.messages) ? data.messages : [];
 
-      applyGroupHeaderAndPermissions(Boolean(data.isKicked && !data.usedSpecialUnbanCode));
+      applyGroupHeaderAndPermissions(Boolean(data.isKicked), Boolean(data.usedSpecialUnbanCode));
 
       document.getElementById("homeView").classList.remove("active");
       document.getElementById("chatView").classList.remove("active");
@@ -2683,7 +2785,7 @@
       updateGroupMentionFabUI();
     }
 
-    // زر # المتسلسل: ينتقل للأحدث ثم الأقدم بتأثير ذهبي فقط دون إشعار علوي، ويحفظ حالة القراءة في localStorage
+    // زر # المتسلسل: ينتقل للأحدث ثم الأقدم بتأثير ذهبي فقط دون إشعار علوي، ويحفظ حالة القراءة لكل رسالة على حدة في localStorage
     document.getElementById("groupMentionsFab").onclick = () => {
       if (!currentGroup) return;
       const unread = getUnreadMentionMessages(currentGroup.id, currentGroupMessages);
@@ -2694,10 +2796,17 @@
       markGroupMentionAsRead(currentGroup.id, targetMsg.id);
       updateGroupMentionFabUI();
 
-      // إزالة إشعار الذكر المرتبط من مركز الإشعارات أيضاً
-      cachedNotifications = cachedNotifications.filter(n => !(n.type === "group_mention" && n.payload?.groupId === currentGroup.id));
+      // إزالة إشعار الذكر الخاص بهذه الرسالة المحددة فقط من مركز الإشعارات
+      cachedNotifications = cachedNotifications.filter(n => !(
+        n.type === "group_mention" &&
+        n.payload?.groupId === currentGroup.id &&
+        String(n.payload?.messageId) === String(targetMsg.id)
+      ));
+      updateNotifBadgeUI();
       fetch(`${API_BASE_URL}/api/notifications/read`, {
-        method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ groupId: currentGroup.id })
+        method: "POST",
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ groupId: currentGroup.id, messageId: targetMsg.id })
       }).catch(() => {});
 
       const el = document.getElementById(`g_${targetMsg.id}`);
@@ -2757,9 +2866,13 @@
 
     function startGroupCooldownTimer(sec) {
       const btn = document.getElementById("groupSendBtn");
-      if (groupCooldownInterval) clearInterval(groupCooldownInterval);
+      if (groupCooldownInterval) {
+        clearInterval(groupCooldownInterval);
+        groupCooldownInterval = null;
+      }
       if (!sec || sec <= 0) {
-        btn.disabled = false; btn.textContent = "إرسال";
+        btn.disabled = Boolean(currentGroupMember?.restrictSend);
+        btn.textContent = "إرسال";
         return;
       }
       let left = sec;
@@ -2769,7 +2882,9 @@
         left--;
         if (left <= 0) {
           clearInterval(groupCooldownInterval);
-          btn.disabled = false; btn.textContent = "إرسال";
+          groupCooldownInterval = null;
+          btn.disabled = Boolean(currentGroupMember?.restrictSend);
+          btn.textContent = "إرسال";
         } else {
           btn.textContent = `⏳ ${left}ث`;
         }
@@ -2995,7 +3110,10 @@
       const data = await res.json();
       if (res.ok && data.ok) {
         currentGroup = data.group;
-        applyGroupHeaderAndPermissions(false);
+        if (Array.isArray(data.messages) && data.messages.length > 0) {
+          currentGroupMessages = data.messages;
+        }
+        applyGroupHeaderAndPermissions(false, false);
         renderGroupMessages(currentGroupMessages, false);
         await refreshGroupsCache();
         showToast("تم الحفظ", "تم تحديث إعدادات المجموعة مع الحفاظ على جميع الرسائل ✅");
