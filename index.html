@@ -820,6 +820,86 @@
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+    /* ==================== تحسينات السحب للرد (واتساب/تيليجرام) ونظافة الواجهة ==================== */
+    .msg-row { position: relative; touch-action: pan-y; }
+    .swipe-reply-icon {
+      position: absolute;
+      top: 50%;
+      left: -38px;
+      transform: translateY(-50%) scale(0.5);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(99, 102, 241, 0.22);
+      border: 1.5px solid rgba(165, 180, 252, 0.5);
+      color: #e0e7ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .swipe-reply-icon.ready {
+      background: var(--accent);
+      border-color: #fff;
+      color: #fff;
+      box-shadow: 0 0 14px var(--accent);
+    }
+
+    .quick-bar {
+      transition: max-height 0.28s ease, opacity 0.24s ease, transform 0.28s ease, padding 0.28s ease;
+      max-height: 52px;
+      overflow: hidden;
+    }
+    .quick-bar.collapsing {
+      max-height: 0 !important;
+      opacity: 0 !important;
+      transform: translateY(14px);
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      border-top-color: transparent !important;
+      pointer-events: none;
+    }
+
+    .fmt-helpers-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .fmt-helpers-group.hidden { display: none; }
+
+    .reply-preview-bar { z-index: 25 !important; }
+    #cancelGroupReplyBtn, #cancelReplyBtn {
+      width: 32px !important;
+      height: 32px !important;
+      font-size: 14px !important;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 26;
+    }
+
+    .group-fab-stack {
+      transition: bottom 0.22s ease;
+    }
+    .group-fab-stack.lifted {
+      bottom: 124px !important;
+    }
+    #groupScrollBottomFab {
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #groupScrollBottomFab.fab-hidden {
+      opacity: 0;
+      transform: translateY(12px) scale(0.8);
+      pointer-events: none;
+      height: 0;
+      margin: 0;
+      border-width: 0;
+      overflow: hidden;
+    }
+
   </style>
 </head>
 <body>
@@ -1065,10 +1145,6 @@
         </div>
       </div>
       <div class="header-controls">
-        <button type="button" class="img-gen-wave-btn" id="openPrivateImageStudioBtn" title="إنشاء صورة بالذكاء الاصطناعي">
-          <span class="img-gen-wave-icon">🖼️</span>
-          <span>إنشاء صورة</span>
-        </button>
         <button class="chat-more-btn" id="openChatToolsBtn" title="أدوات المحادثة">⋮</button>
       </div>
     </header>
@@ -1091,10 +1167,18 @@
     <div class="quick-bar" id="quickBar"></div>
 
     <div class="format-toolbar" id="formatToolbar">
-      <button type="button" class="fmt-btn" data-wrap="*">*فعل*</button>
-      <button type="button" class="fmt-btn" data-wrap='"'>"حوار"</button>
-      <button type="button" class="fmt-btn" data-wrap="()">(ملاحظة)</button>
-      <button type="button" class="fmt-btn director-toggle" id="toggleDirectorBarBtn">🎬 توجيه</button>
+      <div class="fmt-helpers-group" id="fmtHelpersGroup">
+        <button type="button" class="fmt-btn" data-wrap="*">*فعل*</button>
+        <button type="button" class="fmt-btn" data-wrap='"'>"حوار"</button>
+        <button type="button" class="fmt-btn" data-wrap="()">(ملاحظة)</button>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px; margin-right:auto;">
+        <button type="button" class="img-gen-wave-btn" id="openPrivateImageStudioBtn" title="إنشاء صورة بالذكاء الاصطناعي">
+          <span class="img-gen-wave-icon">🖼️</span>
+          <span>إنشاء صورة</span>
+        </button>
+        <button type="button" class="fmt-btn director-toggle" id="toggleDirectorBarBtn" style="margin-right:0;">🎬 توجيه</button>
+      </div>
     </div>
 
     <div class="input-area">
@@ -1119,7 +1203,7 @@
         </div>
       </div>
       <div class="header-controls">
-        <button class="icon-btn" id="groupConverseBtn" title="اجعل الشخصيات تتحاور">💬 حوار</button>
+        <button class="icon-btn" id="groupConverseBtn" title="اجعل الشخصيات تتحاور" style="display:none !important;">💬 حوار</button>
         <button class="icon-btn" id="groupManageBtn" title="إدارة المجموعة">⚙️</button>
       </div>
     </header>
@@ -1171,6 +1255,7 @@
         <button type="button" class="chat-tool-tile" id="storyHubBtn">📚 الذاكرة ودفتر الأحداث</button>
         <button type="button" class="chat-tool-tile" id="sceneMemoryBtn">🧠 ذاكرة المشهد الثابتة</button>
         <button type="button" class="chat-tool-tile" id="chatPersonaQuickBtn">🎭 هويتك في القصة</button>
+        <button type="button" class="chat-tool-tile" id="toggleHelperBarToolBtn">⌨️ إخفاء شريط المساعدة</button>
         <button type="button" class="chat-tool-tile" id="openDrawerFromChatToolBtn">☰ القائمة الجانبية</button>
         <button type="button" class="chat-tool-tile danger-tile" id="clearBtn" style="grid-column: 1 / -1; justify-content: center;">🗑️ مسح رسائل المحادثة</button>
       </div>
@@ -1497,7 +1582,10 @@
 
   <div class="modal-backdrop" id="accountSettingsModal">
     <div class="modal">
-      <h2>👤 إعدادات الحساب والهوية</h2>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>👤 إعدادات الحساب والهوية</h2>
+        <button type="button" class="close-drawer-btn" id="closeAccountSettingsTopBtn">✕</button>
+      </div>
       <div class="account-summary-box">
         <img id="accModalAvatar" referrerpolicy="no-referrer" src="" alt="Avatar" />
         <div style="min-width:0; flex:1;">
@@ -1524,10 +1612,21 @@
       </div>
 
       <div class="settings-group">
-        <div class="settings-group-title">تعديل البيانات الشخصية</div>
-        <input type="text" id="editAccountNameInput" placeholder="الاسم الظاهر..." />
-        <input type="file" id="editAccountAvatarInput" accept="image/*" style="padding:6px;" />
-        <button type="button" class="primary-cta" id="saveAccountChangesBtn">حفظ تعديلات الحساب</button>
+        <div class="settings-group-title">✨ تعديل البيانات الشخصية</div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:10px; padding:10px 6px; background:rgba(255,255,255,0.02); border:1px dashed var(--border-strong); border-radius:13px;">
+          <div style="position:relative;">
+            <img id="editAccAvatarPreview" referrerpolicy="no-referrer" src="" alt="Preview" style="width:78px; height:78px; border-radius:50%; object-fit:cover; border:2.5px solid var(--accent); box-shadow:0 6px 18px rgba(0,0,0,0.45);" />
+          </div>
+          <label class="mini-tool-btn accent-tool" style="cursor:pointer; padding:6px 14px; font-size:12px; font-weight:700;">
+            📷 تغيير صورة البروفايل
+            <input type="file" id="editAccountAvatarInput" accept="image/*" hidden />
+          </label>
+        </div>
+        <div>
+          <label style="font-size:11.5px; color:var(--text-action); margin-bottom:4px;">الاسم الظاهر</label>
+          <input type="text" id="editAccountNameInput" placeholder="اكتب اسمك الظاهر..." />
+        </div>
+        <button type="button" class="primary-cta" id="saveAccountChangesBtn">💾 حفظ تعديلات الحساب</button>
       </div>
 
       <div class="settings-group">
@@ -1576,7 +1675,16 @@
     <div class="modal">
       <h2 id="botEditorTitle">✨ إنشاء شخصية جديدة</h2>
       <div><label>اسم الشخصية</label><input type="text" id="editorBotName" placeholder="مثال: Cow Girl Emma" /></div>
-      <div><label>رابط صورة الشخصية</label><input type="url" id="editorBotAvatar" placeholder="https://..." dir="ltr" /></div>
+      <div>
+        <label>صورة الشخصية (رابط مباشر أو رفع من الجهاز)</label>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <input type="url" id="editorBotAvatar" placeholder="https://..." dir="ltr" style="flex:1;" />
+          <label class="mini-tool-btn accent-tool" style="cursor:pointer; padding:8px 10px; white-space:nowrap;">
+            📷 رفع
+            <input type="file" id="editorBotAvatarFile" accept="image/*" hidden />
+          </label>
+        </div>
+      </div>
       <div><label>وصف الشخصية (Bio)</label><textarea id="editorBotBio" rows="2"></textarea></div>
       <div><label>الرسالة الافتتاحية (Greeting)</label><textarea id="editorBotGreeting" rows="3"></textarea></div>
       <div class="setting-row">
@@ -1632,7 +1740,10 @@
 
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
-      <h2>⚙️ تخصيص الواجهة والدردشة</h2>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>⚙️ تخصيص الواجهة والدردشة</h2>
+        <button type="button" class="close-drawer-btn" id="closeSettingsTopBtn">✕</button>
+      </div>
       <div class="live-bubble-preview">
         <div style="font-size:11px; color:var(--text-action);">معاينة حية:</div>
         <div class="preview-msg-user">أهلاً! كيف تبدو الألوان والخط الآن؟</div>
@@ -1729,7 +1840,6 @@
                 📤 رفع صورة
                 <input type="file" id="studioRefFileInput" accept="image/*" hidden />
               </label>
-              <button type="button" class="mini-tool-btn" id="studioUseBotAvatarBtn">🤖 صورة البوت</button>
               <button type="button" class="mini-tool-btn" id="studioClearRefBtn" style="color:#fca5a5;">✕ إزالة</button>
             </div>
           </div>
@@ -1925,43 +2035,73 @@
       return rx.test(String(text || ""));
     }
 
+    const PROXY_ALLOWED_DOMAINS = ["yollo.ai", "top4top.io", "pixai.art"];
+
+    function unwrapProxiedUrl(urlStr) {
+      const s = String(urlStr || "").trim();
+      if (!s) return "";
+      if (s.includes("/api/img-proxy")) {
+        try {
+          const parsed = new URL(s, window.location.origin);
+          const inner = parsed.searchParams.get("url");
+          if (inner) return decodeURIComponent(inner).trim();
+        } catch {}
+      }
+      return s;
+    }
+
+    function shouldProxyImageUrl(urlStr) {
+      try {
+        const u = new URL(urlStr);
+        const host = u.hostname.toLowerCase();
+        return PROXY_ALLOWED_DOMAINS.some(d => host === d || host.endsWith("." + d));
+      } catch {
+        return false;
+      }
+    }
+
     function getProxiedImageUrl(originalUrl) {
-      const clean = String(originalUrl || "").trim();
+      const clean = unwrapProxiedUrl(originalUrl);
       if (!clean || /^data:image\//i.test(clean)) return clean || FALLBACK_AVATAR;
-      if (clean.includes("/api/img-proxy")) return clean;
-      if (/^https?:\/\//i.test(clean)) return `${API_BASE_URL}/api/img-proxy?url=${encodeURIComponent(clean)}`;
+      if (/^https?:\/\//i.test(clean)) {
+        if (shouldProxyImageUrl(clean)) {
+          return `${API_BASE_URL}/api/img-proxy?url=${encodeURIComponent(clean)}`;
+        }
+        return clean;
+      }
       return FALLBACK_AVATAR;
     }
 
     function isCartoonGeneratedUrl(url) { return /api\.dicebear\.com/i.test(String(url || "")); }
 
-    function resolveBotAvatar(bot) {
-      if (!bot) return FALLBACK_AVATAR;
-      const rawUrl = typeof bot === "string"
-        ? bot
-        : String(bot.avatarUrl || bot.avatar || bot.imageUrl || bot.image || bot.cover || "").trim();
-      if (!rawUrl || isCartoonGeneratedUrl(rawUrl)) return FALLBACK_AVATAR;
-      if (/^data:image\//i.test(rawUrl)) return rawUrl;
-      if (rawUrl.startsWith("//")) return getProxiedImageUrl(`https:${rawUrl}`);
-      if (/^https?:\/\//i.test(rawUrl)) return getProxiedImageUrl(rawUrl);
-      if (rawUrl.startsWith("/")) return getProxiedImageUrl(`https://www.yollo.ai${rawUrl}`);
-      return FALLBACK_AVATAR;
-    }
-
     function resolveRawOriginalUrl(bot) {
       if (!bot) return FALLBACK_AVATAR;
-      const rawUrl = String(bot.avatarUrl || bot.avatar || bot.imageUrl || bot.image || bot.cover || "").trim();
-      if (!rawUrl || isCartoonGeneratedUrl(rawUrl)) return FALLBACK_AVATAR;
-      if (rawUrl.startsWith("//")) return `https:${rawUrl}`;
-      if (rawUrl.startsWith("/")) return `https://www.yollo.ai${rawUrl}`;
-      return rawUrl;
+      const rawCandidate = typeof bot === "string"
+        ? bot
+        : String(bot.rawAvatarUrl || bot.avatarUrl || bot.avatar || bot.imageUrl || bot.image || bot.cover || "").trim();
+      const unwrapped = unwrapProxiedUrl(rawCandidate);
+      if (!unwrapped || isCartoonGeneratedUrl(unwrapped)) return FALLBACK_AVATAR;
+      if (/^data:image\//i.test(unwrapped)) return unwrapped;
+      if (unwrapped.startsWith("//")) return `https:${unwrapped}`;
+      if (unwrapped.startsWith("/")) return `https://www.yollo.ai${unwrapped}`;
+      return unwrapped;
+    }
+
+    function resolveBotAvatar(bot) {
+      if (!bot) return FALLBACK_AVATAR;
+      const cleanRaw = resolveRawOriginalUrl(bot);
+      if (!cleanRaw || isCartoonGeneratedUrl(cleanRaw)) return FALLBACK_AVATAR;
+      if (/^data:image\//i.test(cleanRaw)) return cleanRaw;
+      if (/^https?:\/\//i.test(cleanRaw)) return getProxiedImageUrl(cleanRaw);
+      return FALLBACK_AVATAR;
     }
 
     function handleAvatarImgError(imgEl, rawUrl) {
       if (!imgEl) return;
-      if (!imgEl.dataset.triedDirect && rawUrl && /^https?:\/\//i.test(rawUrl)) {
+      const directUrl = unwrapProxiedUrl(rawUrl);
+      if (!imgEl.dataset.triedDirect && directUrl && /^https?:\/\//i.test(directUrl) && imgEl.src !== directUrl) {
         imgEl.dataset.triedDirect = "1";
-        imgEl.src = rawUrl;
+        imgEl.src = directUrl;
         return;
       }
       if (!imgEl.dataset.triedFallback) {
@@ -2043,7 +2183,7 @@
       bio: 'Emma is a little dense cow girl. She does have a very positive energy. Emma loves to bake, insisting on you trying her food. Food she baked with her “secret ingredient”.',
       greeting: "*You recently inherited a farm from your grandparents...*\n“Hello, master.”",
       sendWelcomeImage: true,
-      initialQuickReplies: [{ label: "مرحبا", text: "مرحبا" }, { label: "*ينظر حوله بدهشة*", text: "*ينظر حوله في المنزل المتهالك بدهشة* من أنتِ؟" }]
+      initialQuickReplies: [{ label: "مرحباً", text: "مرحباً" }]
     }];
 
     // ==================== المفضلة ====================
@@ -2507,8 +2647,14 @@
       closeDrawer();
       const cleanAv = isCartoonGeneratedUrl(currentUser.avatarUrl) ? FALLBACK_AVATAR : (currentUser.avatarUrl || FALLBACK_AVATAR);
       const img = document.getElementById("accModalAvatar");
-      img.src = /^https?:\/\//i.test(cleanAv) ? getProxiedImageUrl(cleanAv) : cleanAv;
+      const previewImg = document.getElementById("editAccAvatarPreview");
+      const resolvedAccAv = /^https?:\/\//i.test(cleanAv) ? getProxiedImageUrl(cleanAv) : cleanAv;
+      img.src = resolvedAccAv;
       img.onerror = () => handleAvatarImgError(img, cleanAv);
+      if (previewImg) {
+        previewImg.src = resolvedAccAv;
+        previewImg.onerror = () => handleAvatarImgError(previewImg, cleanAv);
+      }
       document.getElementById("accModalName").textContent = currentUser.name;
       document.getElementById("accModalHandle").textContent = `@${currentUser.username} • ID: ${currentUser.id}`;
       document.getElementById("editAccountNameInput").value = currentUser.name || "";
@@ -2536,20 +2682,50 @@
             <div class="stat-box"><strong>${mins} د</strong><span>وقت المحادثات</span></div>
             <div class="stat-box"><strong>${customCount}</strong><span>شخصياتك المخصصة</span></div>
           `;
-          const perBot = Object.values(st.perBot || {});
-          document.getElementById("perBotStatsList").innerHTML = perBot.length
-            ? perBot.map(b => `<div class="list-card" style="display:flex; justify-content:space-between;"><span>${escapeHtml(b.botName)}</span><strong style="color:#a5b4fc;">${b.totalMessages} رسالة</strong></div>`).join("")
-            : `<span style="font-size:11.5px; color:var(--text-action);">لا توجد إحصائيات بوتات بعد.</span>`;
+          const perBotEntries = Object.entries(st.perBot || {});
+          const perBotBox = document.getElementById("perBotStatsList");
+          if (!perBotEntries.length) {
+            perBotBox.innerHTML = `<span style="font-size:11.5px; color:var(--text-action);">لا توجد محادثات خاصة مسجلة بعد.</span>`;
+          } else {
+            perBotBox.innerHTML = "";
+            perBotEntries.forEach(([bKey, b]) => {
+              const matchedBot = getAllBots().find(x => x.id === bKey);
+              const avSrc = matchedBot ? resolveBotAvatar(matchedBot) : resolveBotAvatar(b.avatarUrl || FALLBACK_AVATAR);
+              const row = document.createElement("div");
+              row.className = "list-card";
+              row.style.cssText = "display:flex; justify-content:space-between; align-items:center; gap:8px; cursor:pointer;";
+              row.innerHTML = `
+                <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                  <img referrerpolicy="no-referrer" src="${avSrc}" style="width:32px; height:32px; border-radius:50%; object-fit:cover; object-position:top center; flex-shrink:0; border:1.5px solid var(--accent);" />
+                  <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:700; color:#fff;">${escapeHtml(b.botName)}</span>
+                </div>
+                <strong style="color:#a5b4fc; flex-shrink:0;">${b.totalMessages} رسالة</strong>
+              `;
+              row.onclick = () => {
+                document.getElementById("botStatsTitle").textContent = `📊 إحصائيات: ${b.botName}`;
+                const bMins = Math.max(1, Math.round((b.totalTimeSec || 0) / 60));
+                document.getElementById("botStatsGrid").innerHTML = `
+                  <div class="stat-box"><strong>${b.totalMessages}</strong><span>إجمالي الرسائل</span></div>
+                  <div class="stat-box"><strong>${b.userMessages}</strong><span>رسائلك</span></div>
+                  <div class="stat-box"><strong>${Math.max(0, b.totalMessages - b.userMessages)}</strong><span>ردود الشخصية</span></div>
+                  <div class="stat-box"><strong>~${bMins} د</strong><span>الوقت التقديري</span></div>
+                `;
+                document.getElementById("botStatsModal").classList.add("open");
+              };
+              perBotBox.appendChild(row);
+            });
+          }
         }).catch(() => {});
     }
 
     document.getElementById("navAccountSettingsBtn").onclick = openAccountSettingsModal;
     document.getElementById("openAccountSettingsFromPill").onclick = openAccountSettingsModal;
     document.getElementById("closeAccountSettingsBtn").onclick = () => document.getElementById("accountSettingsModal").classList.remove("open");
+    document.getElementById("closeAccountSettingsTopBtn").onclick = () => document.getElementById("accountSettingsModal").classList.remove("open");
 
     document.getElementById("editAccountAvatarInput").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
-      if (file) compressImageFileToBase64(file, (b64) => { pendingEditedAccountAvatar = b64; document.getElementById("accModalAvatar").src = b64; });
+      if (file) compressImageFileToBase64(file, (b64) => { pendingEditedAccountAvatar = b64; document.getElementById("accModalAvatar").src = b64; const pImg = document.getElementById("editAccAvatarPreview"); if (pImg) pImg.src = b64; });
     });
 
     document.getElementById("saveAccountChangesBtn").onclick = async () => {
@@ -2703,14 +2879,18 @@
     document.getElementById("navImportBotBtn").onclick = () => { closeDrawer(); document.getElementById("importBotCodeInput").value = ""; document.getElementById("importBotModal").classList.add("open"); };
     document.getElementById("closeImportBotBtn").onclick = () => document.getElementById("importBotModal").classList.remove("open");
     document.getElementById("confirmImportBotBtn").onclick = async () => {
-      const code = document.getElementById("importBotCodeInput").value.trim().toUpperCase();
+      const code = document.getElementById("importBotCodeInput").value.replace(/[^A-Za-z0-9-]/g, "").trim().toUpperCase();
       if (!code) return alert("أدخل الكود.");
       const res = await fetch(`${API_BASE_URL}/api/import-bot`, { method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ code }) });
       const data = await res.json();
       if (!res.ok || !data.ok) return alert(data.error || "كود غير صالح.");
+      const cleanImportedAvatar = resolveRawOriginalUrl(data.bot);
       const newBot = {
-        ...data.bot, id: `custom_${Date.now()}`, botId: 148005, chatsCount: "مستوردة",
-        isCustom: true, categories: ["all", "custom", "story"]
+        ...data.bot,
+        avatarUrl: cleanImportedAvatar,
+        rawAvatarUrl: cleanImportedAvatar,
+        id: `custom_${Date.now()}`, botId: 148005, chatsCount: "مستوردة",
+        isCustom: true, categories: ["custom"]
       };
       let customList = [];
       try { customList = JSON.parse(localStorage.getItem(`${userStoragePrefix()}custom_bots`) || "[]"); } catch {}
@@ -3300,12 +3480,14 @@
       document.getElementById("groupReplyPreviewText").innerHTML =
         `<strong>↩️ رد على ${escapeHtml(pendingGroupReplyTarget.senderName)}:</strong> ${escapeHtml(pendingGroupReplyTarget.snippet)}`;
       document.getElementById("groupReplyPreviewBar").classList.add("open");
+      updateGroupFabStackPosition();
       document.getElementById("groupMsgInput").focus();
     }
 
     function clearGroupReplyTarget() {
       pendingGroupReplyTarget = null;
       document.getElementById("groupReplyPreviewBar").classList.remove("open");
+      updateGroupFabStackPosition();
     }
 
     document.getElementById("cancelGroupReplyBtn").onclick = clearGroupReplyTarget;
@@ -3455,18 +3637,9 @@
         row.className = `msg-row ${m.role === "system" ? "system" : (isMe ? "user" : "bot")}`;
         row.id = `g_${m.id}`;
 
-        // السحب لجهة اليسار للرد على أي رسالة (مستخدم أو بوت) مثل الشات الفردي
+        // السحب السلس لجهة اليسار للرد (مثل واتساب وتيليجرام)
         if (m.role !== "system" && currentGroupIsMember) {
-          let touchStartX = 0;
-          row.addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
-          row.addEventListener("touchend", (e) => {
-            const diff = e.changedTouches[0].clientX - touchStartX;
-            if (diff < -50) {
-              setGroupReplyTarget(m);
-              row.style.transform = "translateX(-16px)";
-              setTimeout(() => row.style.transform = "", 180);
-            }
-          }, { passive: true });
+          attachSmoothSwipeToReply(row, () => setGroupReplyTarget(m));
         }
 
         const avatarSrc = m.role === "bot"
@@ -3789,6 +3962,7 @@
 
       lastRenderedGroupSig = computeGroupMessagesSignature(list);
       updateGroupMentionFabUI();
+      updateGroupScrollBottomFabVisibility();
     }
 
     // زر # المتسلسل: ينتقل للأحدث ثم الأقدم بتأثير ذهبي فقط دون إشعار علوي، ويحفظ حالة القراءة لكل رسالة على حدة في localStorage
@@ -3831,6 +4005,7 @@
       const bar = document.getElementById("groupMentionBar");
       if (!currentGroup || !/@([^\s@]*)$/.test(val)) {
         bar.classList.remove("open");
+        updateGroupFabStackPosition();
         return;
       }
       const query = (val.match(/@([^\s@]*)$/)?.[1] || "").toLowerCase();
@@ -3852,6 +4027,7 @@
 
       if (!matches.length) {
         bar.classList.remove("open");
+        updateGroupFabStackPosition();
         return;
       }
       bar.innerHTML = "";
@@ -3868,6 +4044,7 @@
         bar.appendChild(pill);
       });
       bar.classList.add("open");
+      updateGroupFabStackPosition();
     });
 
     function startGroupCooldownTimer(sec) {
@@ -4111,7 +4288,7 @@
           ${(!isOwnerRow && (isAdmin || canKickThisMember)) ? `
             <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;">
               ${isAdmin ? `<button type="button" class="mini-tool-btn accent-tool" onclick="togglePromoteMember('${escapeHtml(m.uid)}','${m.role === "mod" ? "member" : "mod"}')">${m.role === "mod" ? "إلغاء الإشراف" : "ترقية لمشرف 🛡️"}</button>` : ""}
-              ${isAdmin ? `<button type="button" class="mini-tool-btn" onclick="openMemberRestrictModal('${escapeHtml(m.uid)}')">⚖️ تقييد / فك تقييد</button>` : ""}
+              ${(isAdmin || (isMod && m.role === "member")) ? `<button type="button" class="mini-tool-btn" onclick="openMemberRestrictModal('${escapeHtml(m.uid)}')">⚖️ تقييد / فك تقييد</button>` : ""}
               ${canKickThisMember ? `<button type="button" class="mini-tool-btn" style="color:#fca5a5;" onclick="kickGroupMember('${escapeHtml(m.uid)}')">طرد ✕</button>` : ""}
             </div>
           ` : ""}
@@ -4302,7 +4479,22 @@
       document.querySelectorAll(".size-btn").forEach(b => b.classList.toggle("active", b.dataset.size === prefs.fontSize));
       document.getElementById("fontFamilySelect").value = prefs.fontFamily;
       document.getElementById("quickBar").classList.toggle("hidden", !prefs.quickReplies);
-      document.getElementById("formatToolbar").classList.toggle("hidden", !prefs.formatBar);
+      const fmtGrp = document.getElementById("fmtHelpersGroup");
+      if (fmtGrp) fmtGrp.classList.toggle("hidden", !prefs.formatBar);
+      const toolToggleBtn = document.getElementById("toggleHelperBarToolBtn");
+      if (toolToggleBtn) toolToggleBtn.textContent = prefs.formatBar ? "⌨️ إخفاء شريط المساعدة" : "⌨️ إظهار شريط المساعدة";
+
+      const syncToggle = (id, val) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle("on", Boolean(val));
+        el.textContent = val ? "مفعّل" : "موقف";
+      };
+      syncToggle("toggleAmbientBtn", prefs.ambient);
+      syncToggle("toggleLiveAtmoBtn", prefs.liveAtmosphere);
+      syncToggle("toggleQuickRepliesBtn", prefs.quickReplies);
+      syncToggle("toggleFormatBarBtn", prefs.formatBar);
+      syncToggle("drawerSfxBtn", prefs.sfx);
     }
 
     document.querySelectorAll(".swatch-btn").forEach(b => b.onclick = () => { prefs.accent = b.dataset.accent; prefs.accentSec = b.dataset.sec; savePrefs(); applyPreferences(); });
@@ -4432,6 +4624,8 @@
       const meta = getBotChatMeta(bot.id);
       document.getElementById("ctxPinBtn").textContent = meta.pinned ? "📌 إلغاء التثبيت" : "📌 تثبيت المحادثة";
       document.getElementById("ctxLockBtn").textContent = meta.password ? "🔓 إلغاء قفل كلمة السر" : "🔒 قفل المحادثة بكلمة سر";
+      const shareBtn = document.getElementById("ctxShareCodeBtn");
+      if (shareBtn) shareBtn.style.display = bot.isCustom ? "flex" : "none";
       const menu = document.getElementById("chatContextMenu");
       const rect = e.currentTarget.getBoundingClientRect();
       menu.classList.add("open");
@@ -4487,8 +4681,9 @@
     document.getElementById("closeSummaryBtn").onclick = () => document.getElementById("summaryModal").classList.remove("open");
 
     document.getElementById("ctxShareCodeBtn").onclick = async () => {
-      if (!contextMenuBot) return;
-      const bot = contextMenuBot; closeContextMenu();
+      if (!contextMenuBot || !contextMenuBot.isCustom) return;
+      const bot = { ...contextMenuBot, avatarUrl: resolveRawOriginalUrl(contextMenuBot) };
+      closeContextMenu();
       const res = await fetch(`${API_BASE_URL}/api/share-bot`, { method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ bot }) });
       const data = await res.json();
       if (res.ok && data.ok) {
@@ -4578,9 +4773,9 @@
       const allBots = getAllBots();
       const favs = getFavoritesSet();
 
-      document.getElementById("countAll").textContent = String(allBots.length);
+      document.getElementById("countAll").textContent = String(allBots.filter(b => !b.isCustom).length);
       document.getElementById("countFav").textContent = String(allBots.filter(b => favs.has(b.id)).length);
-      document.getElementById("countStory").textContent = String(allBots.filter(b => b.categories?.includes("story")).length);
+      document.getElementById("countStory").textContent = String(allBots.filter(b => !b.isCustom && b.categories?.includes("story")).length);
       document.getElementById("countCustom").textContent = String(allBots.filter(b => b.isCustom).length);
       document.getElementById("countGroups").textContent = String(cachedJoinedGroups.length);
       document.getElementById("countMyGroups").textContent = String(cachedMyCreatedGroups.length);
@@ -4592,7 +4787,7 @@
       recentBots.forEach(bot => {
         const pill = document.createElement("div");
         pill.className = "resume-pill-card";
-        pill.innerHTML = `<img referrerpolicy="no-referrer" src="${resolveBotAvatar(bot)}" /><span>${escapeHtml(bot.name)}</span>`;
+        pill.innerHTML = `<img referrerpolicy="no-referrer" src="${resolveBotAvatar(bot)}" onerror="handleAvatarImgError(this, '${escapeHtml(resolveRawOriginalUrl(bot))}')" /><span>${escapeHtml(bot.name)}</span>`;
         pill.onclick = () => requestOpenBotChat(bot);
         qrList.appendChild(pill);
       });
@@ -4655,7 +4850,7 @@
                 <div style="min-width:0; flex:1;">
                   <div style="display:flex; align-items:center; gap:6px;">
                     <strong style="color:#fff; font-size:14.5px;">${escapeHtml(g.name)}</strong>
-                    ${g.adminUid === currentUser?.uid ? `<span class="status-pill-badge local-custom">مدير 👑</span>` : ""}
+                    ${g.adminUid === currentUser?.uid ? `<span class="status-pill-badge local-custom">مدير 👑</span>` : ((g.members || []).some(m => m.uid === currentUser?.uid && m.role === "mod") ? `<span class="status-pill-badge ongoing">مشرف 🛡️</span>` : "")}
                   </div>
                   <div class="group-bots-avatars-stack">
                     ${(g.bots || []).map(b => `<span class="mini-bot-chip"><img src="${resolveBotAvatar(b)}" />${escapeHtml(b.name)}</span>`).join("")}
@@ -4674,7 +4869,11 @@
       }
 
       const filtered = allBots.filter(bot => {
-        const mCat = activeCategory === "all" || (activeCategory === "favorites" && favs.has(bot.id)) || (activeCategory === "custom" && bot.isCustom) || (bot.categories && bot.categories.includes(activeCategory));
+        const mCat =
+          (activeCategory === "all" && !bot.isCustom) ||
+          (activeCategory === "favorites" && favs.has(bot.id)) ||
+          (activeCategory === "custom" && bot.isCustom) ||
+          (activeCategory === "story" && !bot.isCustom && bot.categories && bot.categories.includes("story"));
         const mQ = !query || bot.name.toLowerCase().includes(query) || (bot.bio || "").toLowerCase().includes(query);
         return mCat && mQ;
       });
@@ -4829,6 +5028,7 @@
       renderAllMessages();
       document.getElementById("homeView").classList.remove("active");
       document.getElementById("chatView").classList.add("active");
+      startStoryClockTimer();
 
       try {
         const res = await fetch(`${API_BASE_URL}/api/bot-db/${encodeURIComponent(bot.id)}`, { headers: getAuthHeaders() });
@@ -5031,16 +5231,9 @@
       const msgKeyId = msg.id || msg.serverId || `idx_${index}`;
       row.dataset.msgId = msgKeyId;
 
-      let touchStartX = 0;
-      row.addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
-      row.addEventListener("touchend", (e) => {
-        const diff = e.changedTouches[0].clientX - touchStartX;
-        if (Math.abs(diff) > 55 && msg.type !== "image" && msg.role !== "error") {
-          setReplyTarget(msg);
-          row.style.transform = diff > 0 ? "translateX(14px)" : "translateX(-14px)";
-          setTimeout(() => row.style.transform = "", 180);
-        }
-      }, { passive: true });
+      if (msg.type !== "image" && msg.role !== "error") {
+        attachSmoothSwipeToReply(row, () => setReplyTarget(msg));
+      }
 
       if ((msg.role === "bot" || msg.role === "error") && currentBot) {
         const avatar = document.createElement("img");
@@ -5308,12 +5501,18 @@
 
       const qb = document.getElementById("quickBar");
       qb.innerHTML = "";
-      (currentBot?.initialQuickReplies || [{ label: "مرحبا", text: "مرحبا" }]).forEach(item => {
+      const hasUserSentAny = messages.some(m => m.role === "user");
+      if (hasUserSentAny || !prefs.quickReplies) {
+        qb.classList.add("hidden");
+        qb.classList.remove("collapsing");
+      } else {
+        qb.classList.remove("hidden", "collapsing");
         const btn = document.createElement("button");
-        btn.className = "chip"; btn.textContent = item.label;
-        btn.onclick = () => sendMessage(item.text);
+        btn.className = "chip";
+        btn.textContent = "مرحباً";
+        btn.onclick = () => sendMessage("مرحباً");
         qb.appendChild(btn);
-      });
+      }
     }
 
     function buildPayloadMessage(rawUserText) {
@@ -5339,6 +5538,12 @@
       const input = document.getElementById("msgInput");
       const text = (customText ?? input.value).trim();
       if (!text) return;
+
+      const qb = document.getElementById("quickBar");
+      if (qb && !qb.classList.contains("hidden")) {
+        qb.classList.add("collapsing");
+        setTimeout(() => qb.classList.add("hidden"), 280);
+      }
 
       const newTime = parseManualStoryTime(text, currentBotDb?.storyTime);
       if (newTime) {
@@ -5456,7 +5661,7 @@
     }
 
     // ==================== مستمعات الأزرار المتبقية ====================
-    document.getElementById("backBtn").onclick = () => { document.getElementById("chatView").classList.remove("active"); document.getElementById("homeView").classList.add("active"); renderBotsGrid(); };
+    document.getElementById("backBtn").onclick = () => { stopStoryClockTimer(); document.getElementById("chatView").classList.remove("active"); document.getElementById("homeView").classList.add("active"); renderBotsGrid(); };
     document.getElementById("msgInput").oninput = function() { this.style.height = "42px"; this.style.height = Math.min(this.scrollHeight, 105) + "px"; };
     document.getElementById("msgInput").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); } };
     document.getElementById("sendBtn").onclick = () => sendMessage();
@@ -5554,29 +5759,57 @@
     document.getElementById("navCreateBotBtn").onclick = () => { closeDrawer(); openBotEditor(null); };
     document.getElementById("cancelBotEditorBtn").onclick = () => document.getElementById("botEditorModal").classList.remove("open");
     document.getElementById("editorWelcomeImgToggle").onclick = () => { editorSendWelcomeImg = !editorSendWelcomeImg; document.getElementById("editorWelcomeImgToggle").textContent = editorSendWelcomeImg ? "مفعّل" : "مخفي"; };
+    document.getElementById("editorBotAvatarFile").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      compressImageFileToBase64(file, (b64) => {
+        document.getElementById("editorBotAvatar").value = b64;
+        showToast("تم اختيار الصورة", "اضغط حفظ الشخصية لتطبيق الصورة ✅");
+      });
+    });
+
     document.getElementById("saveBotEditorBtn").onclick = () => {
       const name = document.getElementById("editorBotName").value.trim();
       if (!name) return alert("أدخل اسم الشخصية.");
-      const rawAvatar = document.getElementById("editorBotAvatar").value.trim() || FALLBACK_AVATAR;
+      const rawAvatar = unwrapProxiedUrl(document.getElementById("editorBotAvatar").value.trim()) || FALLBACK_AVATAR;
       const bio = document.getElementById("editorBotBio").value.trim() || "شخصية مخصصة.";
       const greeting = document.getElementById("editorBotGreeting").value.trim() || "*تبتسم وتنظر إليك*\n“أهلاً بك!”";
       if (editingBotTarget) {
-        const up = { name, avatarUrl: rawAvatar, bio, greeting, sendWelcomeImage: editorSendWelcomeImg };
+        const up = { name, avatarUrl: rawAvatar, rawAvatarUrl: rawAvatar, bio, greeting, sendWelcomeImage: editorSendWelcomeImg };
         if (editingBotTarget.isCustom) {
-          const list = getAllBots().filter(b => b.isCustom).map(b => b.id === editingBotTarget.id ? { ...b, ...up } : b);
-          localStorage.setItem(`${userStoragePrefix()}custom_bots`, JSON.stringify(list));
+          let storedList = [];
+          try { storedList = JSON.parse(localStorage.getItem(`${userStoragePrefix()}custom_bots`) || "[]"); } catch {}
+          const updatedList = storedList.map(b => b.id === editingBotTarget.id ? { ...b, ...up, categories: ["custom"] } : b);
+          localStorage.setItem(`${userStoragePrefix()}custom_bots`, JSON.stringify(updatedList));
         } else {
-          const ov = getBotOverrides(); ov[editingBotTarget.id] = up;
+          const ov = getBotOverrides();
+          ov[editingBotTarget.id] = up;
           localStorage.setItem(`${userStoragePrefix()}overrides`, JSON.stringify(ov));
         }
+        if (currentBot && currentBot.id === editingBotTarget.id) {
+          currentBot = { ...currentBot, ...up, avatarUrl: resolveBotAvatar(up) };
+          document.getElementById("chatHeaderName").textContent = currentBot.name;
+          document.getElementById("chatHeaderAvatar").src = resolveBotAvatar(currentBot);
+          document.getElementById("ambientBg").style.backgroundImage = `url('${resolveBotAvatar(currentBot)}')`;
+          syncBotDedicatedDB(currentBot, { bot: { ...currentBot, avatarUrl: rawAvatar } });
+        }
       } else {
-        const newBot = { id: `custom_${Date.now()}`, botId: 148005, name, avatarUrl: rawAvatar, chatsCount: "مخصصة", isCustom: true, categories: ["all", "custom", "story"], tags: ["مخصصة"], bio, greeting, sendWelcomeImage: editorSendWelcomeImg };
-        let list = []; try { list = JSON.parse(localStorage.getItem(`${userStoragePrefix()}custom_bots`) || "[]"); } catch {}
-        list.unshift(newBot); localStorage.setItem(`${userStoragePrefix()}custom_bots`, JSON.stringify(list));
+        const newBot = {
+          id: `custom_${Date.now()}`, botId: 148005, name,
+          avatarUrl: rawAvatar, rawAvatarUrl: rawAvatar,
+          chatsCount: "مخصصة", isCustom: true,
+          categories: ["custom"], tags: ["مخصصة"],
+          bio, greeting, sendWelcomeImage: editorSendWelcomeImg
+        };
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem(`${userStoragePrefix()}custom_bots`) || "[]"); } catch {}
+        list.unshift(newBot);
+        localStorage.setItem(`${userStoragePrefix()}custom_bots`, JSON.stringify(list));
         localStorage.setItem(userStoragePrefix() + "last_created_bot", name);
       }
       document.getElementById("botEditorModal").classList.remove("open");
       renderBotsGrid(); updateDrawerContent();
+      showToast("تم الحفظ", `تم حفظ بيانات "${name}" بنجاح ✅`);
     };
 
     document.getElementById("cancelLockBtn").onclick = () => { document.getElementById("lockModal").classList.remove("open"); lockActionState = null; };
@@ -5595,6 +5828,7 @@
     document.getElementById("navCustomBtn").onclick = () => { closeDrawer(); document.getElementById("chatView").classList.remove("active"); document.getElementById("groupChatView").classList.remove("active"); document.getElementById("homeView").classList.add("active"); activeCategory = "custom"; renderBotsGrid(); };
     document.getElementById("navSettingsBtn").onclick = () => { closeDrawer(); document.getElementById("settingsModal").classList.add("open"); };
     document.getElementById("closeSettingsBtn").onclick = () => document.getElementById("settingsModal").classList.remove("open");
+    document.getElementById("closeSettingsTopBtn").onclick = () => document.getElementById("settingsModal").classList.remove("open");
 
     document.getElementById("navSearchUsersBtn").onclick = () => { closeDrawer(); document.getElementById("userSearchInput").value = ""; document.getElementById("userSearchResults").innerHTML = ""; document.getElementById("userSearchModal").classList.add("open"); };
     document.getElementById("closeUserSearchBtn").onclick = () => document.getElementById("userSearchModal").classList.remove("open");
@@ -5720,25 +5954,45 @@
       return imageStudioState.userPoints;
     }
 
+    let costEstimateTimer = null;
+    let lastEstimatedRealCost = 1200;
+
     function calculateStudioGenerationCost() {
       const modelId = document.getElementById("studioModelSelect").value;
       const cfg = IMAGE_STUDIO_MODELS[modelId] || IMAGE_STUDIO_MODELS["2050048243034896798"];
-      let cost = cfg.baseCost;
+      const [width, height] = document.getElementById("studioAspectSelect").value.split("x").map(Number);
+      const hasRef = Boolean(imageStudioState.refImageBase64 || imageStudioState.refImageUrl);
+      const steps = cfg.supportsAdvancedParams ? Number(document.getElementById("studioStepsInput").value || 28) : 20;
 
-      const aspect = document.getElementById("studioAspectSelect").value;
-      if (aspect === "1024x1024") cost += 200;
-      if (aspect === "1280x768" || aspect === "768x1280") cost += 150;
+      const costEl = document.getElementById("studioCostLabel");
+      costEl.textContent = "⏳ جاري حساب التكلفة...";
 
-      if (imageStudioState.refImageBase64 || imageStudioState.refImageUrl) cost += 250;
-      cost += imageStudioState.selectedLoras.length * 150;
+      if (costEstimateTimer) clearTimeout(costEstimateTimer);
+      costEstimateTimer = setTimeout(async () => {
+        try {
+          const res = await fetch(`${API_BASE_URL}/api/image/estimate-cost`, {
+            method: "POST",
+            headers: getAuthHeaders(),
+            body: JSON.stringify({
+              modelId: cfg.id,
+              width,
+              height,
+              steps,
+              hasRefImage: hasRef,
+              lorasCount: imageStudioState.selectedLoras.length
+            })
+          });
+          const data = await res.json();
+          if (res.ok && data.ok && typeof data.cost === "number") {
+            lastEstimatedRealCost = data.cost;
+            costEl.textContent = `التكلفة الفعلية: ${data.cost.toLocaleString("en-US")} نقطة`;
+            return;
+          }
+        } catch {}
+        costEl.textContent = `التكلفة: ${lastEstimatedRealCost.toLocaleString("en-US")} نقطة`;
+      }, 220);
 
-      if (cfg.supportsAdvancedParams) {
-        const steps = Number(document.getElementById("studioStepsInput").value || 28);
-        if (steps > 28) cost += (steps - 28) * 25;
-      }
-
-      document.getElementById("studioCostLabel").textContent = `التكلفة: ${cost.toLocaleString("en-US")} نقطة`;
-      return cost;
+      return lastEstimatedRealCost;
     }
 
     function updateStudioRefPreviewUI() {
@@ -5880,14 +6134,15 @@
       imageStudioState.refImageBase64 = "";
       imageStudioState.selectedLoras = [];
 
+      // رفع صورة بوت المحادثة تلقائياً كصورة مرجعية في الخاص والمجموعات
+      imageStudioState.refImageUrl = bot ? resolveRawOriginalUrl(bot) : "";
+
       if (mode === "group" && bot) {
-        imageStudioState.refImageUrl = resolveRawOriginalUrl(bot);
         document.getElementById("imageStudioTitle").textContent = `🎨 إنشاء صورة لـ ${bot.name} (في المجموعة)`;
         document.getElementById("studioGroupModeBanner").classList.add("show");
         document.getElementById("studioGroupModeText").textContent =
           `تم رفع صورة "${bot.name}" كصورة مرجعية تلقائياً. ستُرسل الصورة للمجموعة مموهة بالنجوم ومرئية لك وللقائد والمشرفين فقط.`;
       } else {
-        imageStudioState.refImageUrl = "";
         document.getElementById("imageStudioTitle").textContent = `🎨 استوديو إنشاء الصور (${bot?.name || "خاص"})`;
         document.getElementById("studioGroupModeBanner").classList.remove("show");
       }
@@ -5943,13 +6198,7 @@
       reader.readAsDataURL(file);
     });
 
-    document.getElementById("studioUseBotAvatarBtn").onclick = () => {
-      const b = imageStudioState.targetBot || currentBot;
-      if (!b) return;
-      imageStudioState.refImageBase64 = "";
-      imageStudioState.refImageUrl = resolveRawOriginalUrl(b);
-      updateStudioRefPreviewUI();
-    };
+
 
     document.getElementById("studioClearRefBtn").onclick = () => {
       imageStudioState.refImageBase64 = "";
@@ -5963,7 +6212,7 @@
       const prompt = document.getElementById("studioPositivePrompt").value.trim();
       if (!prompt) return alert("يرجى كتابة وصف الصورة (البرومبت الإيجابي) أولاً.");
 
-      const cost = calculateStudioGenerationCost();
+      const cost = lastEstimatedRealCost;
       if (imageStudioState.userPoints < cost) {
         return alert(`رصيدك الحالي (${imageStudioState.userPoints} نقطة) غير كافٍ! تكلفة هذه الصورة ${cost} نقطة.`);
       }
@@ -6071,6 +6320,145 @@
         btn.textContent = "✨ إنشاء الصورة الآن";
       }
     };
+
+
+    // ==================== السحب السلس للرد (واتساب/تيليجرام) + ساعة القصة (30ث = دقيقة) + زر النزول الذكي ====================
+    function attachSmoothSwipeToReply(row, onTriggerReply) {
+      const icon = document.createElement("div");
+      icon.className = "swipe-reply-icon";
+      icon.textContent = "↩️";
+      row.appendChild(icon);
+
+      let startX = 0, startY = 0, currentX = 0;
+      let isHorizontal = null;
+      const THRESHOLD = 62;
+      const MAX_DRAG = 86;
+
+      row.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        currentX = 0;
+        isHorizontal = null;
+        row.style.transition = "none";
+      }, { passive: true });
+
+      row.addEventListener("touchmove", (e) => {
+        if (e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - startX;
+        const dy = e.touches[0].clientY - startY;
+
+        if (isHorizontal === null) {
+          if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
+            isHorizontal = Math.abs(dx) > Math.abs(dy) * 1.2;
+          }
+        }
+        if (!isHorizontal) return;
+
+        // السحب لجهة اليسار فقط (dx < 0)
+        if (dx < 0) {
+          const drag = Math.min(MAX_DRAG, Math.abs(dx) * 0.78);
+          currentX = -drag;
+          row.style.transform = `translateX(${currentX}px)`;
+          const progress = Math.min(1, drag / THRESHOLD);
+          icon.style.opacity = String(progress);
+          icon.style.transform = `translateY(-50%) scale(${0.5 + progress * 0.55})`;
+          icon.classList.toggle("ready", drag >= THRESHOLD);
+        } else {
+          currentX = 0;
+          row.style.transform = "translateX(0px)";
+          icon.style.opacity = "0";
+          icon.classList.remove("ready");
+        }
+      }, { passive: true });
+
+      row.addEventListener("touchend", () => {
+        row.style.transition = "transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)";
+        row.style.transform = "translateX(0px)";
+        icon.style.opacity = "0";
+        icon.style.transform = "translateY(-50%) scale(0.5)";
+        icon.classList.remove("ready");
+
+        if (isHorizontal && Math.abs(currentX) >= THRESHOLD) {
+          if (navigator.vibrate) try { navigator.vibrate(18); } catch {}
+          onTriggerReply();
+        }
+        currentX = 0;
+        isHorizontal = null;
+      }, { passive: true });
+    }
+
+    // ساعة القصة: كل 30 ثانية حقيقية = 1 دقيقة في القصة
+    let storyClockInterval = null;
+    function advanceStoryTimeByOneMinute(st) {
+      let day = Math.max(1, Number(st?.day || 1));
+      const raw = String(st?.time || "08:00 صباحاً").trim();
+      const m = raw.match(/(\d{1,2}):(\d{2})/);
+      let h = m ? Number(m[1]) : 8;
+      let min = m ? Number(m[2]) : 0;
+      let isPM = /(مساء|م$|pm)/i.test(raw);
+      if (h === 12 && !isPM) h = 0;
+      else if (isPM && h < 12) h += 12;
+
+      min += 1;
+      if (min >= 60) {
+        min = 0;
+        h += 1;
+        if (h >= 24) {
+          h = 0;
+          day += 1;
+        }
+      }
+      const nextIsPM = h >= 12;
+      const displayH = (h % 12) === 0 ? 12 : (h % 12);
+      const hh = String(displayH).padStart(2, "0");
+      const mm = String(min).padStart(2, "0");
+      return { day, time: `${hh}:${mm} ${nextIsPM ? "مساءً" : "صباحاً"}` };
+    }
+
+    function startStoryClockTimer() {
+      stopStoryClockTimer();
+      storyClockInterval = setInterval(() => {
+        if (!currentBot || !document.getElementById("chatView").classList.contains("active")) return;
+        if (!currentBotDb) currentBotDb = { storyTime: { day: 1, time: "08:00 صباحاً" } };
+        currentBotDb.storyTime = advanceStoryTimeByOneMinute(currentBotDb.storyTime);
+        updateStoryTimeBadgeUI(currentBotDb.storyTime);
+      }, 30000);
+    }
+
+    function stopStoryClockTimer() {
+      if (storyClockInterval) {
+        clearInterval(storyClockInterval);
+        storyClockInterval = null;
+      }
+    }
+
+    // إظهار/إخفاء شريط المساعدة من قائمة أدوات المحادثة (⋮)
+    document.getElementById("toggleHelperBarToolBtn").onclick = () => {
+      prefs.formatBar = !prefs.formatBar;
+      savePrefs();
+      applyPreferences();
+      document.getElementById("chatToolsSheet").classList.remove("open");
+    };
+
+    // إخفاء زر النزول لآخر المحادثة في المجموعة تلقائياً عند الوصول للأسفل، ورفع الأزرار عند فتح شريط الرد
+    function updateGroupScrollBottomFabVisibility() {
+      const box = document.getElementById("groupChatContainer");
+      const fab = document.getElementById("groupScrollBottomFab");
+      if (!box || !fab) return;
+      const distFromBottom = box.scrollHeight - box.scrollTop - box.clientHeight;
+      fab.classList.toggle("fab-hidden", distFromBottom < 95);
+    }
+
+    function updateGroupFabStackPosition() {
+      const stack = document.querySelector(".group-fab-stack");
+      if (!stack) return;
+      const replyOpen = document.getElementById("groupReplyPreviewBar").classList.contains("open");
+      const mentionOpen = document.getElementById("groupMentionBar").classList.contains("open");
+      stack.classList.toggle("lifted", replyOpen || mentionOpen);
+    }
+
+    document.getElementById("groupChatContainer").addEventListener("scroll", updateGroupScrollBottomFabVisibility, { passive: true });
 
     // ==================== بدء التشغيل ====================
     applyPreferences();
