@@ -89,6 +89,301 @@
     }
     .toast-item strong { display: block; color: #a5b4fc; margin-bottom: 2px; }
 
+
+    /* ==================== زر إنشاء صورة المتموج المتوهج ==================== */
+    .img-gen-wave-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: none;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #0d1322;
+      z-index: 1;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(139, 92, 246, 0.45);
+      animation: imgBtnPulseGlow 5s ease-in-out infinite;
+      transition: transform 0.16s ease;
+    }
+    .img-gen-wave-btn::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      z-index: -2;
+      background: linear-gradient(115deg, #8b5cf6, #38bdf8, #a855f7, #f97316, #ef4444, #38bdf8, #8b5cf6);
+      background-size: 320% 320%;
+      animation: imgWaveBorder 5.5s ease-in-out infinite;
+    }
+    .img-gen-wave-btn::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      background: linear-gradient(135deg, rgba(16, 22, 38, 0.96), rgba(20, 28, 48, 0.94));
+      border-radius: 999px;
+      z-index: -1;
+    }
+    .img-gen-wave-btn:active { transform: scale(0.95); }
+    .img-gen-wave-icon {
+      width: 15px;
+      height: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    @keyframes imgWaveBorder {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes imgBtnPulseGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(139, 92, 246, 0.55), 0 0 22px rgba(56, 189, 248, 0.35); }
+      50% { box-shadow: 0 0 14px rgba(249, 115, 22, 0.6), 0 0 24px rgba(239, 68, 68, 0.42); }
+    }
+
+    /* ==================== تأثير الضباب والنجوم (تيليجرام Spoiler) ==================== */
+    .spoiler-img-card {
+      position: relative;
+      width: min(235px, 64vw);
+      min-height: 215px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: radial-gradient(circle at 28% 26%, #1e1b4b 0%, #0f172a 60%, #090d16 100%);
+      border: 1px solid rgba(165, 180, 252, 0.36);
+      cursor: pointer;
+      user-select: none;
+    }
+    .spoiler-img-card img.spoiler-actual-img {
+      width: 100%;
+      height: auto;
+      min-height: 215px;
+      max-height: 320px;
+      object-fit: cover;
+      display: block;
+      transition: filter 0.35s ease, transform 0.35s ease;
+    }
+    .spoiler-img-card.blurred img.spoiler-actual-img {
+      filter: blur(28px) brightness(0.42) saturate(1.4);
+      transform: scale(1.14);
+    }
+    .spoiler-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      gap: 8px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, rgba(9, 13, 22, 0.84) 100%);
+      backdrop-filter: blur(14px);
+      z-index: 2;
+      transition: opacity 0.28s ease;
+    }
+    .spoiler-img-card.revealed .spoiler-overlay {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .spoiler-stars-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 14% 22%, #ffffff, transparent),
+        radial-gradient(2.5px 2.5px at 78% 16%, #fde68a, transparent),
+        radial-gradient(2px 2px at 40% 66%, #93c5fd, transparent),
+        radial-gradient(2.5px 2.5px at 85% 74%, #ffffff, transparent),
+        radial-gradient(1.8px 1.8px at 24% 82%, #c4b5fd, transparent),
+        radial-gradient(2px 2px at 62% 36%, #ffffff, transparent),
+        radial-gradient(2px 2px at 12% 54%, #fde68a, transparent),
+        radial-gradient(1.8px 1.8px at 52% 14%, #a5f3fc, transparent),
+        radial-gradient(2px 2px at 72% 54%, #f9a8d4, transparent);
+      animation: spoilerTwinkle 2.1s ease-in-out infinite alternate;
+    }
+    @keyframes spoilerTwinkle {
+      0% { opacity: 0.45; transform: scale(1) translateY(0px); }
+      100% { opacity: 1; transform: scale(1.06) translateY(-2px); }
+    }
+    .spoiler-badge-pill {
+      position: relative;
+      z-index: 3;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+    .spoiler-sub-text {
+      position: relative;
+      z-index: 3;
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .img-action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    /* ==================== استوديو إنشاء الصور الاحترافي ==================== */
+    .studio-points-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(56, 189, 248, 0.12), rgba(249, 115, 22, 0.14));
+      border: 1px solid rgba(165, 180, 252, 0.34);
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .studio-points-col { display: flex; flex-direction: column; gap: 2px; }
+    .studio-points-bar strong { color: #fde68a; font-size: 14px; }
+    .studio-cost-pill {
+      background: rgba(249, 115, 22, 0.18);
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      color: #fdba74;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+    .studio-mode-banner {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      padding: 8px 11px;
+      border-radius: 11px;
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+    .studio-mode-banner.show { display: flex; }
+    .studio-model-note {
+      font-size: 11px;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 7px 10px;
+      border-radius: 10px;
+      display: none;
+    }
+    .studio-model-note.show { display: block; }
+    .studio-ref-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+    .studio-ref-box img {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      object-fit: cover;
+      object-position: top center;
+      border: 1.5px solid var(--accent);
+      background: #1e293b;
+      flex-shrink: 0;
+    }
+    .lora-results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      max-height: 195px;
+      overflow-y: auto;
+      padding: 3px;
+    }
+    .lora-item-card {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 6px;
+      cursor: pointer;
+      min-width: 0;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .lora-item-card:hover { border-color: var(--accent); background: rgba(99, 102, 241, 0.12); }
+    .lora-item-card img {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #1e293b;
+    }
+    .lora-item-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+    .lora-item-meta strong {
+      font-size: 11px;
+      color: #f3f4f6;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lora-item-meta span {
+      font-size: 9.5px;
+      color: var(--text-action);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .selected-loras-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .selected-lora-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.42);
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 11.5px;
+    }
+    .studio-slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: #e5e7eb;
+    }
+    .studio-slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .studio-slider-header span:last-child { color: #a5b4fc; font-weight: 700; }
+    .studio-slider-row input[type="range"] {
+      width: 100%;
+      min-height: auto;
+      padding: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
     /* ==================== 1. بوابة المصادقة ==================== */
     #authView {
       justify-content: center;
@@ -712,7 +1007,7 @@
         <button class="menu-btn" id="openDrawerHomeBtn" title="القائمة">☰</button>
         <div class="brand">
           <span>Yollo RP</span>
-          <span class="brand-badge">v3.3.3</span>
+          <span class="brand-badge">v3.4.0</span>
         </div>
       </div>
       <div class="search-box">
@@ -770,6 +1065,10 @@
         </div>
       </div>
       <div class="header-controls">
+        <button type="button" class="img-gen-wave-btn" id="openPrivateImageStudioBtn" title="إنشاء صورة بالذكاء الاصطناعي">
+          <span class="img-gen-wave-icon">🖼️</span>
+          <span>إنشاء صورة</span>
+        </button>
         <button class="chat-more-btn" id="openChatToolsBtn" title="أدوات المحادثة">⋮</button>
       </div>
     </header>
@@ -810,8 +1109,8 @@
       <div class="chat-header-right">
         <button class="back-btn" id="groupBackBtn" title="العودة">→</button>
         <div class="bot-profile">
-          <img class="header-avatar" id="groupHeaderAvatar" referrerpolicy="no-referrer" src="https://d.top4top.io/p_39776f6w21.jpg" alt="" />
-          <div class="bot-info">
+          <img class="header-avatar" id="groupHeaderAvatar" title="اضغط لعرض الصورة كاملة" style="cursor:pointer;" referrerpolicy="no-referrer" src="https://d.top4top.io/p_39776f6w21.jpg" alt="" />
+          <div class="bot-info" id="groupHeaderInfoTrigger" title="اضغط لعرض معلومات المجموعة" style="cursor:pointer;">
             <h1 id="groupHeaderName">مجموعة</h1>
             <div class="status-line">
               <span id="groupHeaderMeta" style="color:#a5b4fc;">---</span>
@@ -833,6 +1132,12 @@
         <span class="fab-badge" id="groupMentionsBadge">0</span>
       </button>
       <button type="button" class="group-fab-btn" id="groupScrollBottomFab" title="النزول لآخر المحادثة">⬇️</button>
+    </div>
+
+    <!-- شريط الرد على رسالة في المجموعة (سحب لليسار أو زر رد) -->
+    <div class="reply-preview-bar" id="groupReplyPreviewBar">
+      <div class="reply-preview-text" id="groupReplyPreviewText"></div>
+      <button type="button" class="close-drawer-btn" id="cancelGroupReplyBtn" style="width:26px; height:26px; font-size:12px;">✕</button>
     </div>
 
     <!-- شريط المنشن @ (البوتات والأعضاء) بالصور الدائرية فوق حقل الكتابة -->
@@ -881,19 +1186,20 @@
       </div>
 
       <div class="settings-group">
-        <div class="settings-group-title">✨ إنشاء مجموعة جديدة (حد أقصى 3 شخصيات)</div>
+        <div class="settings-group-title">✨ إنشاء مجموعة جديدة (حد أقصى 10 شخصيات)</div>
         <div style="display:flex; align-items:center; gap:10px;">
           <img id="newGroupAvatarPreview" src="https://d.top4top.io/p_39776f6w21.jpg" style="width:48px; height:48px; border-radius:50%; object-fit:cover; border:2px solid var(--accent); flex-shrink:0;" />
           <div style="flex:1; display:flex; flex-direction:column; gap:6px;">
             <input type="text" id="newGroupNameInput" placeholder="اسم المجموعة..." />
+            <input type="text" id="newGroupUsernameInput" dir="ltr" placeholder="يوزر المجموعة الفريد (مثال: fantasy_club)" />
             <div style="display:flex; gap:6px; align-items:center;">
               <label class="mini-tool-btn" style="cursor:pointer; text-align:center; flex:1;">
                 📷 صورة المجموعة
                 <input type="file" id="newGroupAvatarFileInput" accept="image/*" hidden />
               </label>
               <select id="newGroupPrivacySelect" style="width:auto; min-height:28px; padding:2px 8px; font-size:11.5px;">
-                <option value="public">🌐 عامة</option>
-                <option value="private">🔒 خاصة</option>
+                <option value="public">🌐 عامة (قابلة للبحث)</option>
+                <option value="private">🔒 خاصة (برابط فقط)</option>
               </select>
             </div>
           </div>
@@ -920,8 +1226,9 @@
 
       <!-- إعدادات المجموعة للمدير -->
       <div class="settings-group" id="groupAdminSettingsSection" style="display:none;">
-        <div class="settings-group-title">🛠️ تعديل اسم وصورة وخصوصية المجموعة</div>
+        <div class="settings-group-title">🛠️ تعديل اسم ويوزر وصورة وخصوصية المجموعة</div>
         <input type="text" id="editGroupNameInput" placeholder="اسم المجموعة..." />
+        <input type="text" id="editGroupUsernameInput" dir="ltr" placeholder="يوزر المجموعة (مثال: fantasy_club)" />
         <div style="display:flex; gap:8px; align-items:center;">
           <label class="mini-tool-btn" style="cursor:pointer;">
             📷 تغيير صورة المجموعة
@@ -935,9 +1242,10 @@
         </div>
       </div>
 
-      <!-- رابط الدعوة العادي -->
+      <!-- رابط الدعوة -->
       <div class="settings-group" id="groupInviteLinkSection">
-        <div class="settings-group-title">🔗 رابط الدعوة للمجموعة</div>
+        <div class="settings-group-title" id="groupInviteLinkTitle">🔗 رابط الدعوة للمجموعة</div>
+        <p id="groupInviteLinkDesc" style="font-size:11px; color:var(--text-action);"></p>
         <div style="display:flex; gap:6px;">
           <input type="text" id="groupInviteLinkInput" dir="ltr" readonly style="font-size:11.5px;" />
           <button class="icon-btn" style="background:var(--accent); border-color:var(--accent);" id="copyGroupInviteLinkBtn">نسخ 🔗</button>
@@ -946,8 +1254,8 @@
 
       <!-- رابط الدعوة المخصص للمطرودين (يظهر للمدير والمشرفين) -->
       <div class="settings-group" id="groupKickedInviteSection" style="display:none; border-color:rgba(245,158,11,0.4);">
-        <div class="settings-group-title" style="color:#fde68a;">🛡️ رابط دعوة مخصص للمطرودين (للمدير والمشرفين)</div>
-        <p style="font-size:11px; color:var(--text-action);">العضو المطرود لا يمكنه العودة عبر الرابط العادي، فقط عبر هذا الرابط المخصص:</p>
+        <div class="settings-group-title" id="groupKickedInviteTitle" style="color:#fde68a;">🛡️ رابط دعوة مخصص للمطرودين (للمدير والمشرفين)</div>
+        <p id="groupKickedInviteDesc" style="font-size:11px; color:var(--text-action);">رابط معقد يتجدد تلقائياً بعد كل 5 أشخاص مطرودين ينضمون عبره:</p>
         <div style="display:flex; gap:6px;">
           <input type="text" id="groupKickedInviteLinkInput" dir="ltr" readonly style="font-size:11.5px;" />
           <button class="icon-btn" style="background:#d97706; border-color:#d97706;" id="copyKickedInviteLinkBtn">نسخ 🔑</button>
@@ -965,7 +1273,7 @@
 
       <!-- البوتات في المجموعة -->
       <div class="settings-group">
-        <div class="settings-group-title">🤖 الشخصيات في المجموعة (حد أقصى 3 — بدون تكرار)</div>
+        <div class="settings-group-title">🤖 الشخصيات في المجموعة (حد أقصى 10 — بدون تكرار)</div>
         <div id="groupManageBotsList" style="display:flex; flex-direction:column; gap:6px;"></div>
         <div id="groupAddBotRow" style="display:flex; gap:6px; margin-top:4px;">
           <select id="groupAddBotSelect"></select>
@@ -1013,6 +1321,40 @@
       <div style="display:flex; gap:8px; margin-top:4px;">
         <button type="button" class="primary-cta" id="saveMemberRestrictionsBtn">💾 حفظ القيود</button>
         <button type="button" class="secondary-cta" id="unrestrictMemberAllBtn" style="color:#6ee7b7; border-color:rgba(16,185,129,0.4);">🔓 فك التقييد بالكامل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة عرض صورة المجموعة كاملة ==================== -->
+  <div class="modal-backdrop" id="groupAvatarLightboxModal" style="z-index:70;">
+    <div class="modal" style="max-width:420px; align-items:center; text-align:center; background:rgba(11,16,27,0.96);">
+      <div style="width:100%; display:flex; justify-content:space-between; align-items:center;">
+        <h2 id="groupAvatarLightboxTitle">🖼️ صورة المجموعة</h2>
+        <button class="close-drawer-btn" id="closeGroupAvatarLightboxBtn">✕</button>
+      </div>
+      <img id="groupAvatarLightboxImg" referrerpolicy="no-referrer" src="" alt="Group Avatar" style="width:100%; max-height:65dvh; object-fit:contain; border-radius:16px; border:2px solid var(--accent);" />
+    </div>
+  </div>
+
+  <!-- ==================== نافذة معلومات المجموعة (عند الضغط على اسم المجموعة) ==================== -->
+  <div class="modal-backdrop" id="groupInfoModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>ℹ️ معلومات المجموعة</h2>
+        <button class="close-drawer-btn" id="closeGroupInfoModalBtn">✕</button>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; padding:6px 0;">
+        <img id="groupInfoAvatar" referrerpolicy="no-referrer" src="" style="width:82px; height:82px; border-radius:50%; object-fit:cover; border:2.5px solid var(--accent); cursor:pointer;" title="اضغط لعرض الصورة كاملة" />
+        <h3 id="groupInfoName" style="font-size:17px; color:#fff;">---</h3>
+        <div id="groupInfoTypeBadge" style="font-size:12px; color:#a5b4fc; font-weight:700;">---</div>
+        <div id="groupInfoUsernameBox" style="font-size:12.5px; color:#fde68a; direction:ltr; background:rgba(255,255,255,0.04); border:1px solid var(--border-color); padding:4px 12px; border-radius:999px;">---</div>
+      </div>
+      <div class="settings-group">
+        <div class="settings-group-title" id="groupInfoBotsTitle">🤖 البوتات الموجودة في المجموعة</div>
+        <div id="groupInfoBotsList" style="display:flex; flex-direction:column; gap:7px; max-height:220px; overflow-y:auto;"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="icon-btn" id="closeGroupInfoBottomBtn">إغلاق</button>
       </div>
     </div>
   </div>
@@ -1338,6 +1680,152 @@
     </div>
   </div>
 
+
+  <!-- ==================== نافذة استوديو إنشاء الصور الاحترافي ==================== -->
+  <div class="modal-backdrop bottom-sheet" id="imageStudioModal">
+    <div class="modal" style="max-height: 92dvh;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 id="imageStudioTitle">🎨 استوديو إنشاء الصور</h2>
+        <button type="button" class="close-drawer-btn" id="closeImageStudioBtn">✕</button>
+      </div>
+
+      <!-- شريط النقاط اليومية وحاسبة التكلفة -->
+      <div class="studio-points-bar">
+        <div class="studio-points-col">
+          <span style="color:#cbd5e1; font-size:11px;">⚡ رصيدك اليومي (يتجدد كل 24 ساعة)</span>
+          <strong id="studioUserPointsLabel">11,000 نقطة</strong>
+        </div>
+        <div class="studio-cost-pill" id="studioCostLabel">التكلفة: 1,200 نقطة</div>
+      </div>
+
+      <!-- بانر وضع المجموعة -->
+      <div class="studio-mode-banner" id="studioGroupModeBanner">
+        <span>🔒</span>
+        <span id="studioGroupModeText">وضع المجموعة: ستظهر الصورة مشوشة بالنجوم ومرئية لك وللقائد والمشرفين فقط.</span>
+      </div>
+
+      <!-- اختيار النموذج -->
+      <div class="settings-group">
+        <div class="settings-group-title">🤖 النموذج الأساسي (Model)</div>
+        <select id="studioModelSelect">
+          <option value="2050048243034896798">⚡ Tsubaki.3 Flash (سريع — مرجعية + إعدادات أساسية)</option>
+          <option value="1982880136609467518">🌸 Tsubaki.2 (عالي الجودة — مرجعية + LoRA)</option>
+          <option value="186155873742484240">🔥 Haruka v2 (تحكم كامل: برومبت سلبي + معايير + LoRA)</option>
+        </select>
+        <div class="studio-model-note" id="studioModelRestrictionNote">
+          ℹ️ هذا النموذج يعمل بإعدادات تلقائية ذكية؛ تعديل البرومبت السلبي والمعايير المتقدمة متاح في نموذج <strong>Haruka v2</strong>.
+        </div>
+      </div>
+
+      <!-- الصورة المرجعية (صورة واحدة) -->
+      <div class="settings-group" id="studioRefSection">
+        <div class="settings-group-title">🖼️ الصورة المرجعية (صورة واحدة)</div>
+        <div class="studio-ref-box">
+          <img id="studioRefPreviewImg" referrerpolicy="no-referrer" src="https://d.top4top.io/p_39776f6w21.jpg" alt="Ref" />
+          <div style="flex:1; display:flex; flex-direction:column; gap:6px; min-width:0;">
+            <div id="studioRefStatusText" style="font-size:11.5px; color:#cbd5e1;">لم يتم اختيار صورة مرجعية (اختياري)</div>
+            <div style="display:flex; flex-wrap:wrap; gap:5px;">
+              <label class="mini-tool-btn accent-tool" style="cursor:pointer;">
+                📤 رفع صورة
+                <input type="file" id="studioRefFileInput" accept="image/*" hidden />
+              </label>
+              <button type="button" class="mini-tool-btn" id="studioUseBotAvatarBtn">🤖 صورة البوت</button>
+              <button type="button" class="mini-tool-btn" id="studioClearRefBtn" style="color:#fca5a5;">✕ إزالة</button>
+            </div>
+          </div>
+        </div>
+        <div class="studio-slider-row" id="studioRefStrengthWrap" style="display:none; margin-top:4px;">
+          <div class="studio-slider-header">
+            <span>قوة الصورة المرجعية (Strength)</span>
+            <span id="studioRefStrengthVal">0.65</span>
+          </div>
+          <input type="range" id="studioRefStrengthInput" min="0.1" max="1.0" step="0.05" value="0.65" />
+        </div>
+      </div>
+
+      <!-- البرومبت الإيجابي -->
+      <div class="settings-group">
+        <div class="settings-group-title">✨ الوصف الإيجابي (Positive Prompt)</div>
+        <textarea id="studioPositivePrompt" rows="3" placeholder="اكتب وصف الصورة بالتفصيل (بالعربية أو الإنجليزية)... مثال: anime girl, cinematic lighting, masterpiece"></textarea>
+      </div>
+
+      <!-- البرومبت السلبي (يفتح مع Haruka v2) -->
+      <div class="settings-group" id="studioNegativeSection">
+        <div class="settings-group-title">🚫 البرومبت السلبي (Negative Prompt)</div>
+        <textarea id="studioNegativePrompt" rows="2" placeholder="ما لا تريد ظهوره في الصورة...">lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry</textarea>
+      </div>
+
+      <!-- بحث واختيار الـ LoRAs من PixAI -->
+      <div class="settings-group" id="studioLoraSection">
+        <div class="settings-group-title">🧩 إضافات LoRA (بحث مباشر من PixAI)</div>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="studioLoraSearchInput" placeholder="ابحث عن شخصية أو ستايل (مثال: Hinata, hands)..." />
+          <button type="button" class="icon-btn" id="studioLoraSearchBtn" style="background:var(--accent); border-color:var(--accent); flex-shrink:0;">🔍 بحث</button>
+        </div>
+        <div class="selected-loras-list" id="studioSelectedLorasList"></div>
+        <div class="lora-results-grid" id="studioLoraResultsGrid"></div>
+      </div>
+
+      <!-- أبعاد الصورة -->
+      <div class="settings-group">
+        <div class="settings-group-title">📐 الأبعاد والجودة</div>
+        <select id="studioAspectSelect">
+          <option value="768x1280">عمودي بورتريه (768 × 1280)</option>
+          <option value="1024x1024">مربع عالي الدقة (1024 × 1024)</option>
+          <option value="1280x768">أفقي سينمائي (1280 × 768)</option>
+          <option value="896x1152">بطاقة أنمي (896 × 1152)</option>
+        </select>
+      </div>
+
+      <!-- المعايير المتقدمة (تفتح مع Haruka v2) -->
+      <div class="settings-group" id="studioAdvancedParamsSection">
+        <div class="settings-group-title">🎛️ المعايير المتقدمة (Haruka v2)</div>
+        <div class="studio-slider-row">
+          <div class="studio-slider-header">
+            <span>خطوات التوليد (Steps)</span>
+            <span id="studioStepsVal">28</span>
+          </div>
+          <input type="range" id="studioStepsInput" min="15" max="45" step="1" value="28" />
+        </div>
+        <div class="studio-slider-row">
+          <div class="studio-slider-header">
+            <span>قوة الالتزام بالوصف (CFG Scale)</span>
+            <span id="studioCfgVal">7.0</span>
+          </div>
+          <input type="range" id="studioCfgInput" min="1" max="15" step="0.5" value="7.0" />
+        </div>
+        <div>
+          <label>طريقة أخذ العينات (Sampler)</label>
+          <select id="studioSamplerSelect">
+            <option value="Euler a">Euler a (افتراضي للأنمي)</option>
+            <option value="DPM++ 2M Karras">DPM++ 2M Karras</option>
+            <option value="DPM++ 2M SDE Karras">DPM++ 2M SDE Karras</option>
+            <option value="Euler">Euler</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="primary-cta" id="studioGenerateBtn" style="background: linear-gradient(135deg, #8b5cf6, #38bdf8, #f97316);">
+        ✨ إنشاء الصورة الآن
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة تكبير ومعاينة الصور المولدة ==================== -->
+  <div class="modal-backdrop" id="generatedImageLightbox" style="z-index:85;">
+    <div class="modal" style="max-width:520px; align-items:center; text-align:center; background:rgba(11,16,27,0.97);">
+      <div style="width:100%; display:flex; justify-content:space-between; align-items:center;">
+        <h2 id="genLightboxTitle">🖼️ عرض الصورة</h2>
+        <button type="button" class="close-drawer-btn" id="closeGenLightboxBtn">✕</button>
+      </div>
+      <img id="genLightboxImg" referrerpolicy="no-referrer" src="" alt="Generated" style="width:100%; max-height:66dvh; object-fit:contain; border-radius:14px; border:1.5px solid var(--border-strong); background:#070a10;" />
+      <div style="display:flex; flex-wrap:wrap; gap:8px; width:100%; justify-content:center;">
+        <button type="button" class="mini-tool-btn accent-tool" id="genLightboxDownloadBtn" style="padding:7px 14px;">⬇️ تنزيل الصورة</button>
+        <button type="button" class="mini-tool-btn" id="genLightboxCopyBtn" style="padding:7px 14px;">📋 نسخ الصورة</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const API_BASE_URL = "https://hin-18-1.onrender.com";
     const FALLBACK_AVATAR = "https://d.top4top.io/p_39776f6w21.jpg";
@@ -1375,6 +1863,9 @@
 
     let cachedJoinedGroups = [];
     let cachedMyCreatedGroups = [];
+    let publicGroupSearchResults = [];
+    let publicGroupSearchTimer = null;
+    let pendingGroupReplyTarget = null;
     let newGroupCustomAvatarBase64 = "";
     let editGroupCustomAvatarBase64 = "";
     let selectedNewGroupBotIds = [];
@@ -2332,6 +2823,7 @@
       newGroupCustomAvatarBase64 = "";
       selectedNewGroupBotIds = [];
       document.getElementById("newGroupNameInput").value = "";
+      document.getElementById("newGroupUsernameInput").value = "";
       document.getElementById("newGroupPrivacySelect").value = "public";
       document.getElementById("newGroupAvatarPreview").src = FALLBACK_AVATAR;
 
@@ -2350,8 +2842,8 @@
             selectedNewGroupBotIds.splice(idx, 1);
             item.classList.remove("selected");
           } else {
-            if (selectedNewGroupBotIds.length >= 3) {
-              return showToast("تنبيه", "الحد الأقصى هو 3 شخصيات في المجموعة.");
+            if (selectedNewGroupBotIds.length >= 10) {
+              return showToast("تنبيه", "الحد الأقصى هو 10 شخصيات في المجموعة.");
             }
             selectedNewGroupBotIds.push(bot.id);
             item.classList.add("selected");
@@ -2404,8 +2896,12 @@
 
     document.getElementById("createGroupBtn").onclick = async () => {
       const name = document.getElementById("newGroupNameInput").value.trim();
+      const username = document.getElementById("newGroupUsernameInput").value.trim().toLowerCase().replace(/^@+/, "");
       const isPublic = document.getElementById("newGroupPrivacySelect").value === "public";
-      if (!name || !selectedNewGroupBotIds.length) return alert("أدخل اسم المجموعة واختر من 1 إلى 3 شخصيات.");
+      if (!name || !selectedNewGroupBotIds.length) return alert("أدخل اسم المجموعة واختر من 1 إلى 10 شخصيات.");
+      if (!username || !/^[a-z0-9_]{3,28}$/.test(username)) {
+        return alert("أدخل يوزر للمجموعة بالإنجليزية (3 إلى 28 حرفاً، أرقام أو _ بدون مسافات).");
+      }
 
       const btn = document.getElementById("createGroupBtn");
       btn.disabled = true; btn.textContent = "⏳ جاري الإنشاء...";
@@ -2415,6 +2911,7 @@
           headers: getAuthHeaders(),
           body: JSON.stringify({
             name,
+            username,
             isPublic,
             botKeys: selectedNewGroupBotIds,
             avatarUrl: newGroupCustomAvatarBase64 || ""
@@ -2489,7 +2986,7 @@
     }
 
     function computeGroupMessagesSignature(list) {
-      return (list || []).map(m => `${m.id}|${m.edited ? 1 : 0}|${m.content}`).join("\n§\n");
+      return (list || []).map(m => `${m.id}|${m.type || "text"}|${m.imageUrl ? 1 : 0}|${m.edited ? 1 : 0}|${m.content}`).join("\n§\n");
     }
 
     // دمج آمن ومضمون لرسائل المجموعة مع حاجز الإصدارات (rev) ومنع عودة المحذوف أو اختفاء المرسل أو ارتداد المعدل
@@ -2789,10 +3286,99 @@
       }
     }
 
+    // ==================== نظام الردود داخل المجموعة (سحب لليسار أو زر رد) ====================
+    function setGroupReplyTarget(msg) {
+      if (!msg || msg.role === "system") return;
+      pendingGroupReplyTarget = {
+        id: String(msg.id),
+        senderName: msg.senderName || "رسالة",
+        snippet: stripMoodTag(msg.content || "").slice(0, 120),
+        senderRole: msg.role === "bot" ? "bot" : "user",
+        senderUid: msg.senderUid || null,
+        botKey: msg.botKey || null
+      };
+      document.getElementById("groupReplyPreviewText").innerHTML =
+        `<strong>↩️ رد على ${escapeHtml(pendingGroupReplyTarget.senderName)}:</strong> ${escapeHtml(pendingGroupReplyTarget.snippet)}`;
+      document.getElementById("groupReplyPreviewBar").classList.add("open");
+      document.getElementById("groupMsgInput").focus();
+    }
+
+    function clearGroupReplyTarget() {
+      pendingGroupReplyTarget = null;
+      document.getElementById("groupReplyPreviewBar").classList.remove("open");
+    }
+
+    document.getElementById("cancelGroupReplyBtn").onclick = clearGroupReplyTarget;
+
+    function scrollToGroupMessageById(msgId) {
+      const el = document.getElementById(`g_${msgId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.remove("highlight-flash");
+        void el.offsetWidth;
+        el.classList.add("highlight-flash");
+        setTimeout(() => el.classList.remove("highlight-flash"), 1600);
+      }
+    }
+
+    // ==================== عرض صورة المجموعة كاملة + نافذة معلومات المجموعة ====================
+    function openGroupAvatarLightbox() {
+      if (!currentGroup) return;
+      document.getElementById("groupAvatarLightboxTitle").textContent = `🖼️ ${currentGroup.name}`;
+      document.getElementById("groupAvatarLightboxImg").src = resolveBotAvatar(currentGroup.avatarUrl);
+      document.getElementById("groupAvatarLightboxModal").classList.add("open");
+    }
+
+    document.getElementById("groupHeaderAvatar").onclick = (e) => {
+      e.stopPropagation();
+      openGroupAvatarLightbox();
+    };
+    document.getElementById("groupInfoAvatar").onclick = openGroupAvatarLightbox;
+    document.getElementById("closeGroupAvatarLightboxBtn").onclick = () => document.getElementById("groupAvatarLightboxModal").classList.remove("open");
+    document.getElementById("groupAvatarLightboxModal").onclick = (e) => {
+      if (e.target.id === "groupAvatarLightboxModal") document.getElementById("groupAvatarLightboxModal").classList.remove("open");
+    };
+
+    document.getElementById("groupHeaderInfoTrigger").onclick = () => {
+      if (!currentGroup) return;
+      const isPublic = currentGroup.isPublic !== false;
+      const isAdminOrMod = currentGroup.adminUid === currentUser?.uid || currentGroupMember?.role === "mod";
+
+      document.getElementById("groupInfoAvatar").src = resolveBotAvatar(currentGroup.avatarUrl);
+      document.getElementById("groupInfoName").textContent = currentGroup.name;
+      document.getElementById("groupInfoTypeBadge").textContent = `${isPublic ? "🌐 مجموعة عامة" : "🔒 مجموعة خاصة"} • ${(currentGroup.members || []).length} أعضاء`;
+
+      const uBox = document.getElementById("groupInfoUsernameBox");
+      if (isPublic && currentGroup.username) {
+        uBox.style.display = "inline-block";
+        uBox.textContent = `@${currentGroup.username}`;
+      } else if (!isPublic && isAdminOrMod && currentGroup.username) {
+        uBox.style.display = "inline-block";
+        uBox.textContent = `@${currentGroup.username} (مرئي للإدارة فقط)`;
+      } else {
+        uBox.style.display = "none";
+      }
+
+      document.getElementById("groupInfoBotsTitle").textContent = `🤖 البوتات الموجودة (${(currentGroup.bots || []).length})`;
+      document.getElementById("groupInfoBotsList").innerHTML = (currentGroup.bots || []).map(b => `
+        <div class="list-card" style="display:flex; align-items:center; gap:9px;">
+          <img referrerpolicy="no-referrer" src="${resolveBotAvatar(b)}" style="width:34px; height:34px; border-radius:50%; object-fit:cover; object-position:top center; flex-shrink:0;" />
+          <div style="min-width:0;">
+            <div style="font-weight:700; color:#fff; font-size:13px;">${escapeHtml(b.name)}</div>
+          </div>
+        </div>
+      `).join("") || `<p style="font-size:12px; color:var(--text-action);">لا توجد بوتات.</p>`;
+
+      document.getElementById("groupInfoModal").classList.add("open");
+    };
+    document.getElementById("closeGroupInfoModalBtn").onclick = () => document.getElementById("groupInfoModal").classList.remove("open");
+    document.getElementById("closeGroupInfoBottomBtn").onclick = () => document.getElementById("groupInfoModal").classList.remove("open");
+
     async function openGroupChatById(groupIdOrInviteCode) {
       abortActiveGroupPoll();
       currentGroupInviteCodeUsed = String(groupIdOrInviteCode || "").trim();
       editingGroupMessageId = null;
+      clearGroupReplyTarget();
       currentGroupMessagesRev = 0;
       pendingGroupMutations = 0;
       locallyDeletedMsgIds.clear();
@@ -2869,6 +3455,20 @@
         row.className = `msg-row ${m.role === "system" ? "system" : (isMe ? "user" : "bot")}`;
         row.id = `g_${m.id}`;
 
+        // السحب لجهة اليسار للرد على أي رسالة (مستخدم أو بوت) مثل الشات الفردي
+        if (m.role !== "system" && currentGroupIsMember) {
+          let touchStartX = 0;
+          row.addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+          row.addEventListener("touchend", (e) => {
+            const diff = e.changedTouches[0].clientX - touchStartX;
+            if (diff < -50) {
+              setGroupReplyTarget(m);
+              row.style.transform = "translateX(-16px)";
+              setTimeout(() => row.style.transform = "", 180);
+            }
+          }, { passive: true });
+        }
+
         const avatarSrc = m.role === "bot"
           ? resolveBotAvatar(m.senderAvatar)
           : (m.role === "user" ? resolveBotAvatar(m.senderAvatar || FALLBACK_AVATAR) : "");
@@ -2893,10 +3493,114 @@
 
         const bubble = document.createElement("div");
         bubble.className = "bubble";
-        if (m.role === "bot") {
-          bubble.innerHTML = formatRoleplayText(m.content);
+        if (m.replyTo && m.replyTo.snippet) {
+          const qBox = document.createElement("div");
+          qBox.className = "reply-quote-box";
+          qBox.innerHTML = `<strong>↩️ ${escapeHtml(m.replyTo.senderName || "رسالة")}</strong>${escapeHtml(m.replyTo.snippet)}`;
+          qBox.onclick = (ev) => { ev.stopPropagation(); scrollToGroupMessageById(m.replyTo.id); };
+          bubble.appendChild(qBox);
+        }
+        if (m.type === "image") {
+          bubble.classList.add("image-bubble");
+          const isOwnerViewer = m.creatorUid && m.creatorUid === currentUser?.uid;
+          const isLeaderViewer = currentGroup?.adminUid === currentUser?.uid;
+          const isModViewer = currentGroupMember?.role === "mod";
+          const canViewImage = Boolean(m.canView || isOwnerViewer || isLeaderViewer || isModViewer);
+          const hasRealUrl = Boolean(m.imageUrl);
+          const isRevealed = canViewImage && hasRealUrl && revealedGroupImageIds.has(String(m.id));
+
+          const card = document.createElement("div");
+          card.className = `spoiler-img-card ${isRevealed ? "revealed" : "blurred"}`;
+
+          if (canViewImage && hasRealUrl) {
+            const imgEl = document.createElement("img");
+            imgEl.className = "spoiler-actual-img";
+            imgEl.referrerPolicy = "no-referrer";
+            imgEl.src = /^https?:\/\//i.test(m.imageUrl) ? getProxiedImageUrl(m.imageUrl) : m.imageUrl;
+            imgEl.onerror = () => handleAvatarImgError(imgEl, m.imageUrl);
+            card.appendChild(imgEl);
+          }
+
+          const overlay = document.createElement("div");
+          overlay.className = "spoiler-overlay";
+          overlay.innerHTML = `
+            <div class="spoiler-stars-layer"></div>
+            <div class="spoiler-badge-pill">${canViewImage && hasRealUrl ? "✨ اضغط لكشف الصورة" : "🔒 صورة خاصة مشوشة"}</div>
+            <div class="spoiler-sub-text">${
+              canViewImage && hasRealUrl
+                ? `أنشأها ${escapeHtml(m.creatorName || "عضو")} • لديك صلاحية المشاهدة`
+                : `تم إنشاء صورة بواسطة ${escapeHtml(m.creatorName || "عضو")}<br/>مرئية لمنشئها والقائد والمشرفين فقط`
+            }</div>
+          `;
+          card.appendChild(overlay);
+
+          card.onclick = () => {
+            if (!canViewImage || !hasRealUrl) {
+              showToast("🔒 صورة خاصة", "لا يمكنك فتح هذه الصورة؛ هي مرئية فقط لمنشئها أو قائد المجموعة أو المشرفين.");
+              return;
+            }
+            if (revealedGroupImageIds.has(String(m.id))) {
+              openGeneratedImageLightbox(m.imageUrl, `صورة بواسطة ${m.creatorName || m.senderName}`);
+            } else {
+              revealedGroupImageIds.add(String(m.id));
+              card.classList.remove("blurred");
+              card.classList.add("revealed");
+              const actBar = bubble.querySelector(".img-action-bar");
+              if (actBar) actBar.style.display = "flex";
+            }
+          };
+
+          bubble.appendChild(card);
+
+          if (canViewImage && hasRealUrl) {
+            const actBar = document.createElement("div");
+            actBar.className = "img-action-bar";
+            actBar.style.display = isRevealed ? "flex" : "none";
+
+            const zoomBtn = document.createElement("button");
+            zoomBtn.type = "button";
+            zoomBtn.className = "mini-tool-btn accent-tool";
+            zoomBtn.textContent = "🔍 تكبير";
+            zoomBtn.onclick = (ev) => { ev.stopPropagation(); openGeneratedImageLightbox(m.imageUrl, `صورة بواسطة ${m.creatorName || m.senderName}`); };
+
+            const dlBtn = document.createElement("button");
+            dlBtn.type = "button";
+            dlBtn.className = "mini-tool-btn";
+            dlBtn.textContent = "⬇️ تنزيل";
+            dlBtn.onclick = (ev) => { ev.stopPropagation(); downloadGeneratedImage(m.imageUrl, `pixai_${m.id}.png`); };
+
+            const cpBtn = document.createElement("button");
+            cpBtn.type = "button";
+            cpBtn.className = "mini-tool-btn";
+            cpBtn.textContent = "📋 نسخ";
+            cpBtn.onclick = (ev) => { ev.stopPropagation(); copyGeneratedImage(m.imageUrl); };
+
+            const hideBtn = document.createElement("button");
+            hideBtn.type = "button";
+            hideBtn.className = "mini-tool-btn";
+            hideBtn.textContent = "🌫️ إخفاء";
+            hideBtn.onclick = (ev) => {
+              ev.stopPropagation();
+              revealedGroupImageIds.delete(String(m.id));
+              card.classList.remove("revealed");
+              card.classList.add("blurred");
+              actBar.style.display = "none";
+            };
+
+            actBar.appendChild(zoomBtn);
+            actBar.appendChild(dlBtn);
+            actBar.appendChild(cpBtn);
+            actBar.appendChild(hideBtn);
+            bubble.appendChild(actBar);
+          }
         } else {
-          bubble.textContent = m.content;
+          const textDiv = document.createElement("div");
+          if (m.role === "bot") {
+            textDiv.innerHTML = formatRoleplayText(m.content);
+          } else {
+            textDiv.textContent = m.content;
+          }
+          bubble.appendChild(textDiv);
         }
         if (m.edited) {
           const ed = document.createElement("div");
@@ -2906,12 +3610,20 @@
         }
         wrap.appendChild(bubble);
 
-        const canEditThis = m.role !== "system" && (isMe || canEditAny);
-        const canDeleteThis = m.role !== "system" && (isMe || canDeleteAny);
+        const isImageCreator = m.type === "image" && m.creatorUid && m.creatorUid === currentUser?.uid;
+        const canEditThis = m.role !== "system" && m.type !== "image" && (isMe || canEditAny);
+        const canDeleteThis = m.role !== "system" && (isMe || isImageCreator || canDeleteAny);
 
-        if (canEditThis || canDeleteThis) {
+        if (m.role !== "system" && currentGroupIsMember) {
           const tools = document.createElement("div");
           tools.className = "msg-tools";
+
+          const replyBtn = document.createElement("button");
+          replyBtn.type = "button";
+          replyBtn.className = "mini-tool-btn";
+          replyBtn.textContent = "↩️ رد";
+          replyBtn.onclick = () => setGroupReplyTarget(m);
+          tools.appendChild(replyBtn);
 
           if (canEditThis) {
             const editBtn = document.createElement("button");
@@ -3192,8 +3904,25 @@
       if (!text) return;
       document.getElementById("groupMentionBar").classList.remove("open");
 
+      // التقاط أمر إنشاء صورة للبوت عبر المنشن داخل المجموعة
+      const isImgRequestCmd = /(?:الرجاء\s+)?[إاأ]نشاء\s+صور[ةه]/i.test(text);
+      if (isImgRequestCmd) {
+        const mentionedBotForImg = (currentGroup.bots || []).find(b =>
+          hasExplicitAtMention(text, b.name) ||
+          hasExplicitAtMention(text, String(b.name || "").split(" ")[0])
+        );
+        if (mentionedBotForImg) {
+          input.value = "";
+          openImageStudio("group", mentionedBotForImg);
+          return;
+        }
+      }
+
       abortActiveGroupPoll();
       pendingGroupMutations++;
+
+      const replySnapshot = pendingGroupReplyTarget ? { ...pendingGroupReplyTarget } : undefined;
+      clearGroupReplyTarget();
 
       const clientTempId = `tmp_g_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
       const optimisticMsg = {
@@ -3204,6 +3933,7 @@
         senderName: currentUser.name,
         senderUsername: currentUser.username,
         senderAvatar: resolveBotAvatar(currentUser.avatarUrl || FALLBACK_AVATAR),
+        replyTo: replySnapshot,
         content: text,
         createdAt: new Date().toISOString()
       };
@@ -3220,7 +3950,7 @@
         const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(currentGroup.id)}/chat`, {
           method: "POST",
           headers: getAuthHeaders(),
-          body: JSON.stringify({ message: text, clientTempId })
+          body: JSON.stringify({ message: text, clientTempId, replyTo: replySnapshot })
         });
         const data = await res.json();
         if (!res.ok || !data.ok) {
@@ -3295,15 +4025,35 @@
 
       document.getElementById("groupAdminSettingsSection").style.display = isAdmin ? "flex" : "none";
       document.getElementById("editGroupNameInput").value = currentGroup.name || "";
+      document.getElementById("editGroupUsernameInput").value = currentGroup.username || "";
       document.getElementById("editGroupPrivacySelect").value = currentGroup.isPublic === false ? "private" : "public";
 
       const baseUrl = `${window.location.origin}${window.location.pathname}`;
-      document.getElementById("groupInviteLinkInput").value = `${baseUrl}?group=${encodeURIComponent(currentGroup.id)}`;
+      const isPublicGrp = currentGroup.isPublic !== false;
+      const inviteSec = document.getElementById("groupInviteLinkSection");
 
-      // رابط الدعوة المخصص للمطرودين (يظهر للمدير والمشرفين)
+      if (isPublicGrp) {
+        inviteSec.style.display = "flex";
+        document.getElementById("groupInviteLinkTitle").textContent = "🔗 رابط الدعوة المفتوح (مجموعة عامة)";
+        document.getElementById("groupInviteLinkDesc").textContent = "رابط مفتوح بدون صلاحية انتهاء — يمكن لأي عدد الانضمام عبره أو البحث عن @" + (currentGroup.username || "");
+        document.getElementById("groupInviteLinkInput").value = `${baseUrl}?group=${encodeURIComponent(currentGroup.inviteCode || currentGroup.id)}`;
+      } else if ((isAdmin || isMod) && currentGroup.inviteCode) {
+        inviteSec.style.display = "flex";
+        const remPriv = Math.max(0, 10 - Number(currentGroup.privateInviteUses || 0));
+        document.getElementById("groupInviteLinkTitle").textContent = `🔐 رابط الدعوة المعقد للمجموعة الخاصة (متبقي ${remPriv} من 10)`;
+        document.getElementById("groupInviteLinkDesc").textContent = "يتجدد الرابط تلقائياً ويُلغى القديم بعد كل 10 مستخدمين ينضمون عبره:";
+        document.getElementById("groupInviteLinkInput").value = `${baseUrl}?group=${encodeURIComponent(currentGroup.inviteCode)}`;
+      } else {
+        inviteSec.style.display = "none";
+      }
+
+      // رابط الدعوة المخصص للمطرودين (يظهر للمدير والمشرفين فقط — يتجدد كل 5 انضمامات)
       const kickedSec = document.getElementById("groupKickedInviteSection");
       if (canManageKicked && currentGroup.kickedInviteCode) {
         kickedSec.style.display = "flex";
+        const remKicked = Math.max(0, 5 - Number(currentGroup.kickedInviteUses || 0));
+        document.getElementById("groupKickedInviteTitle").textContent = `🛡️ رابط الدعوة المعقد للمطرودين (متبقي ${remKicked} من 5)`;
+        document.getElementById("groupKickedInviteDesc").textContent = "خاص بالمطرودين فقط — يتجدد تلقائياً ويُلغى القديم بعد كل 5 أشخاص ينضمون عبره:";
         document.getElementById("groupKickedInviteLinkInput").value = `${baseUrl}?group=${encodeURIComponent(currentGroup.kickedInviteCode)}`;
       } else {
         kickedSec.style.display = "none";
@@ -3429,11 +4179,13 @@
     document.getElementById("saveGroupSettingsBtn").onclick = async () => {
       if (!currentGroup) return;
       const name = document.getElementById("editGroupNameInput").value.trim();
+      const username = document.getElementById("editGroupUsernameInput").value.trim().toLowerCase().replace(/^@+/, "");
       const isPublic = document.getElementById("editGroupPrivacySelect").value === "public";
       const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(currentGroup.id)}/settings`, {
         method: "POST", headers: getAuthHeaders(),
         body: JSON.stringify({
           name,
+          ...(username ? { username } : {}),
           isPublic,
           ...(editGroupCustomAvatarBase64 ? { avatarUrl: editGroupCustomAvatarBase64 } : {})
         })
@@ -3858,14 +4610,42 @@
         createTopBtn.onclick = openGroupsModal;
         wrap.appendChild(createTopBtn);
 
-        if (!targetGroups.length) {
+        if (query && activeCategory === "groups" && publicGroupSearchResults.length > 0) {
+          const pubLbl = document.createElement("div");
+          pubLbl.style.cssText = "font-size:12px; font-weight:700; color:#a5b4fc; padding:2px 4px;";
+          pubLbl.textContent = "🌐 مجموعات عامة من البحث";
+          wrap.appendChild(pubLbl);
+          publicGroupSearchResults.forEach(g => {
+            const card = document.createElement("div");
+            card.className = "group-row-card";
+            card.innerHTML = `
+              <div class="group-row-main">
+                <img class="group-avatar-circle" referrerpolicy="no-referrer" src="${resolveBotAvatar(g.avatarUrl)}" />
+                <div style="min-width:0; flex:1;">
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <strong style="color:#fff; font-size:14.5px;">${escapeHtml(g.name)}</strong>
+                    <span style="font-size:11px; color:#fde68a; direction:ltr;">@${escapeHtml(g.username)}</span>
+                  </div>
+                  <div class="group-bots-avatars-stack">
+                    ${(g.bots || []).slice(0, 5).map(b => `<span class="mini-bot-chip"><img src="${resolveBotAvatar(b)}" />${escapeHtml(b.name)}</span>`).join("")}
+                  </div>
+                </div>
+              </div>
+              <span style="font-size:12px; color:#a5b4fc; font-weight:700;">${g.isMember ? "دخول ←" : "انضمام ←"}</span>
+            `;
+            card.onclick = () => openGroupChatById(g.id);
+            wrap.appendChild(card);
+          });
+        }
+
+        if (!targetGroups.length && !(query && activeCategory === "groups" && publicGroupSearchResults.length > 0)) {
           const empty = document.createElement("div");
           empty.className = "empty-state";
           empty.textContent = activeCategory === "my_groups"
             ? "لم تقم بإنشاء أي مجموعة بعد."
             : "لست منضماً إلى أي مجموعة أخرى حالياً.";
           wrap.appendChild(empty);
-        } else {
+        } else if (targetGroups.length) {
           targetGroups.forEach(g => {
             const card = document.createElement("div");
             card.className = "group-row-card";
@@ -3899,7 +4679,37 @@
         return mCat && mQ;
       });
 
-      if (!filtered.length) { grid.innerHTML = `<div class="empty-state">لا توجد شخصيات مطابقة هنا.</div>`; return; }
+      if (query && publicGroupSearchResults.length > 0) {
+        const pubWrap = document.createElement("div");
+        pubWrap.className = "group-card-grid";
+        pubWrap.style.marginBottom = "8px";
+        pubWrap.innerHTML = `<div style="font-size:12px; font-weight:700; color:#a5b4fc; padding:2px 4px;">🌐 مجموعات عامة مطابقة للبحث</div>`;
+        publicGroupSearchResults.forEach(g => {
+          const card = document.createElement("div");
+          card.className = "group-row-card";
+          card.innerHTML = `
+            <div class="group-row-main">
+              <img class="group-avatar-circle" referrerpolicy="no-referrer" src="${resolveBotAvatar(g.avatarUrl)}" />
+              <div style="min-width:0; flex:1;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <strong style="color:#fff; font-size:14px;">${escapeHtml(g.name)}</strong>
+                  <span style="font-size:11px; color:#fde68a; direction:ltr;">@${escapeHtml(g.username)}</span>
+                  <span class="status-pill-badge ongoing">عامة 🌐</span>
+                </div>
+                <div class="group-bots-avatars-stack">
+                  ${(g.bots || []).slice(0, 4).map(b => `<span class="mini-bot-chip"><img src="${resolveBotAvatar(b)}" />${escapeHtml(b.name)}</span>`).join("")}
+                </div>
+              </div>
+            </div>
+            <span style="font-size:12px; color:#a5b4fc; font-weight:700;">${g.isMember ? "دخول ←" : "معاينة / انضمام ←"}</span>
+          `;
+          card.onclick = () => openGroupChatById(g.id);
+          pubWrap.appendChild(card);
+        });
+        grid.appendChild(pubWrap);
+      }
+
+      if (!filtered.length && !(query && publicGroupSearchResults.length > 0)) { grid.innerHTML = `<div class="empty-state">لا توجد شخصيات أو مجموعات عامة مطابقة هنا.</div>`; return; }
 
       filtered.forEach(bot => {
         const isFav = favs.has(bot.id);
@@ -3940,7 +4750,25 @@
         }
       };
     });
-    document.getElementById("searchInput").oninput = renderBotsGrid;
+    document.getElementById("searchInput").oninput = () => {
+      const q = document.getElementById("searchInput").value.trim();
+      renderBotsGrid();
+      if (publicGroupSearchTimer) clearTimeout(publicGroupSearchTimer);
+      if (!q || !currentUser) {
+        publicGroupSearchResults = [];
+        return;
+      }
+      publicGroupSearchTimer = setTimeout(async () => {
+        try {
+          const res = await fetch(`${API_BASE_URL}/api/groups/search?q=${encodeURIComponent(q)}`, { headers: getAuthHeaders() });
+          const data = await res.json();
+          if (res.ok && data.ok) {
+            publicGroupSearchResults = data.results || [];
+            renderBotsGrid();
+          }
+        } catch {}
+      }, 240);
+    };
 
     // ==================== المحادثة الفردية وقائمة أدوات المحادثة ====================
     function updateChatToolsBtnIndicator() {
@@ -4238,8 +5066,58 @@
         bubble.classList.add("image-bubble");
         const img = document.createElement("img");
         img.className = "chat-sent-img"; img.referrerPolicy = "no-referrer";
+        img.style.cursor = "pointer";
         img.src = /^https?:\/\//i.test(msg.imageUrl) ? getProxiedImageUrl(msg.imageUrl) : msg.imageUrl;
+        img.onerror = () => handleAvatarImgError(img, msg.imageUrl);
+        img.onclick = () => openGeneratedImageLightbox(msg.imageUrl, currentBot?.name || "صورة");
         bubble.appendChild(img);
+
+        const imgTools = document.createElement("div");
+        imgTools.className = "img-action-bar";
+
+        const zBtn = document.createElement("button");
+        zBtn.type = "button";
+        zBtn.className = "mini-tool-btn accent-tool";
+        zBtn.textContent = "🔍 تكبير";
+        zBtn.onclick = () => openGeneratedImageLightbox(msg.imageUrl, currentBot?.name || "صورة");
+
+        const dBtn = document.createElement("button");
+        dBtn.type = "button";
+        dBtn.className = "mini-tool-btn";
+        dBtn.textContent = "⬇️ تنزيل";
+        dBtn.onclick = () => downloadGeneratedImage(msg.imageUrl, `yollo_img_${Date.now()}.png`);
+
+        const cBtn = document.createElement("button");
+        cBtn.type = "button";
+        cBtn.className = "mini-tool-btn";
+        cBtn.textContent = "📋 نسخ";
+        cBtn.onclick = () => copyGeneratedImage(msg.imageUrl);
+
+        imgTools.appendChild(zBtn);
+        imgTools.appendChild(dBtn);
+        imgTools.appendChild(cBtn);
+
+        if (index >= 1) {
+          const delImgBtn = document.createElement("button");
+          delImgBtn.type = "button";
+          delImgBtn.className = "mini-tool-btn";
+          delImgBtn.textContent = "🗑️ حذف";
+          delImgBtn.onclick = async () => {
+            if (!confirm("هل تريد حذف هذه الصورة؟")) return;
+            if (msg.serverId || msg.id) {
+              await fetch(`${API_BASE_URL}/api/delete-message`, {
+                method: "POST",
+                headers: getAuthHeaders(),
+                body: JSON.stringify({ messageId: msg.serverId || msg.id, botId: currentBot.botId, botKey: currentBot.id })
+              }).catch(() => {});
+            }
+            messages.splice(index, 1);
+            saveMessages();
+            renderAllMessages();
+          };
+          imgTools.appendChild(delImgBtn);
+        }
+        bubble.appendChild(imgTools);
       } else {
         const textSpan = document.createElement("div");
         if (msg.role === "bot") {
@@ -4725,6 +5603,473 @@
       const res = await fetch(`${API_BASE_URL}/api/users/search?q=${encodeURIComponent(q)}`, { headers: getAuthHeaders() });
       const data = await res.json();
       document.getElementById("userSearchResults").innerHTML = (data.results || []).map(u => `<div class="list-card"><strong>${escapeHtml(u.name)}</strong> <span style="color:#a5b4fc;">@${escapeHtml(u.username)} • ID: ${escapeHtml(u.id)}</span></div>`).join("") || "لا توجد نتائج.";
+    };
+
+
+    // ==================== استوديو إنشاء الصور + بحث PixAI LoRA + نظام النقاط + التمويه ====================
+    const IMAGE_STUDIO_MODELS = {
+      "2050048243034896798": {
+        id: "2050048243034896798",
+        name: "Tsubaki.3 Flash",
+        baseModelType: "MMDIT26B_MODEL",
+        supportsNegative: false,
+        supportsAdvancedParams: false,
+        supportsRefImage: true,
+        supportsLoras: true,
+        baseCost: 1200
+      },
+      "1982880136609467518": {
+        id: "1982880136609467518",
+        name: "Tsubaki.2",
+        baseModelType: "MMDIT26A_MODEL",
+        supportsNegative: false,
+        supportsAdvancedParams: false,
+        supportsRefImage: true,
+        supportsLoras: true,
+        baseCost: 1500
+      },
+      "186155873742484240": {
+        id: "186155873742484240",
+        name: "Haruka v2",
+        baseModelType: "SDXL_MODEL",
+        supportsNegative: true,
+        supportsAdvancedParams: true,
+        supportsRefImage: true,
+        supportsLoras: true,
+        baseCost: 1000
+      }
+    };
+
+    const revealedGroupImageIds = new Set();
+    let imageStudioState = {
+      mode: "private", // "private" | "group"
+      targetBot: null,
+      refImageUrl: "",
+      refImageBase64: "",
+      selectedLoras: [],
+      userPoints: 11000,
+      isGenerating: false
+    };
+    let activeLightboxImageUrl = "";
+
+    function openGeneratedImageLightbox(url, title = "عرض الصورة") {
+      if (!url) return;
+      activeLightboxImageUrl = url;
+      document.getElementById("genLightboxTitle").textContent = `🖼️ ${title}`;
+      const img = document.getElementById("genLightboxImg");
+      img.src = /^https?:\/\//i.test(url) ? getProxiedImageUrl(url) : url;
+      img.onerror = () => handleAvatarImgError(img, url);
+      document.getElementById("generatedImageLightbox").classList.add("open");
+    }
+
+    async function downloadGeneratedImage(url, filename = "generated_image.png") {
+      try {
+        const fetchUrl = /^https?:\/\//i.test(url) ? getProxiedImageUrl(url) : url;
+        const res = await fetch(fetchUrl);
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
+        showToast("تم التنزيل", "تم حفظ الصورة على جهازك ✅");
+      } catch {
+        window.open(url, "_blank");
+      }
+    }
+
+    async function copyGeneratedImage(url) {
+      try {
+        const fetchUrl = /^https?:\/\//i.test(url) ? getProxiedImageUrl(url) : url;
+        const res = await fetch(fetchUrl);
+        const blob = await res.blob();
+        if (navigator.clipboard && window.ClipboardItem) {
+          await navigator.clipboard.write([new ClipboardItem({ [blob.type || "image/png"]: blob })]);
+          showToast("تم النسخ", "تم نسخ الصورة إلى الحافظة 📋");
+          return;
+        }
+      } catch {}
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("تم النسخ", "تم نسخ رابط الصورة إلى الحافظة 🔗");
+      } catch {
+        alert("تعذر النسخ التلقائي على هذا المتصفح.");
+      }
+    }
+
+    document.getElementById("closeGenLightboxBtn").onclick = () => document.getElementById("generatedImageLightbox").classList.remove("open");
+    document.getElementById("generatedImageLightbox").onclick = (e) => {
+      if (e.target.id === "generatedImageLightbox") document.getElementById("generatedImageLightbox").classList.remove("open");
+    };
+    document.getElementById("genLightboxDownloadBtn").onclick = () => downloadGeneratedImage(activeLightboxImageUrl, `yollo_${Date.now()}.png`);
+    document.getElementById("genLightboxCopyBtn").onclick = () => copyGeneratedImage(activeLightboxImageUrl);
+
+    async function fetchUserImagePoints() {
+      if (!currentUser) return 11000;
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/image/points`, { headers: getAuthHeaders() });
+        const data = await res.json();
+        if (res.ok && data.ok && typeof data.points === "number") {
+          imageStudioState.userPoints = data.points;
+        }
+      } catch {}
+      document.getElementById("studioUserPointsLabel").textContent = `${imageStudioState.userPoints.toLocaleString("en-US")} نقطة`;
+      return imageStudioState.userPoints;
+    }
+
+    function calculateStudioGenerationCost() {
+      const modelId = document.getElementById("studioModelSelect").value;
+      const cfg = IMAGE_STUDIO_MODELS[modelId] || IMAGE_STUDIO_MODELS["2050048243034896798"];
+      let cost = cfg.baseCost;
+
+      const aspect = document.getElementById("studioAspectSelect").value;
+      if (aspect === "1024x1024") cost += 200;
+      if (aspect === "1280x768" || aspect === "768x1280") cost += 150;
+
+      if (imageStudioState.refImageBase64 || imageStudioState.refImageUrl) cost += 250;
+      cost += imageStudioState.selectedLoras.length * 150;
+
+      if (cfg.supportsAdvancedParams) {
+        const steps = Number(document.getElementById("studioStepsInput").value || 28);
+        if (steps > 28) cost += (steps - 28) * 25;
+      }
+
+      document.getElementById("studioCostLabel").textContent = `التكلفة: ${cost.toLocaleString("en-US")} نقطة`;
+      return cost;
+    }
+
+    function updateStudioRefPreviewUI() {
+      const img = document.getElementById("studioRefPreviewImg");
+      const status = document.getElementById("studioRefStatusText");
+      const strWrap = document.getElementById("studioRefStrengthWrap");
+      const hasRef = Boolean(imageStudioState.refImageBase64 || imageStudioState.refImageUrl);
+
+      if (imageStudioState.refImageBase64) {
+        img.src = imageStudioState.refImageBase64;
+        status.textContent = "✅ تم إرفاق صورة مرجعية من جهازك";
+      } else if (imageStudioState.refImageUrl) {
+        img.src = /^https?:\/\//i.test(imageStudioState.refImageUrl) ? getProxiedImageUrl(imageStudioState.refImageUrl) : imageStudioState.refImageUrl;
+        status.textContent = imageStudioState.mode === "group"
+          ? `🤖 تم إرفاق صورة "${imageStudioState.targetBot?.name || "البوت"}" كصورة مرجعية تلقائياً`
+          : `🤖 صورة البوت المرجعية جاهزة`;
+      } else {
+        img.src = FALLBACK_AVATAR;
+        status.textContent = "لم يتم اختيار صورة مرجعية (اختياري)";
+      }
+
+      const modelCfg = IMAGE_STUDIO_MODELS[document.getElementById("studioModelSelect").value];
+      strWrap.style.display = (hasRef && modelCfg?.supportsAdvancedParams) ? "flex" : "none";
+      calculateStudioGenerationCost();
+    }
+
+    function updateStudioUIForModel() {
+      const modelId = document.getElementById("studioModelSelect").value;
+      const cfg = IMAGE_STUDIO_MODELS[modelId] || IMAGE_STUDIO_MODELS["2050048243034896798"];
+
+      document.getElementById("studioNegativeSection").style.display = cfg.supportsNegative ? "flex" : "none";
+      document.getElementById("studioAdvancedParamsSection").style.display = cfg.supportsAdvancedParams ? "flex" : "none";
+      document.getElementById("studioModelRestrictionNote").classList.toggle("show", !cfg.supportsNegative);
+
+      // عند تغيير المعمارية نفرغ نتائج بحث LoRA القديمة حتى لا يختلط SDXL مع Tsubaki
+      document.getElementById("studioLoraResultsGrid").innerHTML = "";
+      updateStudioRefPreviewUI();
+      calculateStudioGenerationCost();
+    }
+
+    function renderSelectedStudioLoras() {
+      const box = document.getElementById("studioSelectedLorasList");
+      box.innerHTML = "";
+      imageStudioState.selectedLoras.forEach((lora, idx) => {
+        const row = document.createElement("div");
+        row.className = "selected-lora-row";
+        row.innerHTML = `
+          <div style="min-width:0; flex:1;">
+            <div style="font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(lora.title)}</div>
+            <div style="display:flex; align-items:center; gap:6px; margin-top:4px;">
+              <span style="font-size:10.5px; color:#cbd5e1;">القوة:</span>
+              <input type="range" min="0.1" max="1.5" step="0.1" value="${lora.weight}" style="flex:1; min-height:auto; padding:0; accent-color:var(--accent);" />
+              <span class="lora-w-val" style="font-size:11px; color:#fde68a; font-weight:700;">${lora.weight}</span>
+            </div>
+          </div>
+          <button type="button" class="mini-tool-btn" style="color:#fca5a5;">✕</button>
+        `;
+        const slider = row.querySelector('input[type="range"]');
+        slider.oninput = () => {
+          lora.weight = Number(slider.value);
+          row.querySelector(".lora-w-val").textContent = lora.weight.toFixed(1);
+        };
+        row.querySelector("button").onclick = () => {
+          imageStudioState.selectedLoras.splice(idx, 1);
+          renderSelectedStudioLoras();
+          calculateStudioGenerationCost();
+        };
+        box.appendChild(row);
+      });
+    }
+
+    async function searchStudioLoras() {
+      const q = document.getElementById("studioLoraSearchInput").value.trim();
+      const grid = document.getElementById("studioLoraResultsGrid");
+      if (!q) { grid.innerHTML = ""; return; }
+
+      const modelId = document.getElementById("studioModelSelect").value;
+      const cfg = IMAGE_STUDIO_MODELS[modelId] || IMAGE_STUDIO_MODELS["186155873742484240"];
+      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; font-size:12px; color:#a5b4fc; padding:12px;">⏳ جاري البحث في مكتبة PixAI (${cfg.name})...</div>`;
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/pixai/search-loras?q=${encodeURIComponent(q)}&baseModel=${encodeURIComponent(cfg.baseModelType)}`, {
+          headers: getAuthHeaders()
+        });
+        const data = await res.json();
+        const items = data.items || [];
+        if (!res.ok || !items.length) {
+          grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; font-size:12px; color:var(--text-action); padding:10px;">لا توجد إضافات LoRA مطابقة لهذا البحث.</div>`;
+          return;
+        }
+        grid.innerHTML = "";
+        items.slice(0, 24).forEach(item => {
+          const card = document.createElement("div");
+          card.className = "lora-item-card";
+          const thumbSrc = item.thumbnail ? getProxiedImageUrl(item.thumbnail) : FALLBACK_AVATAR;
+          card.innerHTML = `
+            <img referrerpolicy="no-referrer" src="${thumbSrc}" onerror="handleAvatarImgError(this, '${escapeHtml(item.thumbnail || "")}')" />
+            <div class="lora-item-meta">
+              <strong>${escapeHtml(item.title)}</strong>
+              <span>${escapeHtml(item.triggerWords || item.category || "LoRA")}</span>
+            </div>
+          `;
+          card.onclick = () => {
+            if (imageStudioState.selectedLoras.some(x => x.versionId === item.versionId)) {
+              return showToast("موجودة بالفعل", "هذه الـ LoRA مضافة بالفعل.");
+            }
+            if (imageStudioState.selectedLoras.length >= 4) {
+              return showToast("الحد الأقصى", "يمكنك إضافة حتى 4 إضافات LoRA في المرة الواحدة.");
+            }
+            imageStudioState.selectedLoras.push({
+              modelId: item.modelId,
+              versionId: item.versionId,
+              title: item.title,
+              triggerWords: item.triggerWords || "",
+              weight: 0.8
+            });
+            if (item.triggerWords && item.triggerWords.trim()) {
+              const pInput = document.getElementById("studioPositivePrompt");
+              const cur = pInput.value.trim();
+              if (!cur.includes(item.triggerWords.trim())) {
+                pInput.value = cur ? `${cur}, ${item.triggerWords.trim()}` : item.triggerWords.trim();
+              }
+            }
+            renderSelectedStudioLoras();
+            calculateStudioGenerationCost();
+            showToast("تمت الإضافة", `تمت إضافة LoRA "${item.title}" ✅`);
+          };
+          grid.appendChild(card);
+        });
+      } catch {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; font-size:12px; color:#fca5a5; padding:10px;">تعذر الاتصال بمحرك بحث PixAI حالياً.</div>`;
+      }
+    }
+
+    function openImageStudio(mode = "private", targetBot = null) {
+      const bot = targetBot || currentBot;
+      imageStudioState.mode = mode;
+      imageStudioState.targetBot = bot;
+      imageStudioState.refImageBase64 = "";
+      imageStudioState.selectedLoras = [];
+
+      if (mode === "group" && bot) {
+        imageStudioState.refImageUrl = resolveRawOriginalUrl(bot);
+        document.getElementById("imageStudioTitle").textContent = `🎨 إنشاء صورة لـ ${bot.name} (في المجموعة)`;
+        document.getElementById("studioGroupModeBanner").classList.add("show");
+        document.getElementById("studioGroupModeText").textContent =
+          `تم رفع صورة "${bot.name}" كصورة مرجعية تلقائياً. ستُرسل الصورة للمجموعة مموهة بالنجوم ومرئية لك وللقائد والمشرفين فقط.`;
+      } else {
+        imageStudioState.refImageUrl = "";
+        document.getElementById("imageStudioTitle").textContent = `🎨 استوديو إنشاء الصور (${bot?.name || "خاص"})`;
+        document.getElementById("studioGroupModeBanner").classList.remove("show");
+      }
+
+      document.getElementById("studioLoraSearchInput").value = "";
+      document.getElementById("studioLoraResultsGrid").innerHTML = "";
+      renderSelectedStudioLoras();
+      updateStudioUIForModel();
+      fetchUserImagePoints();
+      document.getElementById("imageStudioModal").classList.add("open");
+    }
+
+    document.getElementById("openPrivateImageStudioBtn").onclick = () => {
+      if (!currentBot) return;
+      openImageStudio("private", currentBot);
+    };
+    document.getElementById("closeImageStudioBtn").onclick = () => document.getElementById("imageStudioModal").classList.remove("open");
+    document.getElementById("studioModelSelect").onchange = updateStudioUIForModel;
+    document.getElementById("studioAspectSelect").onchange = calculateStudioGenerationCost;
+    document.getElementById("studioStepsInput").oninput = function() {
+      document.getElementById("studioStepsVal").textContent = this.value;
+      calculateStudioGenerationCost();
+    };
+    document.getElementById("studioCfgInput").oninput = function() {
+      document.getElementById("studioCfgVal").textContent = Number(this.value).toFixed(1);
+    };
+    document.getElementById("studioRefStrengthInput").oninput = function() {
+      document.getElementById("studioRefStrengthVal").textContent = Number(this.value).toFixed(2);
+    };
+    document.getElementById("studioLoraSearchBtn").onclick = searchStudioLoras;
+    document.getElementById("studioLoraSearchInput").onkeydown = (e) => {
+      if (e.key === "Enter") { e.preventDefault(); searchStudioLoras(); }
+    };
+
+    document.getElementById("studioRefFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const scale = Math.min(768 / img.width, 768 / img.height, 1);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          imageStudioState.refImageBase64 = canvas.toDataURL("image/jpeg", 0.86);
+          imageStudioState.refImageUrl = "";
+          updateStudioRefPreviewUI();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("studioUseBotAvatarBtn").onclick = () => {
+      const b = imageStudioState.targetBot || currentBot;
+      if (!b) return;
+      imageStudioState.refImageBase64 = "";
+      imageStudioState.refImageUrl = resolveRawOriginalUrl(b);
+      updateStudioRefPreviewUI();
+    };
+
+    document.getElementById("studioClearRefBtn").onclick = () => {
+      imageStudioState.refImageBase64 = "";
+      imageStudioState.refImageUrl = "";
+      document.getElementById("studioRefFileInput").value = "";
+      updateStudioRefPreviewUI();
+    };
+
+    document.getElementById("studioGenerateBtn").onclick = async () => {
+      if (imageStudioState.isGenerating) return;
+      const prompt = document.getElementById("studioPositivePrompt").value.trim();
+      if (!prompt) return alert("يرجى كتابة وصف الصورة (البرومبت الإيجابي) أولاً.");
+
+      const cost = calculateStudioGenerationCost();
+      if (imageStudioState.userPoints < cost) {
+        return alert(`رصيدك الحالي (${imageStudioState.userPoints} نقطة) غير كافٍ! تكلفة هذه الصورة ${cost} نقطة.`);
+      }
+
+      const modelId = document.getElementById("studioModelSelect").value;
+      const cfg = IMAGE_STUDIO_MODELS[modelId] || IMAGE_STUDIO_MODELS["2050048243034896798"];
+      const [width, height] = document.getElementById("studioAspectSelect").value.split("x").map(Number);
+
+      const payload = {
+        mode: imageStudioState.mode,
+        modelId: cfg.id,
+        modelName: cfg.name,
+        baseModelType: cfg.baseModelType,
+        prompt,
+        negativePrompt: cfg.supportsNegative ? document.getElementById("studioNegativePrompt").value.trim() : "",
+        width,
+        height,
+        steps: cfg.supportsAdvancedParams ? Number(document.getElementById("studioStepsInput").value || 28) : undefined,
+        cfgScale: cfg.supportsAdvancedParams ? Number(document.getElementById("studioCfgInput").value || 7.0) : undefined,
+        sampler: cfg.supportsAdvancedParams ? document.getElementById("studioSamplerSelect").value : undefined,
+        refStrength: cfg.supportsAdvancedParams ? Number(document.getElementById("studioRefStrengthInput").value || 0.65) : undefined,
+        refImageBase64: imageStudioState.refImageBase64 || "",
+        refImageUrl: imageStudioState.refImageUrl || "",
+        loras: imageStudioState.selectedLoras.map(l => ({
+          modelId: l.modelId,
+          versionId: l.versionId,
+          weight: l.weight,
+          title: l.title
+        })),
+        cost
+      };
+
+      if (imageStudioState.mode === "group" && currentGroup) {
+        payload.groupId = currentGroup.id;
+        payload.targetBotKey = imageStudioState.targetBot?.id || "";
+        payload.targetBotName = imageStudioState.targetBot?.name || "البوت";
+        payload.targetBotAvatar = resolveRawOriginalUrl(imageStudioState.targetBot);
+      } else if (currentBot) {
+        payload.botKey = currentBot.id;
+        payload.botId = currentBot.botId;
+      }
+
+      const btn = document.getElementById("studioGenerateBtn");
+      imageStudioState.isGenerating = true;
+      btn.disabled = true;
+      btn.textContent = "⏳ جاري إنشاء الصورة عبر PixAI...";
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/image/generate`, {
+          method: "POST",
+          headers: getAuthHeaders(),
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "تعذر إنشاء الصورة حالياً.");
+        }
+
+        if (typeof data.remainingPoints === "number") {
+          imageStudioState.userPoints = data.remainingPoints;
+          document.getElementById("studioUserPointsLabel").textContent = `${data.remainingPoints.toLocaleString("en-US")} نقطة`;
+        }
+
+        document.getElementById("imageStudioModal").classList.remove("open");
+
+        if (imageStudioState.mode === "group") {
+          showToast("تم إنشاء صورتك ✨", "سيقوم البوت بإرسال رسالة التأكيد ثم الصورة المشوشة بعد ثانيتين.");
+          // السيرفر سيبث رسالة "تم إنشاء صورتك" ثم الصورة بعد ثانيتين عبر SSE
+          setTimeout(() => {
+            if (currentGroup?.id) pollGroupLiveState(currentGroup.id, true);
+          }, 2600);
+        } else if (currentBot && data.imageUrl) {
+          // في المحادثة الخاصة: يرد البوت أولاً ثم الصورة بعد ثانيتين
+          const txtMsg = {
+            id: data.textMsgId || `bot_imgtxt_${Date.now()}`,
+            serverId: data.textMsgId || null,
+            role: "bot",
+            type: "text",
+            content: "تم إنشاء صورتك ✨"
+          };
+          messages.push(txtMsg);
+          localStorage.setItem(getStorageKey(currentBot), JSON.stringify(messages));
+          renderAllMessages();
+
+          setTimeout(() => {
+            if (!currentBot) return;
+            const imgMsg = {
+              id: data.imageMsgId || `bot_img_${Date.now()}`,
+              serverId: data.imageMsgId || null,
+              role: "bot",
+              type: "image",
+              imageUrl: data.imageUrl,
+              content: ""
+            };
+            messages.push(imgMsg);
+            localStorage.setItem(getStorageKey(currentBot), JSON.stringify(messages));
+            renderAllMessages();
+          }, 2000);
+        }
+      } catch (err) {
+        alert(err.message || "حدث خطأ أثناء إنشاء الصورة.");
+      } finally {
+        imageStudioState.isGenerating = false;
+        btn.disabled = false;
+        btn.textContent = "✨ إنشاء الصورة الآن";
+      }
     };
 
     // ==================== بدء التشغيل ====================
