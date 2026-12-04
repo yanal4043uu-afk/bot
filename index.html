@@ -1228,7 +1228,7 @@
         <button class="menu-btn" id="openDrawerHomeBtn" title="القائمة">☰</button>
         <div class="brand">
           <span>Yollo RP</span>
-          <span class="brand-badge">v3.4.0</span>
+          <span class="brand-badge">v3.4.3</span>
         </div>
       </div>
       <div class="search-box">
@@ -1968,9 +1968,9 @@
       <div class="settings-group">
         <div class="settings-group-title">🤖 النموذج الأساسي (Model)</div>
         <select id="studioModelSelect">
-          <option value="2050048243034896798">⚡ Tsubaki.3 Flash (سريع — مرجعية + إعدادات أساسية)</option>
-          <option value="1982880136609467518">🌸 Tsubaki.2 (عالي الجودة — مرجعية + LoRA)</option>
-          <option value="186155873742484240">🔥 Haruka v2 (تحكم كامل: برومبت سلبي + معايير + LoRA)</option>
+          <option value="2050048243034896798">⚡ Tsubaki.3 Flash (سريع — يدعم الصورة المرجعية)</option>
+          <option value="tsubaki_3">🌸 Tsubaki.3 (دقة عالية — يدعم الصورة المرجعية)</option>
+          <option value="186155873742484240">🔥 Haruka v2 (صور عادية: نص + سلبي + LoRA — بدون مرجعية)</option>
         </select>
         <div class="studio-model-note" id="studioModelRestrictionNote">
           ℹ️ هذا النموذج يعمل بإعدادات تلقائية ذكية؛ تعديل البرومبت السلبي والمعايير المتقدمة متاح في نموذج <strong>Haruka v2</strong>.
@@ -5640,16 +5640,68 @@
 
       if (msg.type === "image" && msg.imageUrl) {
         bubble.classList.add("image-bubble");
-        const img = document.createElement("img");
-        img.className = "chat-sent-img"; img.referrerPolicy = "no-referrer";
-        img.style.cursor = "pointer";
-        img.src = /^https?:\/\//i.test(msg.imageUrl) ? getProxiedImageUrl(msg.imageUrl) : msg.imageUrl;
-        img.onerror = () => handleAvatarImgError(img, msg.imageUrl);
-        img.onclick = () => openGeneratedImageLightbox(msg.imageUrl, currentBot?.name || "صورة");
-        bubble.appendChild(img);
+        const isSpoilerPrivateImg = Boolean(msg.isSpoiler) || String(msg.id || "").startsWith("imgpic_") || String(msg.id || "").startsWith("bot_img_");
 
         const imgTools = document.createElement("div");
         imgTools.className = "img-action-bar";
+
+        if (isSpoilerPrivateImg) {
+          const isRevealed = revealedPrivateImageIds.has(String(msgKeyId));
+          const card = document.createElement("div");
+          card.className = `spoiler-img-card ${isRevealed ? "revealed" : "blurred"}`;
+
+          const img = document.createElement("img");
+          img.className = "spoiler-actual-img";
+          img.referrerPolicy = "no-referrer";
+          img.src = /^https?:\/\//i.test(msg.imageUrl) ? getProxiedImageUrl(msg.imageUrl) : msg.imageUrl;
+          img.onerror = () => handleAvatarImgError(img, msg.imageUrl);
+          card.appendChild(img);
+
+          const overlay = document.createElement("div");
+          overlay.className = "spoiler-overlay";
+          overlay.innerHTML = `
+            <div class="spoiler-stars-layer"></div>
+            <div class="spoiler-badge-pill">✨ اضغط لكشف الصورة</div>
+            <div class="spoiler-sub-text">صورة خاصة • اضغط للمشاهدة</div>
+          `;
+          card.appendChild(overlay);
+
+          imgTools.style.display = isRevealed ? "flex" : "none";
+
+          card.onclick = () => {
+            if (revealedPrivateImageIds.has(String(msgKeyId))) {
+              openGeneratedImageLightbox(msg.imageUrl, currentBot?.name || "صورة");
+            } else {
+              revealedPrivateImageIds.add(String(msgKeyId));
+              card.classList.remove("blurred");
+              card.classList.add("revealed");
+              imgTools.style.display = "flex";
+            }
+          };
+
+          bubble.appendChild(card);
+
+          const hideBtn = document.createElement("button");
+          hideBtn.type = "button";
+          hideBtn.className = "mini-tool-btn";
+          hideBtn.textContent = "🌫️ إخفاء";
+          hideBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            revealedPrivateImageIds.delete(String(msgKeyId));
+            card.classList.remove("revealed");
+            card.classList.add("blurred");
+            imgTools.style.display = "none";
+          };
+          imgTools.appendChild(hideBtn);
+        } else {
+          const img = document.createElement("img");
+          img.className = "chat-sent-img"; img.referrerPolicy = "no-referrer";
+          img.style.cursor = "pointer";
+          img.src = /^https?:\/\//i.test(msg.imageUrl) ? getProxiedImageUrl(msg.imageUrl) : msg.imageUrl;
+          img.onerror = () => handleAvatarImgError(img, msg.imageUrl);
+          img.onclick = () => openGeneratedImageLightbox(msg.imageUrl, currentBot?.name || "صورة");
+          bubble.appendChild(img);
+        }
 
         const zBtn = document.createElement("button");
         zBtn.type = "button";
@@ -6262,10 +6314,10 @@
         supportsLoras: true,
         baseCost: 1200
       },
-      "1982880136609467518": {
-        id: "1982880136609467518",
-        name: "Tsubaki.2",
-        baseModelType: "MMDIT26A_MODEL",
+      "tsubaki_3": {
+        id: "tsubaki_3",
+        name: "Tsubaki.3",
+        baseModelType: "MMDIT26B_MODEL",
         supportsNegative: false,
         supportsAdvancedParams: false,
         supportsRefImage: true,
@@ -6278,13 +6330,14 @@
         baseModelType: "SDXL_MODEL",
         supportsNegative: true,
         supportsAdvancedParams: true,
-        supportsRefImage: true,
+        supportsRefImage: false,
         supportsLoras: true,
         baseCost: 1200
       }
     };
 
     const revealedGroupImageIds = new Set();
+    const revealedPrivateImageIds = new Set();
     let imageStudioState = {
       mode: "private", // "private" | "group"
       targetBot: null,
@@ -6424,7 +6477,7 @@
         status.textContent = "لم يتم اختيار صورة مرجعية (اختياري)";
       }
 
-      strWrap.style.display = hasRef ? "flex" : "none";
+      strWrap.style.display = "none";
       calculateStudioGenerationCost();
     }
 
@@ -6452,6 +6505,7 @@
       const modelId = document.getElementById("studioModelSelect").value;
       const cfg = IMAGE_STUDIO_MODELS[modelId] || IMAGE_STUDIO_MODELS["2050048243034896798"];
 
+      document.getElementById("studioRefSection").style.display = cfg.supportsRefImage ? "flex" : "none";
       document.getElementById("studioNegativeSection").style.display = cfg.supportsNegative ? "flex" : "none";
       document.getElementById("studioAdvancedParamsSection").style.display = cfg.supportsAdvancedParams ? "flex" : "none";
       document.getElementById("studioModelRestrictionNote").classList.toggle("show", !cfg.supportsNegative);
@@ -6671,8 +6725,8 @@
         cfgScale: cfg.supportsAdvancedParams ? Number(document.getElementById("studioCfgInput").value || 7.0) : undefined,
         sampler: cfg.supportsAdvancedParams ? document.getElementById("studioSamplerSelect").value : undefined,
         refStrength: Number(document.getElementById("studioRefStrengthInput").value || 0.65),
-        refImageBase64: imageStudioState.refImageBase64 || "",
-        refImageUrl: imageStudioState.refImageUrl || "",
+        refImageBase64: cfg.supportsRefImage ? (imageStudioState.refImageBase64 || "") : "",
+        refImageUrl: cfg.supportsRefImage ? (imageStudioState.refImageUrl || "") : "",
         loras: imageStudioState.selectedLoras.map(l => ({
           modelId: l.modelId,
           versionId: l.versionId,
@@ -6741,6 +6795,7 @@
               serverId: data.imageMsgId || null,
               role: "bot",
               type: "image",
+              isSpoiler: true,
               imageUrl: data.imageUrl,
               content: ""
             };
