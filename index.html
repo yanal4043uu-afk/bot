@@ -383,6 +383,24 @@
       accent-color: var(--accent);
       cursor: pointer;
     }
+    .studio-quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 4px;
+    }
+    .studio-tag-chip {
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(165, 180, 252, 0.3);
+      color: #e0e7ff;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .studio-tag-chip:hover { background: rgba(99, 102, 241, 0.28); }
+    .studio-tag-chip:active { transform: scale(0.95); }
 
     /* ==================== 1. بوابة المصادقة ==================== */
     #authView {
@@ -1228,7 +1246,7 @@
         <button class="menu-btn" id="openDrawerHomeBtn" title="القائمة">☰</button>
         <div class="brand">
           <span>Yollo RP</span>
-          <span class="brand-badge">v3.4.3</span>
+          <span class="brand-badge">v3.4.4</span>
         </div>
       </div>
       <div class="search-box">
@@ -2006,6 +2024,14 @@
       <div class="settings-group">
         <div class="settings-group-title">✨ الوصف الإيجابي (Positive Prompt)</div>
         <textarea id="studioPositivePrompt" rows="3" placeholder="اكتب وصف الصورة بالتفصيل (بالعربية أو الإنجليزية)... مثال: anime girl, cinematic lighting, masterpiece"></textarea>
+        <div class="studio-quick-tags" id="studioQuickPromptTags">
+          <button type="button" class="studio-tag-chip" data-tag="cinematic lighting, dramatic shadows">🎬 إضاءة سينمائية</button>
+          <button type="button" class="studio-tag-chip" data-tag="masterpiece, ultra-detailed, 4k">✨ دقة عالية 4K</button>
+          <button type="button" class="studio-tag-chip" data-tag="soft anime style, detailed eyes, glowing skin">🌸 ملامح ناعمة</button>
+          <button type="button" class="studio-tag-chip" data-tag="close-up portrait, sharp focus on face">📸 لقطة قريبة</button>
+          <button type="button" class="studio-tag-chip" data-tag="warm golden hour sunlight, soft bokeh">☀️ ضوء شمس دافئ</button>
+          <button type="button" class="studio-tag-chip" data-tag="night city lights, neon reflections">🌃 أضواء ليلية</button>
+        </div>
       </div>
 
       <!-- البرومبت السلبي (يفتح مع Haruka v2) -->
@@ -2034,6 +2060,52 @@
           <option value="1280x768">أفقي سينمائي (1280 × 768)</option>
           <option value="896x1152">بطاقة أنمي (896 × 1152)</option>
         </select>
+      </div>
+
+      <!-- إعدادات مساعدة لتحسين جودة الصورة -->
+      <div class="settings-group" id="studioHelperSettingsSection">
+        <div class="settings-group-title">🪄 إعدادات مساعدة لتحسين الصورة</div>
+        <div>
+          <label>قالب الأسلوب السريع (Style Preset)</label>
+          <select id="studioStylePresetSelect">
+            <option value="none">بدون فلتر (اعتماد وصفي فقط)</option>
+            <option value="anime_cinematic">🎬 أنمي سينمائي (إضاءة وظلال درامية)</option>
+            <option value="soft_pastel">🌸 ناعم ودافئ (ألوان باستيل وإضاءة شمس)</option>
+            <option value="dark_fantasy">🌙 فانتازيا مظلمة (تباين وإضاءة عميقة)</option>
+            <option value="vibrant_vivid">✨ ألوان زاهية وحادة (تلوين أنمي لامع)</option>
+            <option value="portrait_studio">📸 بورتريه احترافي (تركيز على الوجه وخلفية ضبابية)</option>
+            <option value="manga_sketch">🖋️ مانجا أبيض وأسود (تحبير وتظليل)</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <span>💎 تعزيز الجودة التلقائي (Masterpiece Boost)</span>
+          <button type="button" class="toggle-pill on" id="studioQualityBoostToggle">مفعّل</button>
+        </div>
+
+        <div id="studioPromptHelperWrap" style="display:flex; flex-direction:column; gap:8px; padding-top:4px; border-top:1px solid var(--border-color);">
+          <div class="setting-row">
+            <span>🧠 محرّك تحسين الوصف الذكي (Tsubaki Helper)</span>
+            <button type="button" class="toggle-pill on" id="studioPromptHelperToggle">مفعّل</button>
+          </div>
+          <div class="setting-row">
+            <span>درجة الإبداع (Creativity)</span>
+            <select id="studioPromptHelperCreativity" style="width:auto; min-height:30px; padding:3px 10px; font-size:12px;">
+              <option value="low">منخفضة (التزام حرفي)</option>
+              <option value="medium" selected>متوسطة (متوازن — موصى به)</option>
+              <option value="high">عالية (إبداعي وتفصيلي)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="padding-top:4px; border-top:1px solid var(--border-color);">
+          <label>🎲 بذرة التوليد (Seed — اختياري لتثبيت نفس النتيجة)</label>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input type="text" id="studioSeedInput" dir="ltr" inputmode="numeric" placeholder="عشوائي تلقائي (اتركه فارغاً)" style="flex:1;" />
+            <button type="button" class="mini-tool-btn accent-tool" id="studioRandomSeedBtn" title="توليد رقم بذرة عشوائي" style="padding:7px 10px;">🎲</button>
+            <button type="button" class="mini-tool-btn" id="studioClearSeedBtn" title="مسح البذرة" style="padding:7px 10px; color:#fca5a5;">✕</button>
+          </div>
+        </div>
       </div>
 
       <!-- المعايير المتقدمة (تفتح مع Haruka v2) -->
@@ -6345,6 +6417,8 @@
       refImageBase64: "",
       selectedLoras: [],
       userPoints: 11000,
+      qualityBoost: true,
+      enablePromptHelper: true,
       isGenerating: false
     };
     let activeLightboxImageUrl = "";
@@ -6506,6 +6580,8 @@
       const cfg = IMAGE_STUDIO_MODELS[modelId] || IMAGE_STUDIO_MODELS["2050048243034896798"];
 
       document.getElementById("studioRefSection").style.display = cfg.supportsRefImage ? "flex" : "none";
+      const phWrap = document.getElementById("studioPromptHelperWrap");
+      if (phWrap) phWrap.style.display = cfg.supportsRefImage ? "flex" : "none";
       document.getElementById("studioNegativeSection").style.display = cfg.supportsNegative ? "flex" : "none";
       document.getElementById("studioAdvancedParamsSection").style.display = cfg.supportsAdvancedParams ? "flex" : "none";
       document.getElementById("studioModelRestrictionNote").classList.toggle("show", !cfg.supportsNegative);
@@ -6698,6 +6774,83 @@
       updateStudioRefPreviewUI();
     };
 
+    // مستمعات الإعدادات المساعدة داخل استوديو الصور
+    document.querySelectorAll("#studioQuickPromptTags .studio-tag-chip").forEach(chip => {
+      chip.onclick = () => {
+        const tag = chip.dataset.tag || "";
+        if (!tag) return;
+        const pInput = document.getElementById("studioPositivePrompt");
+        const cur = pInput.value.trim();
+        if (!cur.toLowerCase().includes(tag.toLowerCase())) {
+          pInput.value = cur ? `${cur}, ${tag}` : tag;
+        }
+        pInput.focus();
+      };
+    });
+
+    document.getElementById("studioQualityBoostToggle").onclick = () => {
+      imageStudioState.qualityBoost = !imageStudioState.qualityBoost;
+      const btn = document.getElementById("studioQualityBoostToggle");
+      btn.classList.toggle("on", imageStudioState.qualityBoost);
+      btn.textContent = imageStudioState.qualityBoost ? "مفعّل" : "موقف";
+    };
+
+    document.getElementById("studioPromptHelperToggle").onclick = () => {
+      imageStudioState.enablePromptHelper = !imageStudioState.enablePromptHelper;
+      const btn = document.getElementById("studioPromptHelperToggle");
+      btn.classList.toggle("on", imageStudioState.enablePromptHelper);
+      btn.textContent = imageStudioState.enablePromptHelper ? "مفعّل" : "موقف";
+    };
+
+    document.getElementById("studioRandomSeedBtn").onclick = () => {
+      const randSeed = String(Math.floor(100000000000 + Math.random() * 899999999999));
+      document.getElementById("studioSeedInput").value = randSeed;
+    };
+
+    document.getElementById("studioClearSeedBtn").onclick = () => {
+      document.getElementById("studioSeedInput").value = "";
+    };
+
+    // متابعة مهمة توليد الصورة بالخلفية داخل المجموعات كنسخة احتياطية مع SSE
+    function pollGroupImageJob(jobId, groupId) {
+      if (!jobId) return;
+      let attempts = 0;
+      const timer = setInterval(async () => {
+        attempts++;
+        if (attempts > 35) {
+          clearInterval(timer);
+          return;
+        }
+        try {
+          const res = await fetch(`${API_BASE_URL}/api/image/job/${encodeURIComponent(jobId)}`, {
+            headers: getAuthHeaders()
+          });
+          if (!res.ok) {
+            if (res.status === 404) clearInterval(timer);
+            return;
+          }
+          const data = await res.json();
+          const job = data?.job;
+          if (!job) return;
+
+          if (job.status === "completed") {
+            clearInterval(timer);
+            if (typeof job.remainingPoints === "number") {
+              imageStudioState.userPoints = job.remainingPoints;
+              document.getElementById("studioUserPointsLabel").textContent = `${job.remainingPoints.toLocaleString("en-US")} نقطة`;
+            }
+            showToast("اكتملت صورتك ✨", "أرسل البوت صورتك المشوشة في المجموعة الآن.");
+            setTimeout(() => {
+              if (currentGroup?.id === groupId) pollGroupLiveState(groupId, true);
+            }, 2400);
+          } else if (job.status === "failed") {
+            clearInterval(timer);
+            showToast("تعذر إنشاء الصورة ⚠️", job.error || "لم يتم خصم أي نقاط من رصيدك.");
+          }
+        } catch {}
+      }, 3500);
+    }
+
     document.getElementById("studioGenerateBtn").onclick = async () => {
       if (imageStudioState.isGenerating) return;
       const prompt = document.getElementById("studioPositivePrompt").value.trim();
@@ -6711,6 +6864,7 @@
       const modelId = document.getElementById("studioModelSelect").value;
       const cfg = IMAGE_STUDIO_MODELS[modelId] || IMAGE_STUDIO_MODELS["2050048243034896798"];
       const [width, height] = document.getElementById("studioAspectSelect").value.split("x").map(Number);
+      const seedVal = document.getElementById("studioSeedInput").value.replace(/[^\d]/g, "").slice(0, 20);
 
       const payload = {
         mode: imageStudioState.mode,
@@ -6724,6 +6878,11 @@
         steps: cfg.supportsAdvancedParams ? Number(document.getElementById("studioStepsInput").value || 20) : undefined,
         cfgScale: cfg.supportsAdvancedParams ? Number(document.getElementById("studioCfgInput").value || 7.0) : undefined,
         sampler: cfg.supportsAdvancedParams ? document.getElementById("studioSamplerSelect").value : undefined,
+        stylePreset: document.getElementById("studioStylePresetSelect").value || "none",
+        qualityBoost: Boolean(imageStudioState.qualityBoost),
+        enablePromptHelper: Boolean(imageStudioState.enablePromptHelper),
+        promptHelperCreativity: document.getElementById("studioPromptHelperCreativity").value || "medium",
+        seed: seedVal,
         refStrength: Number(document.getElementById("studioRefStrengthInput").value || 0.65),
         refImageBase64: cfg.supportsRefImage ? (imageStudioState.refImageBase64 || "") : "",
         refImageUrl: cfg.supportsRefImage ? (imageStudioState.refImageUrl || "") : "",
@@ -6749,7 +6908,7 @@
       const btn = document.getElementById("studioGenerateBtn");
       imageStudioState.isGenerating = true;
       btn.disabled = true;
-      btn.textContent = "⏳ جاري إنشاء الصورة...";
+      btn.textContent = imageStudioState.mode === "group" ? "⏳ جاري إرسال الطلب..." : "⏳ جاري إنشاء الصورة...";
 
       try {
         const res = await fetch(`${API_BASE_URL}/api/image/generate`, {
@@ -6770,11 +6929,15 @@
         document.getElementById("imageStudioModal").classList.remove("open");
 
         if (imageStudioState.mode === "group") {
-          showToast("تم إنشاء صورتك ✨", "سيقوم البوت بإرسال رسالة التأكيد ثم الصورة المشوشة بعد ثانيتين.");
-          // السيرفر سيبث رسالة "تم إنشاء صورتك" ثم الصورة بعد ثانيتين عبر SSE
-          setTimeout(() => {
-            if (currentGroup?.id) pollGroupLiveState(currentGroup.id, true);
-          }, 2600);
+          if (data.queued && data.jobId) {
+            showToast("⏳ جاري إنشاء صورتك بالخلفية", "يمكنك متابعة الدردشة بشكل طبيعي؛ ستصلك الصورة المموهة في المجموعة فور اكتمالها ✨");
+            pollGroupImageJob(data.jobId, currentGroup?.id);
+          } else {
+            showToast("تم إنشاء صورتك ✨", "سيقوم البوت بإرسال رسالة التأكيد ثم الصورة المشوشة بعد ثانيتين.");
+            setTimeout(() => {
+              if (currentGroup?.id) pollGroupLiveState(currentGroup.id, true);
+            }, 2600);
+          }
         } else if (currentBot && data.imageUrl) {
           // في المحادثة الخاصة: يرد البوت أولاً ثم الصورة بعد ثانيتين
           const txtMsg = {
@@ -6797,6 +6960,7 @@
               type: "image",
               isSpoiler: true,
               imageUrl: data.imageUrl,
+              seed: data.seed || "",
               content: ""
             };
             messages.push(imgMsg);
