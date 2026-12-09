@@ -1015,6 +1015,106 @@
       height: 100%;
       display: block;
     }
+    /* ==================== v3.5.0: شريط التثبيت + حالة الاتصال + معرض الصور ==================== */
+    .group-pinned-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(15, 23, 42, 0.94));
+      border-bottom: 1px solid rgba(165, 180, 252, 0.28);
+      font-size: 12px;
+      color: #e0e7ff;
+      z-index: 6;
+      cursor: pointer;
+    }
+    .group-pinned-banner.show { display: flex; }
+    .group-pinned-text { min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .group-pinned-text strong { color: #fde68a; margin-left: 4px; }
+    .sse-status-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      margin-right: 5px;
+      flex-shrink: 0;
+    }
+    .sse-status-pill.reconnecting {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+    .studio-tabs-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-input);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+    .studio-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-action);
+      padding: 8px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .studio-tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      color: #fff;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      max-height: 54dvh;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .gallery-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: 13px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 3 / 3.6;
+      object-fit: cover;
+      cursor: pointer;
+      background: #0f172a;
+    }
+    .gallery-card-body {
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .gallery-card-prompt {
+      font-size: 11px;
+      color: #cbd5e1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.4;
+    }
+    .gallery-card-actions {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
     .cropper-guide-circle {
       position: absolute;
       inset: 0;
@@ -1096,6 +1196,7 @@
           <input type="password" id="loginPasswordInput" dir="ltr" placeholder="••••••••" required />
         </div>
         <button type="submit" class="primary-cta" id="loginSubmitBtn">دخول إلى المنصة</button>
+        <button type="button" class="secondary-cta" id="openForgotPasswordBtn" style="border:none; background:transparent; color:#a5b4fc; font-size:12px; padding:4px;">نسيت كلمة المرور؟ استعادة عبر البريد 🔑</button>
       </form>
 
       <form id="signupForm" style="display:none; flex-direction:column; gap:12px;">
@@ -1147,6 +1248,31 @@
         <input type="text" id="profileUsernameInput" dir="ltr" placeholder="yanal_99" />
       </div>
       <button type="button" class="primary-cta" id="completeProfileBtn">حفظ وتفعيل الحساب ✅</button>
+    </div>
+
+    <div class="auth-card" id="authResetStep" style="display:none;">
+      <div class="auth-logo-wrap">
+        <h2 style="font-size:17px; color:#fff;">🔑 استعادة كلمة المرور</h2>
+        <p style="font-size:12px; color:var(--text-action);">أدخل بريدك المسجل لاستلام رمز التحقق وتعيين كلمة مرور جديدة</p>
+      </div>
+      <div class="auth-error" id="resetErrorBox"></div>
+      <div class="auth-field">
+        <label>البريد الإلكتروني (@gmail.com)</label>
+        <input type="email" id="resetEmailInput" dir="ltr" placeholder="example@gmail.com" />
+      </div>
+      <button type="button" class="primary-cta" id="sendResetOtpBtn">إرسال رمز الاستعادة 📩</button>
+      <div id="resetVerifyFields" style="display:none; flex-direction:column; gap:10px; margin-top:4px;">
+        <div class="auth-field">
+          <label>رمز الاستعادة (6 أرقام)</label>
+          <input type="text" id="resetOtpInput" dir="ltr" maxlength="6" placeholder="123456" style="text-align:center; letter-spacing:5px; font-weight:700;" />
+        </div>
+        <div class="auth-field">
+          <label>كلمة المرور الجديدة</label>
+          <input type="password" id="resetNewPasswordInput" dir="ltr" placeholder="••••••••" />
+        </div>
+        <button type="button" class="primary-cta" id="confirmResetPasswordBtn">تحديث كلمة المرور والدخول ✅</button>
+      </div>
+      <button type="button" class="secondary-cta" id="backToLoginFromResetBtn" style="border:none; background:transparent;">← العودة لتسجيل الدخول</button>
     </div>
   </section>
 
@@ -1246,7 +1372,7 @@
         <button class="menu-btn" id="openDrawerHomeBtn" title="القائمة">☰</button>
         <div class="brand">
           <span>Yollo RP</span>
-          <span class="brand-badge">v3.4.9</span>
+          <span class="brand-badge">v3.5.0</span>
         </div>
       </div>
       <div class="search-box">
@@ -1356,6 +1482,7 @@
           <div class="bot-info" id="groupHeaderInfoTrigger" title="اضغط لعرض معلومات المجموعة" style="cursor:pointer;">
             <h1 id="groupHeaderName">مجموعة</h1>
             <div class="status-line">
+              <span class="sse-status-pill" id="groupSseStatusPill">🟢 لحظي</span>
               <span id="groupHeaderMeta" style="color:#a5b4fc;">---</span>
             </div>
           </div>
@@ -1365,6 +1492,11 @@
         <button class="icon-btn" id="groupManageBtn" title="إدارة المجموعة">⚙️</button>
       </div>
     </header>
+
+    <div class="group-pinned-banner" id="groupPinnedBanner">
+      <div class="group-pinned-text" id="groupPinnedText">📌 ---</div>
+      <button type="button" class="mini-tool-btn" id="unpinGroupMsgBtn" style="display:none; padding:2px 7px; font-size:11px;">✕</button>
+    </div>
 
     <main id="groupChatContainer"></main>
 
@@ -1967,6 +2099,21 @@
         <button type="button" class="close-drawer-btn" id="closeImageStudioBtn">✕</button>
       </div>
 
+      <!-- تبويبات الاستوديو: إنشاء / معرض صوري -->
+      <div class="studio-tabs-bar">
+        <button type="button" class="studio-tab-btn active" id="studioTabCreateBtn">🎨 إنشاء صورة</button>
+        <button type="button" class="studio-tab-btn" id="studioTabGalleryBtn">🖼️ معرض صوري (Remix)</button>
+      </div>
+
+      <div id="studioGalleryPane" style="display:none; flex-direction:column; gap:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:12px; color:#cbd5e1;">اضغط <strong>♻️ Remix</strong> لإعادة استخدام نفس الوصف والنموذج والـ Seed</span>
+          <button type="button" class="mini-tool-btn" id="refreshGalleryBtn">🔄 تحديث</button>
+        </div>
+        <div class="gallery-grid" id="studioGalleryGrid"></div>
+      </div>
+
+      <div id="studioCreatePane" style="display:flex; flex-direction:column; gap:12px;">
       <!-- شريط النقاط اليومية وحاسبة التكلفة -->
       <div class="studio-points-bar">
         <div class="studio-points-col">
@@ -2022,7 +2169,10 @@
 
       <!-- البرومبت الإيجابي -->
       <div class="settings-group">
-        <div class="settings-group-title">✨ الوصف الإيجابي (Positive Prompt)</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <div class="settings-group-title" style="margin:0;">✨ الوصف الإيجابي (Positive Prompt)</div>
+          <button type="button" class="mini-tool-btn accent-tool" id="studioEnhancePromptBtn" style="padding:4px 9px; font-weight:700;">🪄 تحسين البرومبت</button>
+        </div>
         <textarea id="studioPositivePrompt" rows="3" placeholder="اكتب وصف الصورة بالتفصيل (بالعربية أو الإنجليزية)... مثال: anime girl, cinematic lighting, masterpiece"></textarea>
         <div class="studio-quick-tags" id="studioQuickPromptTags">
           <button type="button" class="studio-tag-chip" data-tag="cinematic lighting, dramatic shadows">🎬 إضاءة سينمائية</button>
@@ -2139,6 +2289,7 @@
       <button type="button" class="primary-cta" id="studioGenerateBtn" style="background: linear-gradient(135deg, #8b5cf6, #38bdf8, #f97316);">
         ✨ إنشاء الصورة الآن
       </button>
+      </div>
     </div>
   </div>
 
@@ -2637,6 +2788,68 @@
     document.getElementById("backToSignupBtn").onclick = () => {
       document.getElementById("authOtpStep").style.display = "none";
       document.getElementById("authCredentialsStep").style.display = "flex";
+    };
+
+    // ==================== استعادة كلمة المرور عبر OTP (v3.5.0) ====================
+    document.getElementById("openForgotPasswordBtn").onclick = () => {
+      document.getElementById("authCredentialsStep").style.display = "none";
+      document.getElementById("authResetStep").style.display = "flex";
+      document.getElementById("resetErrorBox").style.display = "none";
+      document.getElementById("resetVerifyFields").style.display = "none";
+      document.getElementById("resetEmailInput").value = document.getElementById("loginIdentifierInput").value.includes("@") ? document.getElementById("loginIdentifierInput").value.trim() : "";
+    };
+    document.getElementById("backToLoginFromResetBtn").onclick = () => {
+      document.getElementById("authResetStep").style.display = "none";
+      document.getElementById("authCredentialsStep").style.display = "flex";
+    };
+    document.getElementById("sendResetOtpBtn").onclick = async () => {
+      const email = document.getElementById("resetEmailInput").value.trim().toLowerCase();
+      const errBox = document.getElementById("resetErrorBox");
+      errBox.style.display = "none";
+      if (!email) return showAuthError(errBox, "أدخل بريد Gmail المسجل.");
+      const btn = document.getElementById("sendResetOtpBtn");
+      btn.disabled = true; btn.textContent = "⏳ جاري الإرسال...";
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/auth/forgot-password`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-device-fingerprint": deviceFingerprint },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || "تعذر إرسال الرمز.");
+        document.getElementById("resetVerifyFields").style.display = "flex";
+        showToast("تم الإرسال 📩", data.message || "تحقق من بريدك الإلكتروني.");
+      } catch (err) {
+        showAuthError(errBox, err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = "إرسال رمز الاستعادة 📩";
+      }
+    };
+    document.getElementById("confirmResetPasswordBtn").onclick = async () => {
+      const email = document.getElementById("resetEmailInput").value.trim().toLowerCase();
+      const code = document.getElementById("resetOtpInput").value.trim();
+      const newPassword = document.getElementById("resetNewPasswordInput").value;
+      const errBox = document.getElementById("resetErrorBox");
+      errBox.style.display = "none";
+      const btn = document.getElementById("confirmResetPasswordBtn");
+      btn.disabled = true; btn.textContent = "⏳ جاري التحديث...";
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/auth/reset-password`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-device-fingerprint": deviceFingerprint },
+          body: JSON.stringify({ email, code, newPassword, deviceFingerprint })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || "تعذر تغيير كلمة المرور.");
+        document.getElementById("authResetStep").style.display = "none";
+        document.getElementById("authCredentialsStep").style.display = "flex";
+        showToast("تم التحديث ✅", "تم تغيير كلمة المرور وتسجيل الدخول بنجاح.");
+        finalizeUserLogin(data.user);
+      } catch (err) {
+        showAuthError(errBox, err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = "تحديث كلمة المرور والدخول ✅";
+      }
     };
 
     let cropperState = {
@@ -3493,6 +3706,25 @@
       const privLabel = currentGroup.isPublic === false ? "🔒 خاصة" : "🌐 عامة";
       document.getElementById("groupHeaderMeta").textContent = `${privLabel} • ${currentGroup.bots.map(b => b.name).join(" • ")} (${currentGroup.members.length} أعضاء)`;
 
+      const pinBanner = document.getElementById("groupPinnedBanner");
+      const pinText = document.getElementById("groupPinnedText");
+      const unpinBtn = document.getElementById("unpinGroupMsgBtn");
+      const isPinEditor = Boolean(currentGroupIsMember && (currentGroup.adminUid === currentUser?.uid || currentGroupMember?.role === "mod"));
+      if (currentGroupIsMember && currentGroup.pinnedMessage && currentGroup.pinnedMessage.snippet) {
+        pinBanner.classList.add("show");
+        pinText.innerHTML = `📌 <strong>${escapeHtml(currentGroup.pinnedMessage.senderName || "مثبتة")}:</strong> ${escapeHtml(currentGroup.pinnedMessage.snippet)}`;
+        pinBanner.onclick = () => scrollToGroupMessageById(currentGroup.pinnedMessage.id);
+        unpinBtn.style.display = isPinEditor ? "inline-flex" : "none";
+        unpinBtn.onclick = async (ev) => {
+          ev.stopPropagation();
+          await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(currentGroup.id)}/pin`, {
+            method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ messageId: "" })
+          });
+        };
+      } else {
+        pinBanner.classList.remove("show");
+      }
+
       document.getElementById("groupInputArea").style.display = currentGroupIsMember ? "flex" : "none";
       document.getElementById("groupJoinFooter").classList.toggle("open", !currentGroupIsMember);
       document.getElementById("kickedWarningNotice").style.display = (!currentGroupIsMember && isKickedFlag && !usedSpecialUnban) ? "block" : "none";
@@ -3759,9 +3991,17 @@
       }
     }
 
+    function setGroupSseIndicator(connected) {
+      const pill = document.getElementById("groupSseStatusPill");
+      if (!pill) return;
+      pill.classList.toggle("reconnecting", !connected);
+      pill.textContent = connected ? "🟢 لحظي" : "🟡 إعادة اتصال...";
+    }
+
     async function connectGroupEventStream(groupId) {
       disconnectGroupEventStream();
       if (!currentUser || !groupId) return;
+      setGroupSseIndicator(false);
 
       const controller = new AbortController();
       groupSseAbortController = controller;
@@ -3773,6 +4013,7 @@
           signal: controller.signal
         });
         if (!res.ok || !res.body) throw new Error("SSE_UNAVAILABLE");
+        setGroupSseIndicator(true);
 
         const reader = res.body.getReader();
         const decoder = new TextDecoder("utf-8");
@@ -3805,6 +4046,7 @@
 
       // إعادة اتصال تلقائية سريعة إذا انقطع البث والمستخدم ما زال داخل المجموعة
       if (!controller.signal.aborted && document.getElementById("groupChatView").classList.contains("active") && currentGroup?.id === groupId) {
+        setGroupSseIndicator(false);
         groupSseReconnectTimer = setTimeout(() => connectGroupEventStream(groupId), 2000);
       }
     }
@@ -4272,6 +4514,25 @@
           replyBtn.textContent = "↩️ رد";
           replyBtn.onclick = () => setGroupReplyTarget(m);
           tools.appendChild(replyBtn);
+
+          if (currentGroup?.adminUid === currentUser?.uid || currentGroupMember?.role === "mod") {
+            const pinBtn = document.createElement("button");
+            pinBtn.type = "button";
+            pinBtn.className = "mini-tool-btn";
+            pinBtn.textContent = "📌 تثبيت";
+            pinBtn.onclick = async () => {
+              const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(currentGroup.id)}/pin`, {
+                method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ messageId: m.id })
+              });
+              const data = await res.json();
+              if (res.ok && data.ok) {
+                currentGroup = data.group;
+                applyGroupHeaderAndPermissions(false, false);
+                showToast("تم التثبيت 📌", "تم تثبيت الرسالة في أعلى المجموعة.");
+              }
+            };
+            tools.appendChild(pinBtn);
+          }
 
           if (canEditThis) {
             const editBtn = document.createElement("button");
@@ -4757,6 +5018,7 @@
             <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;">
               ${isAdmin ? `<button type="button" class="mini-tool-btn accent-tool" onclick="togglePromoteMember('${escapeHtml(m.uid)}','${m.role === "mod" ? "member" : "mod"}')">${m.role === "mod" ? "إلغاء الإشراف" : "ترقية لمشرف 🛡️"}</button>` : ""}
               ${(isAdmin || (isMod && m.role === "member")) ? `<button type="button" class="mini-tool-btn" onclick="openMemberRestrictModal('${escapeHtml(m.uid)}')">⚖️ تقييد / فك تقييد</button>` : ""}
+              ${isAdmin ? `<button type="button" class="mini-tool-btn" style="color:#fde68a;" onclick="transferGroupOwnership('${escapeHtml(m.uid)}','${escapeHtml(m.name)}')">👑 نقل الملكية</button>` : ""}
               ${canKickThisMember ? `<button type="button" class="mini-tool-btn" style="color:#fca5a5;" onclick="kickGroupMember('${escapeHtml(m.uid)}')">طرد ✕</button>` : ""}
             </div>
           ` : ""}
@@ -4885,6 +5147,24 @@
         currentGroup = data.group;
         document.getElementById("groupManageBtn").click();
         showToast("الصلاحيات", nextRole === "mod" ? "تمت ترقية العضو لمشرف بصلاحيات كاملة 🛡️" : "تم إلغاء الإشراف وإعادته لعضو عادي فوراً");
+      }
+    };
+
+    window.transferGroupOwnership = async (targetUid, targetName) => {
+      if (!currentGroup) return;
+      if (!confirm(`هل أنت متأكد من نقل قيادة المجموعة بالكامل إلى "${targetName}"؟ ستتحول أنت إلى مشرف.`)) return;
+      const res = await fetch(`${API_BASE_URL}/api/groups/${encodeURIComponent(currentGroup.id)}/transfer-ownership`, {
+        method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ targetUid })
+      });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        currentGroup = data.group;
+        document.getElementById("groupManageModal").classList.remove("open");
+        applyGroupHeaderAndPermissions(false, false);
+        await refreshGroupsCache();
+        showToast("نقل الملكية 👑", data.message || "تم نقل القيادة بنجاح.");
+      } else {
+        alert(data.error || "تعذر نقل الملكية.");
       }
     };
 
@@ -5996,6 +6276,27 @@
           contBtn.textContent = "▶️ استمرار";
           contBtn.onclick = () => fetchBotReply("", true);
           tools.appendChild(contBtn);
+
+          if (index >= 1) {
+            const regenBtn = document.createElement("button");
+            regenBtn.className = "mini-tool-btn";
+            regenBtn.textContent = "🔄 إعادة التوليد";
+            regenBtn.onclick = async () => {
+              if (isSending || !currentBot) return;
+              const removed = messages.pop();
+              if (removed && (removed.serverId || removed.id)) {
+                fetch(`${API_BASE_URL}/api/delete-message`, {
+                  method: "POST", headers: getAuthHeaders(),
+                  body: JSON.stringify({ messageId: removed.serverId || removed.id, botId: currentBot.botId, botKey: currentBot.id })
+                }).catch(() => {});
+              }
+              const lastUser = [...messages].reverse().find(m => m.role === "user" && m.type !== "image");
+              localStorage.setItem(getStorageKey(currentBot), JSON.stringify(messages));
+              renderAllMessages();
+              await fetchBotReply(lastUser ? lastUser.content : "", !lastUser);
+            };
+            tools.appendChild(regenBtn);
+          }
         }
 
         const copyBtn = document.createElement("button");
@@ -6773,6 +7074,8 @@
       document.getElementById("studioLoraSearchInput").value = "";
       document.getElementById("studioLoraResultsGrid").innerHTML = "";
       renderSelectedStudioLoras();
+      restoreStudioDraft();
+      switchStudioTab("create");
       updateStudioUIForModel();
       fetchUserImagePoints();
       document.getElementById("imageStudioModal").classList.add("open");
@@ -6951,21 +7254,21 @@
             if (mode === "group") {
               showToast("اكتملت صورتك ✨", "وصلت صورتك داخل المجموعة الآن.");
               if (currentGroup?.id === targetId && document.getElementById("groupChatView").classList.contains("active")) {
-                // إدراج فوري داخل المحادثة (تحديث داخلي فقط بدون تحديث الصفحة)
-                let added = false;
+                // إزالة فقاعة الانتظار واستبدالها فوراً بالصورة مع رفع حاجز الإصدارات rev لمنع أي مسح متأخر
+                if (job.placeholderMsgId) {
+                  locallyDeletedMsgIds.add(String(job.placeholderMsgId));
+                  currentGroupMessages = currentGroupMessages.filter(m => String(m.id) !== String(job.placeholderMsgId));
+                }
+                if (typeof job.messagesRev === "number" && job.messagesRev > currentGroupMessagesRev) {
+                  currentGroupMessagesRev = job.messagesRev;
+                }
                 if (job.confirmMsg && !currentGroupMessages.some(m => String(m.id) === String(job.confirmMsg.id))) {
                   currentGroupMessages.push(job.confirmMsg);
-                  added = true;
                 }
                 if (job.privateImgMsg && !currentGroupMessages.some(m => String(m.id) === String(job.privateImgMsg.id))) {
                   currentGroupMessages.push(job.privateImgMsg);
-                  added = true;
                 }
-                if (added) {
-                  renderGroupMessages(currentGroupMessages, true);
-                }
-                abortActiveGroupPoll();
-                pollGroupLiveState(targetId, true);
+                renderGroupMessages(currentGroupMessages, true);
               }
             } else if (job.imageUrl) {
               const txtMsg = {
@@ -7009,6 +7312,10 @@
             clearInterval(timer);
             activeClientJobTimers.delete(jobId);
             removePendingImageJob(jobId);
+            if (mode === "group" && job.placeholderMsgId && currentGroup?.id === targetId) {
+              currentGroupMessages = currentGroupMessages.filter(m => String(m.id) !== String(job.placeholderMsgId));
+              renderGroupMessages(currentGroupMessages, false);
+            }
             const errMsg = job.error || "تعذر إنشاء الصورة حالياً (تم استرجاع النقاط).";
             showToast("تعذر إنشاء الصورة ⚠️", errMsg);
             alert(`⚠️ تعذر إنشاء الصورة:
@@ -7184,6 +7491,152 @@ ${errMsg}
     };
 
 
+    // ==================== v3.5.0: معرض صوري (Gallery + Remix) + مُحسّن البرومبت + مسودة الاستوديو ====================
+    const STORAGE_KEY_STUDIO_DRAFT = "yollo_studio_draft_v35";
+
+    function saveStudioDraft() {
+      try {
+        const draft = {
+          modelId: document.getElementById("studioModelSelect").value,
+          prompt: document.getElementById("studioPositivePrompt").value,
+          negativePrompt: document.getElementById("studioNegativePrompt").value,
+          aspect: document.getElementById("studioAspectSelect").value,
+          stylePreset: document.getElementById("studioStylePresetSelect").value,
+          seed: document.getElementById("studioSeedInput").value,
+          creativity: document.getElementById("studioPromptHelperCreativity").value,
+          qualityBoost: imageStudioState.qualityBoost,
+          enablePromptHelper: imageStudioState.enablePromptHelper
+        };
+        localStorage.setItem(STORAGE_KEY_STUDIO_DRAFT, JSON.stringify(draft));
+      } catch {}
+    }
+
+    function restoreStudioDraft() {
+      try {
+        const d = JSON.parse(localStorage.getItem(STORAGE_KEY_STUDIO_DRAFT) || "null");
+        if (!d) return;
+        if (d.modelId && IMAGE_STUDIO_MODELS[d.modelId]) document.getElementById("studioModelSelect").value = d.modelId;
+        if (typeof d.prompt === "string" && !document.getElementById("studioPositivePrompt").value.trim()) {
+          document.getElementById("studioPositivePrompt").value = d.prompt;
+        }
+        if (typeof d.negativePrompt === "string" && d.negativePrompt) document.getElementById("studioNegativePrompt").value = d.negativePrompt;
+        if (d.aspect) document.getElementById("studioAspectSelect").value = d.aspect;
+        if (d.stylePreset) document.getElementById("studioStylePresetSelect").value = d.stylePreset;
+        if (typeof d.seed === "string") document.getElementById("studioSeedInput").value = d.seed;
+        if (d.creativity) document.getElementById("studioPromptHelperCreativity").value = d.creativity;
+      } catch {}
+    }
+
+    ["studioPositivePrompt", "studioNegativePrompt", "studioSeedInput"].forEach(id => {
+      document.getElementById(id)?.addEventListener("input", saveStudioDraft);
+    });
+    ["studioModelSelect", "studioAspectSelect", "studioStylePresetSelect", "studioPromptHelperCreativity"].forEach(id => {
+      document.getElementById(id)?.addEventListener("change", saveStudioDraft);
+    });
+
+    function switchStudioTab(tab) {
+      const isCreate = tab === "create";
+      document.getElementById("studioTabCreateBtn").classList.toggle("active", isCreate);
+      document.getElementById("studioTabGalleryBtn").classList.toggle("active", !isCreate);
+      document.getElementById("studioCreatePane").style.display = isCreate ? "flex" : "none";
+      document.getElementById("studioGalleryPane").style.display = isCreate ? "none" : "flex";
+      if (!isCreate) loadUserImageGallery();
+    }
+
+    document.getElementById("studioTabCreateBtn").onclick = () => switchStudioTab("create");
+    document.getElementById("studioTabGalleryBtn").onclick = () => switchStudioTab("gallery");
+    document.getElementById("refreshGalleryBtn").onclick = () => loadUserImageGallery();
+
+    async function loadUserImageGallery() {
+      const grid = document.getElementById("studioGalleryGrid");
+      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; font-size:12px; color:#a5b4fc; padding:18px;">⏳ جاري تحميل معرض صورك...</div>`;
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/image/gallery`, { headers: getAuthHeaders() });
+        const data = await res.json();
+        const items = data.items || [];
+        if (!res.ok || !items.length) {
+          grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; font-size:12.5px; color:var(--text-action); padding:24px;">لم تنشئ أي صور بعد. ستُحفظ صورك هنا تلقائياً مع إمكانية Remix ✨</div>`;
+          return;
+        }
+        grid.innerHTML = "";
+        items.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "gallery-card";
+          const imgSrc = /^https?:\/\//i.test(item.imageUrl) ? getProxiedImageUrl(item.imageUrl) : item.imageUrl;
+          card.innerHTML = `
+            <img referrerpolicy="no-referrer" src="${imgSrc}" onerror="handleAvatarImgError(this, '${escapeHtml(item.imageUrl || "")}')" />
+            <div class="gallery-card-body">
+              <div style="font-size:10px; color:#a5b4fc; font-weight:700;">${escapeHtml(item.modelName || "AI")} • ${item.width || 768}×${item.height || 1280}</div>
+              <div class="gallery-card-prompt">${escapeHtml(item.prompt || "")}</div>
+              <div class="gallery-card-actions">
+                <button type="button" class="mini-tool-btn accent-tool" data-act="remix" style="flex:1;">♻️ Remix</button>
+                <button type="button" class="mini-tool-btn" data-act="del" style="color:#fca5a5;">🗑️</button>
+              </div>
+            </div>
+          `;
+          card.querySelector("img").onclick = () => openGeneratedImageLightbox(item.imageUrl, item.modelName || "صورة من معرضك");
+          card.querySelector('[data-act="remix"]').onclick = () => {
+            if (item.modelId && IMAGE_STUDIO_MODELS[item.modelId]) {
+              document.getElementById("studioModelSelect").value = item.modelId;
+              updateStudioUIForModel();
+            }
+            document.getElementById("studioPositivePrompt").value = item.prompt || "";
+            if (item.negativePrompt) document.getElementById("studioNegativePrompt").value = item.negativePrompt;
+            const aspectStr = `${item.width}x${item.height}`;
+            const aspectSel = document.getElementById("studioAspectSelect");
+            if ([...aspectSel.options].some(o => o.value === aspectStr)) aspectSel.value = aspectStr;
+            if (item.stylePreset) document.getElementById("studioStylePresetSelect").value = item.stylePreset;
+            document.getElementById("studioSeedInput").value = item.seed || "";
+            if (Array.isArray(item.loras) && item.loras.length) {
+              imageStudioState.selectedLoras = item.loras.map(l => ({ ...l }));
+              renderSelectedStudioLoras();
+            }
+            saveStudioDraft();
+            calculateStudioGenerationCost();
+            switchStudioTab("create");
+            showToast("تم تحميل الإعدادات ♻️", "يمكنك التعديل أو الضغط على إنشاء الصورة فوراً.");
+          };
+          card.querySelector('[data-act="del"]').onclick = async () => {
+            if (!confirm("حذف هذه الصورة من معرضك؟")) return;
+            await fetch(`${API_BASE_URL}/api/image/gallery/${encodeURIComponent(item.id)}`, {
+              method: "DELETE", headers: getAuthHeaders()
+            });
+            loadUserImageGallery();
+          };
+          grid.appendChild(card);
+        });
+      } catch {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; font-size:12px; color:#fca5a5; padding:16px;">تعذر تحميل المعرض حالياً.</div>`;
+      }
+    }
+
+    document.getElementById("studioEnhancePromptBtn").onclick = async () => {
+      const inp = document.getElementById("studioPositivePrompt");
+      const rawIdea = inp.value.trim();
+      if (!rawIdea) return showToast("تنبيه", "اكتب فكرة بسيطة بالعربية أو الإنجليزية أولاً.");
+      const btn = document.getElementById("studioEnhancePromptBtn");
+      btn.disabled = true; btn.textContent = "⏳ جاري التحسين...";
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/image/enhance-prompt`, {
+          method: "POST",
+          headers: getAuthHeaders(),
+          body: JSON.stringify({ prompt: rawIdea })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok && data.enhancedPrompt) {
+          inp.value = data.enhancedPrompt;
+          saveStudioDraft();
+          showToast("تم التحسين 🪄", "تم تحويل فكرتك إلى برومبت احترافي جاهز للتوليد!");
+        } else {
+          alert(data.error || "تعذر تحسين البرومبت.");
+        }
+      } catch {
+        alert("تعذر الاتصال بالخادم.");
+      } finally {
+        btn.disabled = false; btn.textContent = "🪄 تحسين البرومبت";
+      }
+    };
+
     // ==================== السحب السلس للرد (واتساب/تيليجرام) + ساعة القصة (30ث = دقيقة) + زر النزول الذكي ====================
     function attachSmoothSwipeToReply(row, onTriggerReply) {
       const icon = document.createElement("div");
@@ -7325,7 +7778,7 @@ ${errMsg}
     // ==================== بدء التشغيل ====================
     applyPreferences();
     refreshDeviceQuotaStatus();
-    if (currentUser && currentUser.uid && currentUser.xid && currentUser.profileCompleted) {
+    if (currentUser && currentUser.uid && currentUser.sessionToken && currentUser.profileCompleted) {
       finalizeUserLogin(currentUser);
     } else {
       document.getElementById("authView").classList.add("active");
