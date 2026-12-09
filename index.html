@@ -1246,7 +1246,7 @@
         <button class="menu-btn" id="openDrawerHomeBtn" title="القائمة">☰</button>
         <div class="brand">
           <span>Yollo RP</span>
-          <span class="brand-badge">v3.4.6</span>
+          <span class="brand-badge">v3.4.8</span>
         </div>
       </div>
       <div class="search-box">
@@ -2256,7 +2256,7 @@
       return rx.test(String(text || ""));
     }
 
-    const PROXY_ALLOWED_DOMAINS = ["yollo.ai", "top4top.io", "pixai.art"];
+    const PROXY_ALLOWED_DOMAINS = ["yollo.ai", "top4top.io", "pixai.art", "cloudfront.net", "amazonaws.com", "imgur.com", "ibb.co", "postimg.cc", "catbox.moe", "googleusercontent.com", "discordapp.com", "discordapp.net", "twimg.com", "redd.it"];
 
     function unwrapProxiedUrl(urlStr) {
       const s = String(urlStr || "").trim();
@@ -2319,10 +2319,18 @@
 
     function handleAvatarImgError(imgEl, rawUrl) {
       if (!imgEl) return;
-      const directUrl = unwrapProxiedUrl(rawUrl);
+      const directUrl = unwrapProxiedUrl(rawUrl || imgEl.src);
+      const proxiedUrl = directUrl && /^https?:\/\//i.test(directUrl)
+        ? `${API_BASE_URL}/api/img-proxy?url=${encodeURIComponent(directUrl)}`
+        : "";
       if (!imgEl.dataset.triedDirect && directUrl && /^https?:\/\//i.test(directUrl) && imgEl.src !== directUrl) {
         imgEl.dataset.triedDirect = "1";
         imgEl.src = directUrl;
+        return;
+      }
+      if (!imgEl.dataset.triedProxy && proxiedUrl && imgEl.src !== proxiedUrl) {
+        imgEl.dataset.triedProxy = "1";
+        imgEl.src = proxiedUrl;
         return;
       }
       if (!imgEl.dataset.triedFallback) {
@@ -2800,6 +2808,7 @@
       updateDrawerContent();
       startNotificationsPolling();
       checkInviteLinkParam();
+      resumePendingImageJobs();
     }
 
     function updateUserHeaderUI() {
@@ -3060,13 +3069,39 @@
 
     document.getElementById("saveAccountChangesBtn").onclick = async () => {
       const newName = document.getElementById("editAccountNameInput").value.trim();
-      if (!newName) return alert("يرجى إدخال الاسم الظاهر.");
-      currentUser.name = newName;
-      if (pendingEditedAccountAvatar) currentUser.avatarUrl = pendingEditedAccountAvatar;
-      localStorage.setItem(STORAGE_KEY_USER_SESSION, JSON.stringify(currentUser));
-      updateUserHeaderUI();
-      await fetch(`${API_BASE_URL}/api/auth/update-profile`, { method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ name: newName, avatarUrl: currentUser.avatarUrl }) }).catch(() => {});
-      showToast("تم الحفظ", "تم تحديث بيانات حسابك بنجاح.");
+      if (!newName || newName.length < 2) return alert("يرجى إدخال الاسم الظاهر (حرفان على الأقل).");
+      const btn = document.getElementById("saveAccountChangesBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ جاري التحقق والحفظ...";
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/auth/update-profile`, {
+          method: "POST",
+          headers: getAuthHeaders(),
+          body: JSON.stringify({
+            name: newName,
+            avatarUrl: pendingEditedAccountAvatar || currentUser.avatarUrl
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          alert(data.error || "هذا الاسم موجود مسبقاً لمستخدم آخر. يرجى اختيار اسم مختلف.");
+          document.getElementById("editAccountNameInput").value = currentUser.name || "";
+          return;
+        }
+        currentUser.name = data.user?.name || newName;
+        if (data.user?.avatarUrl) currentUser.avatarUrl = data.user.avatarUrl;
+        else if (pendingEditedAccountAvatar) currentUser.avatarUrl = pendingEditedAccountAvatar;
+        pendingEditedAccountAvatar = "";
+        localStorage.setItem(STORAGE_KEY_USER_SESSION, JSON.stringify(currentUser));
+        updateUserHeaderUI();
+        document.getElementById("accModalName").textContent = currentUser.name;
+        showToast("تم الحفظ", "تم تحديث بيانات حسابك بنجاح ✅");
+      } catch {
+        alert("تعذر الاتصال بالسيرفر لتحديث البيانات. حاول مجدداً.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 حفظ تعديلات الحساب";
+      }
     };
 
     document.getElementById("logoutOtherDevicesBtn").onclick = async () => {
@@ -3252,22 +3287,28 @@
       localStorage.setItem(getGroupReadMentionsKey(groupId), JSON.stringify(trimmed));
     }
 
-    // اكتشاف الذكر الصريح فقط (@اسمك أو @يوزرك من شخص آخر أو بوت آخر، وليس من رسائلك أنت ولا تطابق جزئي)
+    // اكتشاف الذكر الصريح المرتبط بمعرّف المستخدم (UID) لمنع انتحال الإشارات عند تغيير الاسم
     function isExplicitMentionForMe(msg) {
       if (!currentUser || !msg || msg.role === "system") return false;
-      // استبعاد رسائلك أنت تماماً
       if (msg.senderUid && msg.senderUid === currentUser.uid) return false;
       const myUsername = String(currentUser.username || "").trim().toLowerCase();
-      const myName = String(currentUser.name || "").trim().toLowerCase();
       if (msg.role === "user" && msg.senderUsername && myUsername && msg.senderUsername.toLowerCase() === myUsername) {
         return false;
       }
 
-      const content = String(msg.content || "");
-      const explicitByUsername = myUsername && hasExplicitAtMention(content, myUsername);
-      const explicitByName = myName && hasExplicitAtMention(content, myName);
+      // 1. إذا كانت الرسالة تحتوي على قائمة المعرفات المذكورة (mentionedUserUids) نعتمدها حصراً
+      if (Array.isArray(msg.mentionedUserUids)) {
+        return msg.mentionedUserUids.includes(currentUser.uid);
+      }
 
-      return Boolean(explicitByUsername || explicitByName);
+      // 2. إذا كانت رسالة بوت موجهة لمستخدم محدد بالـ UID
+      if (msg.role === "bot" && msg.replyToUserUid) {
+        return msg.replyToUserUid === currentUser.uid;
+      }
+
+      // 3. للرسائل القديمة فقط: التحقق الصريح من @username الفريد
+      const content = String(msg.content || "");
+      return Boolean(myUsername && hasExplicitAtMention(content, myUsername));
     }
 
     function getUnreadMentionMessages(groupId, list) {
@@ -5475,7 +5516,7 @@
       clearReplyTarget();
       updateChatToolsBtnIndicator();
       document.getElementById("chatView").classList.remove("reading-mode");
-      document.getElementById("chatHeaderAvatar").src = resolveBotAvatar(bot);
+      const hdrAv = document.getElementById("chatHeaderAvatar"); hdrAv.dataset.triedDirect = ""; hdrAv.dataset.triedProxy = ""; hdrAv.dataset.triedFallback = ""; hdrAv.onerror = () => handleAvatarImgError(hdrAv, resolveRawOriginalUrl(bot)); hdrAv.src = resolveBotAvatar(bot);
       document.getElementById("chatHeaderName").textContent = bot.name;
       document.getElementById("ambientBg").style.backgroundImage = `url('${resolveBotAvatar(bot)}')`;
 
@@ -5491,10 +5532,21 @@
         if (res.ok && data.ok && data.db) {
           currentBotDb = data.db;
           updateStoryTimeBadgeUI(currentBotDb.storyTime);
-          if (Array.isArray(data.db.messages) && data.db.messages.length >= messages.length) {
-            messages = data.db.messages;
-            localStorage.setItem(getStorageKey(bot), JSON.stringify(messages));
-            renderAllMessages();
+          if (Array.isArray(data.db.messages) && data.db.messages.length > 0) {
+            const localIds = new Set(messages.map(m => String(m.id || m.serverId || "")));
+            const missingFromLocal = data.db.messages.filter(m => {
+              const mid = String(m.id || m.serverId || "");
+              return mid && !localIds.has(mid);
+            });
+            if (data.db.messages.length >= messages.length) {
+              messages = data.db.messages;
+              localStorage.setItem(getStorageKey(bot), JSON.stringify(messages));
+              renderAllMessages();
+            } else if (missingFromLocal.length > 0) {
+              messages = [...messages, ...missingFromLocal];
+              localStorage.setItem(getStorageKey(bot), JSON.stringify(messages));
+              renderAllMessages();
+            }
           }
         }
       } catch {}
@@ -5693,7 +5745,7 @@
       if ((msg.role === "bot" || msg.role === "error") && currentBot) {
         const avatar = document.createElement("img");
         avatar.className = "msg-avatar"; avatar.referrerPolicy = "no-referrer";
-        avatar.src = resolveBotAvatar(currentBot);
+        avatar.onerror = () => handleAvatarImgError(avatar, resolveRawOriginalUrl(currentBot)); avatar.src = resolveBotAvatar(currentBot);
         row.appendChild(avatar);
       }
 
@@ -5990,7 +6042,7 @@
       if (currentBot) {
         const intro = document.createElement("div");
         intro.className = "character-intro";
-        intro.innerHTML = `<img class="intro-avatar" referrerpolicy="no-referrer" src="${resolveBotAvatar(currentBot)}" /><div class="intro-name">${escapeHtml(currentBot.name)}</div><div class="intro-bio">${escapeHtml(currentBot.bio)}</div>`;
+        intro.innerHTML = `<img class="intro-avatar" referrerpolicy="no-referrer" src="${resolveBotAvatar(currentBot)}" onerror="handleAvatarImgError(this, '${escapeHtml(resolveRawOriginalUrl(currentBot))}')" /><div class="intro-name">${escapeHtml(currentBot.name)}</div><div class="intro-bio">${escapeHtml(currentBot.bio)}</div>`;
         box.appendChild(intro);
       }
 
@@ -6516,6 +6568,10 @@
               height,
               steps,
               hasRefImage: hasRef,
+              qualityBoost: Boolean(imageStudioState.qualityBoost),
+              enablePromptHelper: Boolean(imageStudioState.enablePromptHelper),
+              promptHelperCreativity: document.getElementById("studioPromptHelperCreativity")?.value || "medium",
+              stylePreset: document.getElementById("studioStylePresetSelect")?.value || "none",
               lorasCount: imageStudioState.selectedLoras.length
             })
           });
@@ -6793,6 +6849,7 @@
       const btn = document.getElementById("studioQualityBoostToggle");
       btn.classList.toggle("on", imageStudioState.qualityBoost);
       btn.textContent = imageStudioState.qualityBoost ? "مفعّل" : "موقف";
+      calculateStudioGenerationCost();
     };
 
     document.getElementById("studioPromptHelperToggle").onclick = () => {
@@ -6800,7 +6857,11 @@
       const btn = document.getElementById("studioPromptHelperToggle");
       btn.classList.toggle("on", imageStudioState.enablePromptHelper);
       btn.textContent = imageStudioState.enablePromptHelper ? "مفعّل" : "موقف";
+      calculateStudioGenerationCost();
     };
+
+    document.getElementById("studioPromptHelperCreativity").onchange = calculateStudioGenerationCost;
+    document.getElementById("studioStylePresetSelect").onchange = calculateStudioGenerationCost;
 
     document.getElementById("studioRandomSeedBtn").onclick = () => {
       const randSeed = String(Math.floor(100000000000 + Math.random() * 899999999999));
@@ -6811,15 +6872,50 @@
       document.getElementById("studioSeedInput").value = "";
     };
 
-    // متابعة مهمة توليد الصورة بالخلفية (موحدة للخاص والمجموعات لمنع Failed to fetch)
+    const STORAGE_KEY_PENDING_IMG_JOBS = "yollo_pending_img_jobs_v1";
+    const activeClientJobTimers = new Set();
+
+    function savePendingImageJob(jobId, mode, targetId) {
+      try {
+        const list = JSON.parse(localStorage.getItem(STORAGE_KEY_PENDING_IMG_JOBS) || "[]");
+        if (!list.some(j => j.jobId === jobId)) {
+          list.push({ jobId, mode, targetId, createdAt: Date.now() });
+          localStorage.setItem(STORAGE_KEY_PENDING_IMG_JOBS, JSON.stringify(list.slice(-10)));
+        }
+      } catch {}
+    }
+
+    function removePendingImageJob(jobId) {
+      try {
+        const list = JSON.parse(localStorage.getItem(STORAGE_KEY_PENDING_IMG_JOBS) || "[]");
+        localStorage.setItem(STORAGE_KEY_PENDING_IMG_JOBS, JSON.stringify(list.filter(j => j.jobId !== jobId)));
+      } catch {}
+    }
+
+    function resumePendingImageJobs() {
+      try {
+        const now = Date.now();
+        const list = JSON.parse(localStorage.getItem(STORAGE_KEY_PENDING_IMG_JOBS) || "[]")
+          .filter(j => j && j.jobId && (now - (j.createdAt || 0)) < 14 * 60 * 1000);
+        localStorage.setItem(STORAGE_KEY_PENDING_IMG_JOBS, JSON.stringify(list));
+        list.forEach(j => pollBackgroundImageJob(j.jobId, j.mode, j.targetId));
+      } catch {}
+    }
+
+    // متابعة مهمة توليد الصورة بالخلفية (تستمر حتى بعد الخروج من الموقع أو تحديث الصفحة)
     function pollBackgroundImageJob(jobId, mode, targetId) {
-      if (!jobId) return;
+      if (!jobId || activeClientJobTimers.has(jobId)) return;
+      activeClientJobTimers.add(jobId);
+      savePendingImageJob(jobId, mode, targetId);
+
       let attempts = 0;
       const timer = setInterval(async () => {
         attempts++;
-        if (attempts > 65) {
+        if (attempts > 75) {
           clearInterval(timer);
-          showToast("انتهى وقت الانتظار ⏳", "استغرق إنشاء الصورة وقتاً طويلاً. يمكنك التحقق من المحادثة أو المحاولة مجدداً.");
+          activeClientJobTimers.delete(jobId);
+          removePendingImageJob(jobId);
+          showToast("انتهى وقت الانتظار ⏳", "استغرق إنشاء الصورة وقتاً طويلاً. حدّث الصفحة للتحقق من وصولها.");
           return;
         }
         try {
@@ -6827,7 +6923,11 @@
             headers: getAuthHeaders()
           });
           if (!res.ok) {
-            if (res.status === 404) clearInterval(timer);
+            if (res.status === 404) {
+              clearInterval(timer);
+              activeClientJobTimers.delete(jobId);
+              removePendingImageJob(jobId);
+            }
             return;
           }
           const data = await res.json();
@@ -6836,6 +6936,8 @@
 
           if (job.status === "completed") {
             clearInterval(timer);
+            activeClientJobTimers.delete(jobId);
+            removePendingImageJob(jobId);
             if (typeof job.remainingPoints === "number") {
               imageStudioState.userPoints = job.remainingPoints;
               document.getElementById("studioUserPointsLabel").textContent = `${job.remainingPoints.toLocaleString("en-US")} نقطة`;
@@ -6877,11 +6979,21 @@
                   renderAllMessages();
                 }, 1500);
               } else {
+                try {
+                  const targetStorageKey = `${userStoragePrefix()}chat_${targetId}`;
+                  const existingLocal = JSON.parse(localStorage.getItem(targetStorageKey) || "[]");
+                  if (Array.isArray(existingLocal) && !existingLocal.some(m => m.id === imgMsg.id)) {
+                    existingLocal.push(txtMsg, imgMsg);
+                    localStorage.setItem(targetStorageKey, JSON.stringify(existingLocal));
+                  }
+                } catch {}
                 showToast("اكتملت صورتك ✨", "تم حفظ صورتك في المحادثة الخاصة بنجاح.");
               }
             }
           } else if (job.status === "failed") {
             clearInterval(timer);
+            activeClientJobTimers.delete(jobId);
+            removePendingImageJob(jobId);
             const errMsg = job.error || "تعذر إنشاء الصورة حالياً (لم يتم خصم أي نقاط).";
             showToast("تعذر إنشاء الصورة ⚠️", errMsg);
             alert(`⚠️ تعذر إنشاء الصورة:
