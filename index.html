@@ -1246,7 +1246,7 @@
         <button class="menu-btn" id="openDrawerHomeBtn" title="القائمة">☰</button>
         <div class="brand">
           <span>Yollo RP</span>
-          <span class="brand-badge">v3.4.8</span>
+          <span class="brand-badge">v3.4.9</span>
         </div>
       </div>
       <div class="search-box">
@@ -6902,20 +6902,25 @@
       } catch {}
     }
 
-    // متابعة مهمة توليد الصورة بالخلفية (تستمر حتى بعد الخروج من الموقع أو تحديث الصفحة)
+    // متابعة مهمة توليد الصورة بالخلفية (فحص سريع كل ثانية وتحديث تلقائي داخل المحادثة فقط بدون تحديث الصفحة)
     function pollBackgroundImageJob(jobId, mode, targetId) {
       if (!jobId || activeClientJobTimers.has(jobId)) return;
       activeClientJobTimers.add(jobId);
       savePendingImageJob(jobId, mode, targetId);
 
       let attempts = 0;
-      const timer = setInterval(async () => {
+      let inFlight = false;
+
+      const checkOnce = async () => {
+        if (inFlight) return;
+        inFlight = true;
         attempts++;
-        if (attempts > 75) {
+        if (attempts > 130) {
           clearInterval(timer);
           activeClientJobTimers.delete(jobId);
           removePendingImageJob(jobId);
-          showToast("انتهى وقت الانتظار ⏳", "استغرق إنشاء الصورة وقتاً طويلاً. حدّث الصفحة للتحقق من وصولها.");
+          showToast("انتهى وقت الانتظار ⏳", "استغرق إنشاء الصورة وقتاً طويلاً. يمكنك التحقق من المحادثة.");
+          inFlight = false;
           return;
         }
         try {
@@ -6944,8 +6949,22 @@
             }
 
             if (mode === "group") {
-              showToast("اكتملت صورتك ✨", "تم إرسال صورتك المشوشة في المجموعة الآن.");
-              if (currentGroup?.id === targetId) {
+              showToast("اكتملت صورتك ✨", "وصلت صورتك داخل المجموعة الآن.");
+              if (currentGroup?.id === targetId && document.getElementById("groupChatView").classList.contains("active")) {
+                // إدراج فوري داخل المحادثة (تحديث داخلي فقط بدون تحديث الصفحة)
+                let added = false;
+                if (job.confirmMsg && !currentGroupMessages.some(m => String(m.id) === String(job.confirmMsg.id))) {
+                  currentGroupMessages.push(job.confirmMsg);
+                  added = true;
+                }
+                if (job.privateImgMsg && !currentGroupMessages.some(m => String(m.id) === String(job.privateImgMsg.id))) {
+                  currentGroupMessages.push(job.privateImgMsg);
+                  added = true;
+                }
+                if (added) {
+                  renderGroupMessages(currentGroupMessages, true);
+                }
+                abortActiveGroupPoll();
                 pollGroupLiveState(targetId, true);
               }
             } else if (job.imageUrl) {
@@ -6967,22 +6986,18 @@
                 content: ""
               };
 
-              if (currentBot && currentBot.id === targetId) {
-                messages.push(txtMsg);
+              if (currentBot && currentBot.id === targetId && document.getElementById("chatView").classList.contains("active")) {
+                // تحديث فوري داخل المحادثة الخاصة فقط بدون تحديث الصفحة
+                if (!messages.some(m => String(m.id) === String(txtMsg.id))) messages.push(txtMsg);
+                if (!messages.some(m => String(m.id) === String(imgMsg.id))) messages.push(imgMsg);
                 localStorage.setItem(getStorageKey(currentBot), JSON.stringify(messages));
                 renderAllMessages();
-
-                setTimeout(() => {
-                  if (!currentBot || currentBot.id !== targetId) return;
-                  messages.push(imgMsg);
-                  localStorage.setItem(getStorageKey(currentBot), JSON.stringify(messages));
-                  renderAllMessages();
-                }, 1500);
+                showToast("اكتملت صورتك ✨", "ظهرت صورتك داخل المحادثة الآن.");
               } else {
                 try {
                   const targetStorageKey = `${userStoragePrefix()}chat_${targetId}`;
                   const existingLocal = JSON.parse(localStorage.getItem(targetStorageKey) || "[]");
-                  if (Array.isArray(existingLocal) && !existingLocal.some(m => m.id === imgMsg.id)) {
+                  if (Array.isArray(existingLocal) && !existingLocal.some(m => String(m.id) === String(imgMsg.id))) {
                     existingLocal.push(txtMsg, imgMsg);
                     localStorage.setItem(targetStorageKey, JSON.stringify(existingLocal));
                   }
@@ -6994,15 +7009,48 @@
             clearInterval(timer);
             activeClientJobTimers.delete(jobId);
             removePendingImageJob(jobId);
-            const errMsg = job.error || "تعذر إنشاء الصورة حالياً (لم يتم خصم أي نقاط).";
+            const errMsg = job.error || "تعذر إنشاء الصورة حالياً (تم استرجاع النقاط).";
             showToast("تعذر إنشاء الصورة ⚠️", errMsg);
             alert(`⚠️ تعذر إنشاء الصورة:
 ${errMsg}
-(لم يتم خصم أي نقاط من رصيدك)`);
+(تم استرجاع النقاط إلى رصيدك)`);
           }
-        } catch {}
-      }, 2500);
+        } catch {} finally {
+          inFlight = false;
+        }
+      };
+
+      const timer = setInterval(checkOnce, 1000);
+      setTimeout(checkOnce, 1200);
     }
+
+    // عند عودة المستخدم للموقع من الخلفية: فحص فوري للمهام الجارية وتحديث المحادثة المفتوحة فقط بدون إعادة تحميل الصفحة
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && currentUser) {
+        resumePendingImageJobs();
+        if (currentGroup?.id && document.getElementById("groupChatView").classList.contains("active")) {
+          abortActiveGroupPoll();
+          pollGroupLiveState(currentGroup.id, true);
+        } else if (currentBot?.id && document.getElementById("chatView").classList.contains("active")) {
+          fetch(`${API_BASE_URL}/api/bot-db/${encodeURIComponent(currentBot.id)}`, { headers: getAuthHeaders() })
+            .then(r => r.json())
+            .then(data => {
+              if (data?.ok && Array.isArray(data.db?.messages) && data.db.messages.length > 0) {
+                const localIds = new Set(messages.map(m => String(m.id || m.serverId || "")));
+                const missing = data.db.messages.filter(m => {
+                  const mid = String(m.id || m.serverId || "");
+                  return mid && !localIds.has(mid);
+                });
+                if (missing.length > 0) {
+                  messages = [...messages, ...missing];
+                  localStorage.setItem(getStorageKey(currentBot), JSON.stringify(messages));
+                  renderAllMessages();
+                }
+              }
+            }).catch(() => {});
+        }
+      }
+    });
 
     document.getElementById("studioGenerateBtn").onclick = async () => {
       if (imageStudioState.isGenerating) return;
