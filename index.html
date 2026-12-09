@@ -1246,7 +1246,7 @@
         <button class="menu-btn" id="openDrawerHomeBtn" title="القائمة">☰</button>
         <div class="brand">
           <span>Yollo RP</span>
-          <span class="brand-badge">v3.4.4</span>
+          <span class="brand-badge">v3.4.6</span>
         </div>
       </div>
       <div class="search-box">
@@ -6811,14 +6811,15 @@
       document.getElementById("studioSeedInput").value = "";
     };
 
-    // متابعة مهمة توليد الصورة بالخلفية داخل المجموعات كنسخة احتياطية مع SSE
-    function pollGroupImageJob(jobId, groupId) {
+    // متابعة مهمة توليد الصورة بالخلفية (موحدة للخاص والمجموعات لمنع Failed to fetch)
+    function pollBackgroundImageJob(jobId, mode, targetId) {
       if (!jobId) return;
       let attempts = 0;
       const timer = setInterval(async () => {
         attempts++;
-        if (attempts > 35) {
+        if (attempts > 65) {
           clearInterval(timer);
+          showToast("انتهى وقت الانتظار ⏳", "استغرق إنشاء الصورة وقتاً طويلاً. يمكنك التحقق من المحادثة أو المحاولة مجدداً.");
           return;
         }
         try {
@@ -6839,16 +6840,56 @@
               imageStudioState.userPoints = job.remainingPoints;
               document.getElementById("studioUserPointsLabel").textContent = `${job.remainingPoints.toLocaleString("en-US")} نقطة`;
             }
-            showToast("اكتملت صورتك ✨", "أرسل البوت صورتك المشوشة في المجموعة الآن.");
-            setTimeout(() => {
-              if (currentGroup?.id === groupId) pollGroupLiveState(groupId, true);
-            }, 2400);
+
+            if (mode === "group") {
+              showToast("اكتملت صورتك ✨", "تم إرسال صورتك المشوشة في المجموعة الآن.");
+              if (currentGroup?.id === targetId) {
+                pollGroupLiveState(targetId, true);
+              }
+            } else if (job.imageUrl) {
+              const txtMsg = {
+                id: job.textMsgId || `bot_imgtxt_${Date.now()}`,
+                serverId: job.textMsgId || null,
+                role: "bot",
+                type: "text",
+                content: "تم إنشاء صورتك ✨"
+              };
+              const imgMsg = {
+                id: job.imageMsgId || `bot_img_${Date.now()}`,
+                serverId: job.imageMsgId || null,
+                role: "bot",
+                type: "image",
+                isSpoiler: true,
+                imageUrl: job.imageUrl,
+                seed: job.seed || "",
+                content: ""
+              };
+
+              if (currentBot && currentBot.id === targetId) {
+                messages.push(txtMsg);
+                localStorage.setItem(getStorageKey(currentBot), JSON.stringify(messages));
+                renderAllMessages();
+
+                setTimeout(() => {
+                  if (!currentBot || currentBot.id !== targetId) return;
+                  messages.push(imgMsg);
+                  localStorage.setItem(getStorageKey(currentBot), JSON.stringify(messages));
+                  renderAllMessages();
+                }, 1500);
+              } else {
+                showToast("اكتملت صورتك ✨", "تم حفظ صورتك في المحادثة الخاصة بنجاح.");
+              }
+            }
           } else if (job.status === "failed") {
             clearInterval(timer);
-            showToast("تعذر إنشاء الصورة ⚠️", job.error || "لم يتم خصم أي نقاط من رصيدك.");
+            const errMsg = job.error || "تعذر إنشاء الصورة حالياً (لم يتم خصم أي نقاط).";
+            showToast("تعذر إنشاء الصورة ⚠️", errMsg);
+            alert(`⚠️ تعذر إنشاء الصورة:
+${errMsg}
+(لم يتم خصم أي نقاط من رصيدك)`);
           }
         } catch {}
-      }, 3500);
+      }, 2500);
     }
 
     document.getElementById("studioGenerateBtn").onclick = async () => {
@@ -6895,7 +6936,10 @@
         cost
       };
 
-      if (imageStudioState.mode === "group" && currentGroup) {
+      const activeMode = imageStudioState.mode;
+      const activeTargetId = activeMode === "group" ? currentGroup?.id : currentBot?.id;
+
+      if (activeMode === "group" && currentGroup) {
         payload.groupId = currentGroup.id;
         payload.targetBotKey = imageStudioState.targetBot?.id || "";
         payload.targetBotName = imageStudioState.targetBot?.name || "البوت";
@@ -6908,7 +6952,7 @@
       const btn = document.getElementById("studioGenerateBtn");
       imageStudioState.isGenerating = true;
       btn.disabled = true;
-      btn.textContent = imageStudioState.mode === "group" ? "⏳ جاري إرسال الطلب..." : "⏳ جاري إنشاء الصورة...";
+      btn.textContent = "⏳ جاري إرسال الطلب...";
 
       try {
         const res = await fetch(`${API_BASE_URL}/api/image/generate`, {
@@ -6928,18 +6972,20 @@
 
         document.getElementById("imageStudioModal").classList.remove("open");
 
-        if (imageStudioState.mode === "group") {
-          if (data.queued && data.jobId) {
-            showToast("⏳ جاري إنشاء صورتك بالخلفية", "يمكنك متابعة الدردشة بشكل طبيعي؛ ستصلك الصورة المموهة في المجموعة فور اكتمالها ✨");
-            pollGroupImageJob(data.jobId, currentGroup?.id);
-          } else {
-            showToast("تم إنشاء صورتك ✨", "سيقوم البوت بإرسال رسالة التأكيد ثم الصورة المشوشة بعد ثانيتين.");
-            setTimeout(() => {
-              if (currentGroup?.id) pollGroupLiveState(currentGroup.id, true);
-            }, 2600);
-          }
+        if (data.queued && data.jobId) {
+          showToast(
+            "⏳ جاري إنشاء صورتك بالخلفية",
+            activeMode === "group"
+              ? "يمكنك متابعة الدردشة؛ ستصلك الصورة المموهة في المجموعة فور اكتمالها ✨"
+              : "يمكنك متابعة الدردشة؛ ستظهر صورتك هنا تلقائياً فور اكتمالها ✨"
+          );
+          pollBackgroundImageJob(data.jobId, activeMode, activeTargetId);
+        } else if (activeMode === "group") {
+          showToast("تم إنشاء صورتك ✨", "سيقوم البوت بإرسال رسالة التأكيد ثم الصورة المشوشة.");
+          setTimeout(() => {
+            if (currentGroup?.id) pollGroupLiveState(currentGroup.id, true);
+          }, 2600);
         } else if (currentBot && data.imageUrl) {
-          // في المحادثة الخاصة: يرد البوت أولاً ثم الصورة بعد ثانيتين
           const txtMsg = {
             id: data.textMsgId || `bot_imgtxt_${Date.now()}`,
             serverId: data.textMsgId || null,
@@ -6966,7 +7012,7 @@
             messages.push(imgMsg);
             localStorage.setItem(getStorageKey(currentBot), JSON.stringify(messages));
             renderAllMessages();
-          }, 2000);
+          }, 1500);
         }
       } catch (err) {
         alert(err.message || "حدث خطأ أثناء إنشاء الصورة.");
