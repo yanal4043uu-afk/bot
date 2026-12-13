@@ -3590,29 +3590,74 @@
     document.getElementById("closeArchiveModalBtn").onclick = () => document.getElementById("archiveModal").classList.remove("open");
 
     // ==================== استيراد شخصية بكود ====================
+    let isImportingBot = false;
     document.getElementById("navImportBotBtn").onclick = () => { closeDrawer(); document.getElementById("importBotCodeInput").value = ""; document.getElementById("importBotModal").classList.add("open"); };
     document.getElementById("closeImportBotBtn").onclick = () => document.getElementById("importBotModal").classList.remove("open");
     document.getElementById("confirmImportBotBtn").onclick = async () => {
+      if (isImportingBot) return;
       const code = document.getElementById("importBotCodeInput").value.replace(/[^A-Za-z0-9-]/g, "").trim().toUpperCase();
       if (!code) return alert("أدخل الكود.");
-      const res = await fetch(`${API_BASE_URL}/api/import-bot`, { method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ code }) });
-      const data = await res.json();
-      if (!res.ok || !data.ok) return alert(data.error || "كود غير صالح.");
-      const cleanImportedAvatar = resolveRawOriginalUrl(data.bot);
-      const newBot = {
-        ...data.bot,
-        avatarUrl: cleanImportedAvatar,
-        rawAvatarUrl: cleanImportedAvatar,
-        id: `custom_${Date.now()}`, botId: 148005, chatsCount: "مستوردة",
-        isCustom: true, categories: ["custom"]
-      };
-      let customList = [];
-      try { customList = JSON.parse(localStorage.getItem(`${userStoragePrefix()}custom_bots`) || "[]"); } catch {}
-      customList.unshift(newBot);
-      localStorage.setItem(`${userStoragePrefix()}custom_bots`, JSON.stringify(customList));
-      document.getElementById("importBotModal").classList.remove("open");
-      renderBotsGrid(); updateDrawerContent();
-      showToast("تم الاستيراد", `تمت إضافة "${newBot.name}" وانتهت صلاحية الكود فوراً.`);
+
+      const btn = document.getElementById("confirmImportBotBtn");
+      const originalBtnText = btn.textContent;
+      isImportingBot = true;
+      btn.disabled = true;
+      btn.textContent = "انتظر لحظة...";
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/import-bot`, { method: "POST", headers: getAuthHeaders(), body: JSON.stringify({ code }) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          alert(data.error || "كود غير صالح أو تم استخدامه مسبقاً.");
+          return;
+        }
+        const cleanImportedAvatar = resolveRawOriginalUrl(data.bot);
+        const nowTs = Date.now();
+        const serverBotKey = data.botKey || data.bot?.id || `bot_imp_${code.toLowerCase().replace(/[^a-z0-9]/g, "")}`;
+        const safeBotId = (data.bot?.botId && Number(data.bot.botId) !== 148005) ? Number(data.bot.botId) : nowTs;
+
+        const newBot = {
+          ...data.bot,
+          avatarUrl: cleanImportedAvatar,
+          rawAvatarUrl: cleanImportedAvatar,
+          id: serverBotKey,
+          botId: safeBotId,
+          chatsCount: "مستوردة",
+          isCustom: true,
+          sourceShareCode: data.bot?.sourceShareCode || code,
+          categories: ["custom"]
+        };
+
+        let customList = [];
+        try { customList = JSON.parse(localStorage.getItem(`${userStoragePrefix()}custom_bots`) || "[]"); } catch {}
+
+        const normName = String(newBot.name || "").trim().toLowerCase();
+        const normBio = String(newBot.bio || "").trim().toLowerCase();
+        const existingIdx = customList.findIndex(b =>
+          b && (
+            b.id === newBot.id ||
+            (newBot.sourceShareCode && b.sourceShareCode === newBot.sourceShareCode) ||
+            (String(b.name || "").trim().toLowerCase() === normName && String(b.bio || "").trim().toLowerCase() === normBio)
+          )
+        );
+
+        if (existingIdx !== -1) {
+          customList[existingIdx] = { ...customList[existingIdx], ...newBot, id: customList[existingIdx].id };
+        } else {
+          customList.unshift(newBot);
+        }
+
+        localStorage.setItem(`${userStoragePrefix()}custom_bots`, JSON.stringify(customList));
+        document.getElementById("importBotModal").classList.remove("open");
+        renderBotsGrid(); updateDrawerContent();
+        showToast("تم الاستيراد", `تمت إضافة "${newBot.name}" وانتهت صلاحية الكود فوراً.`);
+      } catch {
+        alert("تعذر الاتصال بالسيرفر أثناء استيراد الشخصية.");
+      } finally {
+        isImportingBot = false;
+        btn.disabled = false;
+        btn.textContent = originalBtnText;
+      }
     };
 
     // ==================== نظام المجموعات المتقدم (localStorage للمقروء + # الأصفر + التقييد + رابط المطرودين) ====================
@@ -5501,12 +5546,42 @@
         const data = await res.json();
         if (res.ok && data.ok && data.chats) {
           const allMeta = getAllChatMeta(), allPersonas = getAllBotPersonas();
+          let customList = [];
+          try { customList = JSON.parse(localStorage.getItem(`${userStoragePrefix()}custom_bots`) || "[]"); } catch {}
+          let customChanged = false;
+
           for (const [botKey, record] of Object.entries(data.chats)) {
             if (record.meta) allMeta[botKey] = record.meta;
             if (record.persona) allPersonas[botKey] = record.persona;
             if (Array.isArray(record.messages) && record.messages.length > 0) {
               localStorage.setItem(`${userStoragePrefix()}chat_${botKey}`, JSON.stringify(record.messages));
             }
+            if (record.bot && record.bot.isCustom && record.bot.name && record.bot.name !== "شخصية مخصصة") {
+              const exists = customList.some(b =>
+                b && (
+                  b.id === botKey ||
+                  (record.bot.sourceShareCode && b.sourceShareCode === record.bot.sourceShareCode) ||
+                  (String(b.name || "").trim().toLowerCase() === String(record.bot.name || "").trim().toLowerCase() &&
+                   String(b.bio || "").trim().toLowerCase() === String(record.bot.bio || "").trim().toLowerCase())
+                )
+              );
+              if (!exists) {
+                const av = resolveRawOriginalUrl(record.bot);
+                customList.unshift({
+                  ...record.bot,
+                  id: botKey,
+                  botId: (record.bot.botId && Number(record.bot.botId) !== 148005) ? Number(record.bot.botId) : Date.now(),
+                  avatarUrl: av,
+                  rawAvatarUrl: av,
+                  isCustom: true,
+                  categories: ["custom"]
+                });
+                customChanged = true;
+              }
+            }
+          }
+          if (customChanged) {
+            localStorage.setItem(`${userStoragePrefix()}custom_bots`, JSON.stringify(customList));
           }
           localStorage.setItem(`${userStoragePrefix()}meta`, JSON.stringify(allMeta));
           localStorage.setItem(`${userStoragePrefix()}personas`, JSON.stringify(allPersonas));
@@ -5565,6 +5640,13 @@
     }
 
     function getBotOverrides() { try { return JSON.parse(localStorage.getItem(`${userStoragePrefix()}overrides`) || "{}"); } catch { return {}; } }
+    function deriveSafeCustomBotId(bot) {
+      if (bot && bot.botId && Number(bot.botId) !== 148005) return Number(bot.botId);
+      const digits = String(bot?.id || "").replace(/\D/g, "");
+      if (digits.length >= 6) return Number(digits.slice(-13));
+      return Date.now();
+    }
+
     function getAllBots() {
       const overrides = getBotOverrides(), map = new Map();
       [...DEFAULT_BOTS, ...serverBots].forEach(b => {
@@ -5573,7 +5655,46 @@
       });
       let custom = [];
       try { custom = JSON.parse(localStorage.getItem(`${userStoragePrefix()}custom_bots`) || "[]"); } catch {}
-      custom.forEach(b => map.set(b.id, { ...b, rawAvatarUrl: resolveRawOriginalUrl(b), avatarUrl: resolveBotAvatar(b) }));
+
+      // إزالة أي شخصيات مخصصة مكررة تلقائياً ومنع تضارب المعرّف 148005
+      const seenCustomSigs = new Map();
+      const dedupedCustom = [];
+      let needsCleanupSave = false;
+
+      custom.forEach(b => {
+        if (!b || !b.id) return;
+        const fixedBotId = deriveSafeCustomBotId(b);
+        if (Number(b.botId) === 148005) needsCleanupSave = true;
+
+        const sig = b.sourceShareCode
+          ? `code:${b.sourceShareCode}`
+          : `custom:${String(b.name || "").trim().toLowerCase()}:${String(b.bio || "").trim().toLowerCase().slice(0, 120)}`;
+
+        if (seenCustomSigs.has(sig)) {
+          const prevIdx = seenCustomSigs.get(sig);
+          const prevBot = dedupedCustom[prevIdx];
+          const prevMeta = getBotChatMeta(prevBot.id);
+          const curMeta = getBotChatMeta(b.id);
+          const prevCount = (() => { try { return JSON.parse(localStorage.getItem(`${userStoragePrefix()}chat_${prevBot.id}`) || "[]").length; } catch { return 0; } })();
+          const curCount = (() => { try { return JSON.parse(localStorage.getItem(`${userStoragePrefix()}chat_${b.id}`) || "[]").length; } catch { return 0; } })();
+          const prevScore = prevCount * 1000000 + Number(prevMeta.lastActiveAt || 0);
+          const curScore = curCount * 1000000 + Number(curMeta.lastActiveAt || 0);
+          if (curScore > prevScore) {
+            dedupedCustom[prevIdx] = { ...b, botId: fixedBotId, isCustom: true };
+          }
+          needsCleanupSave = true;
+          return;
+        }
+
+        seenCustomSigs.set(sig, dedupedCustom.length);
+        dedupedCustom.push({ ...b, botId: fixedBotId, isCustom: true });
+      });
+
+      if (needsCleanupSave && currentUser) {
+        try { localStorage.setItem(`${userStoragePrefix()}custom_bots`, JSON.stringify(dedupedCustom)); } catch {}
+      }
+
+      dedupedCustom.forEach(b => map.set(b.id, { ...b, rawAvatarUrl: resolveRawOriginalUrl(b), avatarUrl: resolveBotAvatar(b) }));
       return Array.from(map.values());
     }
 
@@ -6002,7 +6123,29 @@
         if (res.ok && data.ok && data.db) {
           currentBotDb = data.db;
           updateStoryTimeBadgeUI(currentBotDb.storyTime);
-          if (Array.isArray(data.db.messages) && data.db.messages.length > 0) {
+          const serverHasUserMsgs = Array.isArray(data.db.messages) && data.db.messages.some(m => m.role === "user");
+          const localHasUserMsgs = messages.some(m => m.role === "user");
+
+          // إذا كانت الشخصية مخصصة ولم تبدأ المحادثة بعد، نضمن الحفاظ على رسالتها الافتتاحية الأصلية ومزامنتها للسيرفر
+          if (bot.isCustom && !serverHasUserMsgs && !localHasUserMsgs && bot.greeting && String(bot.greeting).trim()) {
+            const initMsg = messages.find(m => m && m.role === "bot" && m.type !== "image");
+            if (initMsg) initMsg.content = bot.greeting.trim();
+            localStorage.setItem(getStorageKey(bot), JSON.stringify(messages));
+            renderAllMessages();
+            syncBotDedicatedDB(bot, {
+              bot: {
+                id: bot.id,
+                botId: deriveSafeCustomBotId(bot),
+                name: bot.name,
+                bio: bot.bio || "",
+                greeting: bot.greeting || "",
+                avatarUrl: resolveRawOriginalUrl(bot),
+                sendWelcomeImage: Boolean(bot.sendWelcomeImage),
+                isCustom: true
+              },
+              messages
+            });
+          } else if (Array.isArray(data.db.messages) && data.db.messages.length > 0) {
             const localIds = new Set(messages.map(m => String(m.id || m.serverId || "")));
             const missingFromLocal = data.db.messages.filter(m => {
               const mid = String(m.id || m.serverId || "");
@@ -6640,8 +6783,16 @@
           body: JSON.stringify({
             message: isContinue ? "" : buildPayloadMessage(userText),
             rawUserMessage: isContinue ? "" : userText,
-            botId: currentBot.botId, botKey: currentBot.id,
-            greeting: currentBot.greeting || "", isContinue: Boolean(isContinue),
+            botId: currentBot.isCustom ? deriveSafeCustomBotId(currentBot) : currentBot.botId,
+            botKey: currentBot.id,
+            botName: currentBot.name,
+            name: currentBot.name,
+            bio: currentBot.bio || "",
+            greeting: currentBot.greeting || "",
+            avatarUrl: resolveRawOriginalUrl(currentBot),
+            sendWelcomeImage: Boolean(currentBot.sendWelcomeImage),
+            isCustom: Boolean(currentBot.isCustom),
+            isContinue: Boolean(isContinue),
             conversationHistory: formattedHistory, replyTo, storyTime: currentBotDb?.storyTime
           })
         });
@@ -6874,8 +7025,9 @@
           renderAllMessages();
         }
       } else {
+        const nowId = Date.now();
         const newBot = {
-          id: `custom_${Date.now()}`, botId: 148005, name,
+          id: `custom_${nowId}`, botId: nowId, name,
           avatarUrl: rawAvatar, rawAvatarUrl: rawAvatar,
           chatsCount: "مخصصة", isCustom: true,
           categories: ["custom"], tags: ["مخصصة"],
@@ -6886,6 +7038,11 @@
         list.unshift(newBot);
         localStorage.setItem(`${userStoragePrefix()}custom_bots`, JSON.stringify(list));
         localStorage.setItem(userStoragePrefix() + "last_created_bot", name);
+        syncBotDedicatedDB(newBot, {
+          bot: newBot,
+          messages: getDefaultMessages(newBot),
+          meta: getBotChatMeta(newBot.id)
+        });
       }
       document.getElementById("botEditorModal").classList.remove("open");
       renderBotsGrid(); updateDrawerContent();
